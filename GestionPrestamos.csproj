@@ -151,6 +151,30 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormConsultaPrestamos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormConsultaPrestamos.Designer.cs">
+      <DependentUpon>FormConsultaPrestamos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormConsultaTiposPrestamo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormConsultaTiposPrestamo.Designer.cs">
+      <DependentUpon>FormConsultaTiposPrestamo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormConsultas.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormConsultas.Designer.cs">
+      <DependentUpon>FormConsultas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormConsultasCliente.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormConsultasCliente.Designer.cs">
+      <DependentUpon>FormConsultasCliente.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmClientes.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -161,6 +185,18 @@
     <Compile Include="PruebaConexion.cs" />
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormConsultaPrestamos.resx">
+      <DependentUpon>FormConsultaPrestamos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormConsultaTiposPrestamo.resx">
+      <DependentUpon>FormConsultaTiposPrestamo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormConsultas.resx">
+      <DependentUpon>FormConsultas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormConsultasCliente.resx">
+      <DependentUpon>FormConsultasCliente.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmClientes.resx">
       <DependentUpon>FrmClientes.cs</DependentUpon>
