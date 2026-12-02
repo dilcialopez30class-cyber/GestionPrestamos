@@ -145,7 +145,7 @@
             this.pnlEncabezado.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlEncabezado.Location = new System.Drawing.Point(0, 0);
             this.pnlEncabezado.Name = "pnlEncabezado";
-            this.pnlEncabezado.Size = new System.Drawing.Size(1776, 105);
+            this.pnlEncabezado.Size = new System.Drawing.Size(1697, 105);
             this.pnlEncabezado.TabIndex = 0;
             // 
             // lblSubtitulo
@@ -183,12 +183,11 @@
             this.guna2Panel1.Location = new System.Drawing.Point(0, 105);
             this.guna2Panel1.Name = "guna2Panel1";
             this.guna2Panel1.Padding = new System.Windows.Forms.Padding(14, 9, 14, 9);
-            this.guna2Panel1.Size = new System.Drawing.Size(1776, 69);
+            this.guna2Panel1.Size = new System.Drawing.Size(1697, 69);
             this.guna2Panel1.TabIndex = 2;
             // 
             // flowLayoutPanel1
             // 
-            this.flowLayoutPanel1.AutoScroll = true;
             this.flowLayoutPanel1.Controls.Add(this.btnNuevo);
             this.flowLayoutPanel1.Controls.Add(this.guna2Separator5);
             this.flowLayoutPanel1.Controls.Add(this.btnGuardar);
@@ -208,7 +207,7 @@
             this.flowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.flowLayoutPanel1.Location = new System.Drawing.Point(14, 9);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(1748, 51);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(1669, 51);
             this.flowLayoutPanel1.TabIndex = 3;
             this.flowLayoutPanel1.WrapContents = false;
             // 
@@ -356,7 +355,7 @@
             this.guna2Separator2.FillColor = System.Drawing.Color.White;
             this.guna2Separator2.Location = new System.Drawing.Point(1130, 3);
             this.guna2Separator2.Name = "guna2Separator2";
-            this.guna2Separator2.Size = new System.Drawing.Size(438, 45);
+            this.guna2Separator2.Size = new System.Drawing.Size(237, 45);
             this.guna2Separator2.TabIndex = 3;
             // 
             // btnCerrar
@@ -372,7 +371,7 @@
             this.btnCerrar.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCerrar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
             this.btnCerrar.Image = ((System.Drawing.Image)(resources.GetObject("btnCerrar.Image")));
-            this.btnCerrar.Location = new System.Drawing.Point(1574, 3);
+            this.btnCerrar.Location = new System.Drawing.Point(1373, 3);
             this.btnCerrar.Name = "btnCerrar";
             this.btnCerrar.Size = new System.Drawing.Size(135, 45);
             this.btnCerrar.TabIndex = 5;
@@ -395,7 +394,7 @@
             this.tableLayoutPanel1.RowCount = 2;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 23F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(1776, 730);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(1697, 631);
             this.tableLayoutPanel1.TabIndex = 3;
             // 
             // guna2Panel2
@@ -412,7 +411,7 @@
             this.guna2Panel2.Location = new System.Drawing.Point(12, 12);
             this.guna2Panel2.Margin = new System.Windows.Forms.Padding(0, 0, 6, 0);
             this.guna2Panel2.Name = "guna2Panel2";
-            this.guna2Panel2.Size = new System.Drawing.Size(764, 683);
+            this.guna2Panel2.Size = new System.Drawing.Size(730, 584);
             this.guna2Panel2.TabIndex = 0;
             // 
             // flowLayoutPanel5
@@ -426,7 +425,7 @@
             this.flowLayoutPanel5.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.flowLayoutPanel5.Location = new System.Drawing.Point(0, 375);
             this.flowLayoutPanel5.Name = "flowLayoutPanel5";
-            this.flowLayoutPanel5.Size = new System.Drawing.Size(764, 308);
+            this.flowLayoutPanel5.Size = new System.Drawing.Size(730, 209);
             this.flowLayoutPanel5.TabIndex = 16;
             this.flowLayoutPanel5.WrapContents = false;
             // 
@@ -527,6 +526,7 @@
             this.tglEstado.UncheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(125)))), ((int)(((byte)(137)))), ((int)(((byte)(149)))));
             this.tglEstado.UncheckedState.InnerBorderColor = System.Drawing.Color.White;
             this.tglEstado.UncheckedState.InnerColor = System.Drawing.Color.White;
+            this.tglEstado.CheckedChanged += new System.EventHandler(this.tglEstado_CheckedChanged);
             // 
             // flowLayoutPanel11
             // 
@@ -595,7 +595,7 @@
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(764, 330);
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(730, 330);
             this.tableLayoutPanel2.TabIndex = 1;
             this.tableLayoutPanel2.Paint += new System.Windows.Forms.PaintEventHandler(this.tableLayoutPanel2_Paint);
             // 
@@ -605,9 +605,9 @@
             this.flowLayoutPanel10.Controls.Add(this.txtCorreo);
             this.flowLayoutPanel10.Dock = System.Windows.Forms.DockStyle.Fill;
             this.flowLayoutPanel10.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.flowLayoutPanel10.Location = new System.Drawing.Point(385, 249);
+            this.flowLayoutPanel10.Location = new System.Drawing.Point(368, 249);
             this.flowLayoutPanel10.Name = "flowLayoutPanel10";
-            this.flowLayoutPanel10.Size = new System.Drawing.Size(376, 78);
+            this.flowLayoutPanel10.Size = new System.Drawing.Size(359, 78);
             this.flowLayoutPanel10.TabIndex = 19;
             this.flowLayoutPanel10.WrapContents = false;
             // 
@@ -652,7 +652,7 @@
             this.flowLayoutPanel9.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.flowLayoutPanel9.Location = new System.Drawing.Point(3, 249);
             this.flowLayoutPanel9.Name = "flowLayoutPanel9";
-            this.flowLayoutPanel9.Size = new System.Drawing.Size(376, 78);
+            this.flowLayoutPanel9.Size = new System.Drawing.Size(359, 78);
             this.flowLayoutPanel9.TabIndex = 18;
             this.flowLayoutPanel9.WrapContents = false;
             // 
@@ -695,9 +695,9 @@
             this.flowLayoutPanel8.Controls.Add(this.txtFechaNacimiento);
             this.flowLayoutPanel8.Dock = System.Windows.Forms.DockStyle.Fill;
             this.flowLayoutPanel8.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.flowLayoutPanel8.Location = new System.Drawing.Point(385, 167);
+            this.flowLayoutPanel8.Location = new System.Drawing.Point(368, 167);
             this.flowLayoutPanel8.Name = "flowLayoutPanel8";
-            this.flowLayoutPanel8.Size = new System.Drawing.Size(376, 76);
+            this.flowLayoutPanel8.Size = new System.Drawing.Size(359, 76);
             this.flowLayoutPanel8.TabIndex = 17;
             this.flowLayoutPanel8.WrapContents = false;
             // 
@@ -740,9 +740,9 @@
             this.flowLayoutPanel6.Controls.Add(this.txtApellido);
             this.flowLayoutPanel6.Dock = System.Windows.Forms.DockStyle.Fill;
             this.flowLayoutPanel6.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.flowLayoutPanel6.Location = new System.Drawing.Point(385, 85);
+            this.flowLayoutPanel6.Location = new System.Drawing.Point(368, 85);
             this.flowLayoutPanel6.Name = "flowLayoutPanel6";
-            this.flowLayoutPanel6.Size = new System.Drawing.Size(376, 76);
+            this.flowLayoutPanel6.Size = new System.Drawing.Size(359, 76);
             this.flowLayoutPanel6.TabIndex = 16;
             this.flowLayoutPanel6.WrapContents = false;
             // 
@@ -786,7 +786,7 @@
             this.flowLayoutPanel4.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.flowLayoutPanel4.Location = new System.Drawing.Point(3, 85);
             this.flowLayoutPanel4.Name = "flowLayoutPanel4";
-            this.flowLayoutPanel4.Size = new System.Drawing.Size(376, 76);
+            this.flowLayoutPanel4.Size = new System.Drawing.Size(359, 76);
             this.flowLayoutPanel4.TabIndex = 15;
             this.flowLayoutPanel4.WrapContents = false;
             // 
@@ -828,9 +828,9 @@
             this.flowLayoutPanel2.Controls.Add(this.txtNumeroDocumento);
             this.flowLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.flowLayoutPanel2.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.flowLayoutPanel2.Location = new System.Drawing.Point(385, 3);
+            this.flowLayoutPanel2.Location = new System.Drawing.Point(368, 3);
             this.flowLayoutPanel2.Name = "flowLayoutPanel2";
-            this.flowLayoutPanel2.Size = new System.Drawing.Size(376, 76);
+            this.flowLayoutPanel2.Size = new System.Drawing.Size(359, 76);
             this.flowLayoutPanel2.TabIndex = 14;
             this.flowLayoutPanel2.WrapContents = false;
             // 
@@ -874,7 +874,7 @@
             this.flowLayoutPanel7.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.flowLayoutPanel7.Location = new System.Drawing.Point(3, 167);
             this.flowLayoutPanel7.Name = "flowLayoutPanel7";
-            this.flowLayoutPanel7.Size = new System.Drawing.Size(376, 76);
+            this.flowLayoutPanel7.Size = new System.Drawing.Size(359, 76);
             this.flowLayoutPanel7.TabIndex = 11;
             this.flowLayoutPanel7.WrapContents = false;
             // 
@@ -919,7 +919,7 @@
             this.flowLayoutPanel3.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.flowLayoutPanel3.Location = new System.Drawing.Point(3, 3);
             this.flowLayoutPanel3.Name = "flowLayoutPanel3";
-            this.flowLayoutPanel3.Size = new System.Drawing.Size(376, 76);
+            this.flowLayoutPanel3.Size = new System.Drawing.Size(359, 76);
             this.flowLayoutPanel3.TabIndex = 6;
             this.flowLayoutPanel3.WrapContents = false;
             // 
@@ -964,7 +964,7 @@
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(106)))), ((int)(((byte)(71)))));
             this.label1.Location = new System.Drawing.Point(0, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(764, 45);
+            this.label1.Size = new System.Drawing.Size(730, 45);
             this.label1.TabIndex = 0;
             this.label1.Text = "Información del Cliente";
             // 
@@ -989,10 +989,10 @@
             this.guna2Panel3.Controls.Add(this.guna2Panel4);
             this.guna2Panel3.Dock = System.Windows.Forms.DockStyle.Fill;
             this.guna2Panel3.FillColor = System.Drawing.Color.White;
-            this.guna2Panel3.Location = new System.Drawing.Point(788, 12);
+            this.guna2Panel3.Location = new System.Drawing.Point(754, 12);
             this.guna2Panel3.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
             this.guna2Panel3.Name = "guna2Panel3";
-            this.guna2Panel3.Size = new System.Drawing.Size(976, 683);
+            this.guna2Panel3.Size = new System.Drawing.Size(931, 584);
             this.guna2Panel3.TabIndex = 1;
             // 
             // guna2Separator3
@@ -1055,7 +1055,7 @@
             this.guna2Panel4.Location = new System.Drawing.Point(0, 0);
             this.guna2Panel4.Name = "guna2Panel4";
             this.guna2Panel4.Padding = new System.Windows.Forms.Padding(12);
-            this.guna2Panel4.Size = new System.Drawing.Size(976, 683);
+            this.guna2Panel4.Size = new System.Drawing.Size(931, 584);
             this.guna2Panel4.TabIndex = 0;
             // 
             // guna2Panel5
@@ -1068,7 +1068,7 @@
             this.guna2Panel5.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
             this.guna2Panel5.Location = new System.Drawing.Point(12, 12);
             this.guna2Panel5.Name = "guna2Panel5";
-            this.guna2Panel5.Size = new System.Drawing.Size(952, 87);
+            this.guna2Panel5.Size = new System.Drawing.Size(907, 87);
             this.guna2Panel5.TabIndex = 0;
             // 
             // pictureBox2
@@ -1116,6 +1116,7 @@
             this.txtBuscar.SelectedText = "";
             this.txtBuscar.Size = new System.Drawing.Size(248, 44);
             this.txtBuscar.TabIndex = 3;
+            this.txtBuscar.TextChanged += new System.EventHandler(this.txtBuscar_TextChanged);
             // 
             // guna2DataGridView1
             // 
@@ -1158,7 +1159,7 @@
             this.guna2DataGridView1.RowHeadersVisible = false;
             this.guna2DataGridView1.RowHeadersWidth = 62;
             this.guna2DataGridView1.RowTemplate.Height = 28;
-            this.guna2DataGridView1.Size = new System.Drawing.Size(952, 462);
+            this.guna2DataGridView1.Size = new System.Drawing.Size(907, 363);
             this.guna2DataGridView1.TabIndex = 1;
             this.guna2DataGridView1.ThemeStyle.AlternatingRowsStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(253)))), ((int)(((byte)(244)))));
             this.guna2DataGridView1.ThemeStyle.AlternatingRowsStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
@@ -1223,18 +1224,18 @@
             // 
             this.guna2Panel7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
             this.guna2Panel7.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.guna2Panel7.Location = new System.Drawing.Point(15, 698);
+            this.guna2Panel7.Location = new System.Drawing.Point(15, 599);
             this.guna2Panel7.Name = "guna2Panel7";
-            this.guna2Panel7.Size = new System.Drawing.Size(764, 17);
+            this.guna2Panel7.Size = new System.Drawing.Size(730, 17);
             this.guna2Panel7.TabIndex = 5;
             // 
             // guna2Panel6
             // 
             this.guna2Panel6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
             this.guna2Panel6.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.guna2Panel6.Location = new System.Drawing.Point(785, 698);
+            this.guna2Panel6.Location = new System.Drawing.Point(751, 599);
             this.guna2Panel6.Name = "guna2Panel6";
-            this.guna2Panel6.Size = new System.Drawing.Size(976, 17);
+            this.guna2Panel6.Size = new System.Drawing.Size(931, 17);
             this.guna2Panel6.TabIndex = 6;
             // 
             // FrmClientes
@@ -1242,7 +1243,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
-            this.ClientSize = new System.Drawing.Size(1776, 904);
+            this.ClientSize = new System.Drawing.Size(1697, 805);
             this.Controls.Add(this.tableLayoutPanel1);
             this.Controls.Add(this.guna2Panel1);
             this.Controls.Add(this.pnlEncabezado);
