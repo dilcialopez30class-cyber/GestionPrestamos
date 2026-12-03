@@ -6,8 +6,6 @@ namespace GestionPrestamos
 {
     public class Conexion
     {
-        private static readonly string cadena = ObtenerCadenaConexion();
-
         private static string ObtenerCadenaConexion()
         {
             ConnectionStringSettings configuracion =
@@ -19,16 +17,23 @@ namespace GestionPrestamos
                     "No se encontró la cadena de conexión 'GestionPrestamos' en App.config.");
             }
 
-            return configuracion.ConnectionString;
+            return configuracion.ConnectionString.Trim();
         }
 
         public static SqlConnection ObtenerConexion()
         {
-            return new SqlConnection(cadena);
+            return new SqlConnection(ObtenerCadenaConexion());
         }
 
         public static bool ProbarConexion()
         {
+            return ProbarConexion(out _);
+        }
+
+        public static bool ProbarConexion(out string mensajeError)
+        {
+            mensajeError = string.Empty;
+
             try
             {
                 using (SqlConnection conexion = ObtenerConexion())
@@ -37,8 +42,9 @@ namespace GestionPrestamos
                     return true;
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                mensajeError = ex.Message;
                 return false;
             }
         }
