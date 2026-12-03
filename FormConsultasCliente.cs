@@ -1,11 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Data;
-using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace GestionPrestamos
@@ -17,29 +13,135 @@ namespace GestionPrestamos
             InitializeComponent();
         }
 
-        private void lblTitulo_Click(object sender, EventArgs e)
+        private void FormConsultasCliente_Load(object sender, EventArgs e)
         {
+            CargarClientes();
+        }
 
+        private void CargarClientes(string filtroTexto = "", string estadoSeleccionado = "Todos")
+        {
+            try
+            {
+                using (SqlConnection conexion = Conexion.ObtenerConexion())
+                {
+                    conexion.Open();
+
+                    string sql = @"
+                        SELECT *
+                        FROM Clientes
+                        WHERE 1 = 1";
+
+                    if (!string.IsNullOrWhiteSpace(filtroTexto))
+                    {
+                        sql += @"
+                          AND (
+                              CAST(idCliente AS NVARCHAR(50)) LIKE @Filtro
+                              OR nombre LIKE @Filtro
+                              OR apellido LIKE @Filtro
+                              OR cedula LIKE @Filtro
+                              OR telefono LIKE @Filtro
+                          )";
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(estadoSeleccionado) &&
+                        !estadoSeleccionado.Equals("Todos", StringComparison.OrdinalIgnoreCase))
+                    {
+                        sql += " AND estado = @Estado";
+                    }
+
+                    sql += " ORDER BY idCliente DESC";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, conexion))
+                    {
+                        if (!string.IsNullOrWhiteSpace(filtroTexto))
+                        {
+                            cmd.Parameters.Add("@Filtro", SqlDbType.NVarChar, 150).Value = $"%{filtroTexto.Trim()}%";
+                        }
+
+                        if (!string.IsNullOrWhiteSpace(estadoSeleccionado) &&
+                            !estadoSeleccionado.Equals("Todos", StringComparison.OrdinalIgnoreCase))
+                        {
+                            cmd.Parameters.Add("@Estado", SqlDbType.NVarChar, 50).Value = estadoSeleccionado.Trim();
+                        }
+
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                        {
+                            DataTable tabla = new DataTable();
+                            adapter.Fill(tabla);
+
+                            DataGridView dgv = BuscarControl<DataGridView>();
+                            if (dgv != null)
+                            {
+                                dgv.DataSource = tabla;
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al consultar clientes: {ex.Message}",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private T BuscarControl<T>() where T : Control
+        {
+            return this.Controls.OfType<T>().FirstOrDefault()
+                ?? EnumerarControles(this).OfType<T>().FirstOrDefault();
+        }
+
+        private System.Collections.Generic.IEnumerable<Control> EnumerarControles(Control padre)
+        {
+            foreach (Control ctrl in padre.Controls)
+            {
+                yield return ctrl;
+                foreach (Control hijo in EnumerarControles(ctrl))
+                {
+                    yield return hijo;
+                }
+            }
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
+            TextBox txtBuscar = BuscarControl<TextBox>();
+            ComboBox cboEstado = BuscarControl<ComboBox>();
 
+            string texto = txtBuscar?.Text ?? string.Empty;
+            string estado = cboEstado?.SelectedItem?.ToString() ?? "Todos";
+
+            CargarClientes(texto, estado);
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
+            foreach (TextBox txt in EnumerarControles(this).OfType<TextBox>())
+            {
+                txt.Clear();
+            }
 
+            foreach (ComboBox cbo in EnumerarControles(this).OfType<ComboBox>())
+            {
+                if (cbo.Items.Count > 0)
+                {
+                    cbo.SelectedIndex = 0;
+                }
+            }
+
+            CargarClientes();
+        }
+
+        private void lblTitulo_Click(object sender, EventArgs e)
+        {
         }
 
         private void panel2_Paint(object sender, PaintEventArgs e)
         {
-
         }
 
         private void label1_Click(object sender, EventArgs e)
         {
-
         }
     }
 }

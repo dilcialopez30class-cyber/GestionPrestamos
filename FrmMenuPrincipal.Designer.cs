@@ -445,7 +445,7 @@
             this.lblTituloBienvenida.TabIndex = 0;
             this.lblTituloBienvenida.Text = "Bienvenido al Sistema de Préstamos";
             // 
-            // frmMenuPrincipal
+            // FrmMenuPrincipal
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -454,13 +454,12 @@
             this.Controls.Add(this.pnlContenido);
             this.Controls.Add(this.pnlSidebar);
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.Name = "frmMenuPrincipal";
+            this.Name = "FrmMenuPrincipal";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Sistema de Gestión de Préstamos";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
-            this.Load += new System.EventHandler(this.frmMenuPrincipal_Load);
+            this.Load += new System.EventHandler(this.FrmMenuPrincipal_Load);
             this.pnlSidebar.ResumeLayout(false);
-            this.pnlSidebar.PerformLayout();
             this.pnlLogo.ResumeLayout(false);
             this.pnlLogo.PerformLayout();
             this.pnlContenido.ResumeLayout(false);
@@ -469,7 +468,6 @@
             this.pnlBienvenida.ResumeLayout(false);
             this.pnlBienvenida.PerformLayout();
             this.ResumeLayout(false);
-
         }
 
         #endregion

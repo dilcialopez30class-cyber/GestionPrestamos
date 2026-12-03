@@ -1,6 +1,7 @@
 ﻿using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -169,7 +170,7 @@ namespace GestionPrestamos
 
                         using (SqlCommand cmd = new SqlCommand(updateSql, conexion))
                         {
-                            cmd.Parameters.AddWithValue("@idTipoPrestamo", _seleccionado.IdTipoPrestamo);
+                            cmd.Parameters.Add("@idTipoPrestamo", SqlDbType.Int).Value = _seleccionado.IdTipoPrestamo;
                             AgregarParametrosTipo(cmd);
                             cmd.ExecuteNonQuery();
                         }
@@ -191,9 +192,10 @@ namespace GestionPrestamos
 
         private void AgregarParametrosTipo(SqlCommand cmd)
         {
-            cmd.Parameters.AddWithValue("@nombre", txtNombreTipo.Text.Trim());
-            cmd.Parameters.AddWithValue("@descripcion", string.IsNullOrWhiteSpace(txtDescripcion.Text) ? (object)DBNull.Value : txtDescripcion.Text.Trim());
-            cmd.Parameters.AddWithValue("@estado", tglEstado.Checked);
+            cmd.Parameters.Add("@nombre", SqlDbType.NVarChar, 100).Value = txtNombreTipo.Text.Trim();
+            cmd.Parameters.Add("@descripcion", SqlDbType.NVarChar, 250).Value =
+                string.IsNullOrWhiteSpace(txtDescripcion.Text) ? (object)DBNull.Value : txtDescripcion.Text.Trim();
+            cmd.Parameters.Add("@estado", SqlDbType.Bit).Value = tglEstado.Checked;
         }
 
         private void btnModificar_Click(object sender, EventArgs e)
@@ -216,8 +218,8 @@ namespace GestionPrestamos
                 using (SqlCommand cmd = new SqlCommand(sql, conexion))
                 {
                     conexion.Open();
-                    cmd.Parameters.AddWithValue("@estado", nuevoEstado);
-                    cmd.Parameters.AddWithValue("@idTipoPrestamo", _seleccionado.IdTipoPrestamo);
+                    cmd.Parameters.Add("@estado", SqlDbType.Bit).Value = nuevoEstado;
+                    cmd.Parameters.Add("@idTipoPrestamo", SqlDbType.Int).Value = _seleccionado.IdTipoPrestamo;
                     cmd.ExecuteNonQuery();
                 }
 
@@ -274,7 +276,6 @@ namespace GestionPrestamos
 
         private void txtNombreTipo_TextChanged(object sender, EventArgs e)
         {
-
         }
     }
 }

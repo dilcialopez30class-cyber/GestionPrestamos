@@ -730,10 +730,5 @@ namespace GestionPrestamos
             string texto = (sender as Control)?.Text ?? ObtenerTextoControl("txtBuscar");
             FiltrarClientes(texto);
         }
-
-        private void tableLayoutPanel2_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
     }
 }

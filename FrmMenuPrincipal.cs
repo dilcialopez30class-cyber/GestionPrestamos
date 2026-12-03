@@ -8,12 +8,14 @@ namespace GestionPrestamos
 {
     public partial class FrmMenuPrincipal : Form
     {
+        private static readonly CultureInfo CulturaRD = new CultureInfo("es-DO");
+
         public FrmMenuPrincipal()
         {
             InitializeComponent();
         }
 
-        private void frmMenuPrincipal_Load(object sender, EventArgs e)
+        private void FrmMenuPrincipal_Load(object sender, EventArgs e)
         {
             this.WindowState = FormWindowState.Maximized;
             CargarResumenDashboardDesdeBD();
@@ -33,16 +35,15 @@ namespace GestionPrestamos
                     int totalTipos = ObtenerEscalarEntero(conexion,
                         "SELECT COUNT(*) FROM TiposPrestamo WHERE estado = 1");
 
-                    ActualizarEtiquetaSiExiste("lblTotalClientes", totalClientes.ToString("N0"));
-                    ActualizarEtiquetaSiExiste("lblTotalTiposPrestamo", totalTipos.ToString("N0"));
+                    ActualizarEtiquetaSiExiste("lblTotalClientes", totalClientes.ToString("N0", CulturaRD));
+                    ActualizarEtiquetaSiExiste("lblTotalTiposPrestamo", totalTipos.ToString("N0", CulturaRD));
                     ActualizarEtiquetaSiExiste("lblTotalCajas", "0");
-                    ActualizarEtiquetaSiExiste("lblSaldoTotal",
-                        $"RD$ {0m.ToString("N2", CultureInfo.InvariantCulture)}");
+                    ActualizarEtiquetaSiExiste("lblSaldoTotal", $"RD$ {0m.ToString("N2", CulturaRD)}");
                 }
             }
-            catch
+            catch (Exception ex)
             {
-                // Si alguna tabla aún no está lista en pruebas parciales, mantiene el menú operativo.
+                System.Diagnostics.Debug.WriteLine($"Error al cargar resumen del dashboard: {ex.Message}");
             }
         }
 
@@ -100,7 +101,7 @@ namespace GestionPrestamos
 
         private void btnConsultas_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Módulo de Consultas Generales.", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            AbrirFormularioModal(new FormConsultas());
         }
 
         private void btnSalir_Click(object sender, EventArgs e)
@@ -126,12 +127,12 @@ namespace GestionPrestamos
 
         private void cardPrestamosActivos_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Acceso rápido: Consultar préstamos activos.", "Acceso Rápido", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            AbrirFormularioModal(new FormConsultaPrestamos());
         }
 
         private void cardCarteraMora_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Acceso rápido: Consultar cartera y mora.", "Acceso Rápido", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            AbrirFormularioModal(new FormConsultasCliente());
         }
 
         private void cardRenovarActivo_Click(object sender, EventArgs e)
