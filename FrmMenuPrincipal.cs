@@ -139,5 +139,20 @@ namespace GestionPrestamos
         {
             MessageBox.Show("Acceso rápido: Renovar préstamo activo.", "Acceso Rápido", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+
+        private void btnConsultaCliente_Click(object sender, EventArgs e)
+        {
+            AbrirFormularioModal(new FormConsultasCliente());
+        }
+
+        private void btnConsultaPrestamos_Click(object sender, EventArgs e)
+        {
+            AbrirFormularioModal(new FormConsultaPrestamos());
+        }
+
+        private void btnConsultaTiposPrestamos_Click(object sender, EventArgs e)
+        {
+            AbrirFormularioModal(new FormConsultaTiposPrestamos());
+        }
     }
 }
