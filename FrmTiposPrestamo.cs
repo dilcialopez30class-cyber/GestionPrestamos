@@ -1,281 +1,341 @@
-﻿using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
+﻿using System;
 using System.Data;
-using System.Linq;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace GestionPrestamos
 {
     public partial class FrmTiposPrestamo : Form
     {
-        private class TipoPrestamoItem
-        {
-            public int IdTipoPrestamo { get; set; }
-            public string Nombre { get; set; }
-            public string Descripcion { get; set; }
-            public bool Estado { get; set; }
-        }
+        private readonly string _connectionString =
+            System.Configuration.ConfigurationManager.ConnectionStrings["GestionPrestamos"]?.ConnectionString
+            ?? "Server=localhost;Database=GestionPrestamos;Trusted_Connection=True;";
 
-        private readonly List<TipoPrestamoItem> _tipos = new List<TipoPrestamoItem>();
-        private TipoPrestamoItem _seleccionado;
+        private readonly Color _verde = Color.FromArgb(17, 110, 79);
+        private readonly Color _rojo = Color.FromArgb(185, 28, 28);
+
+        private int _id = 0;            // 0 = registro nuevo
+        private bool _editando = false;
 
         public FrmTiposPrestamo()
         {
             InitializeComponent();
+            EstilizarGrid();
+            EnlazarEventos();
         }
 
         private void FrmTiposPrestamo_Load(object sender, EventArgs e)
         {
-            CargarTiposDesdeBD();
-            RefrescarGrilla();
-            LimpiarCampos();
+            cmbEstado.Items.Clear();
+            cmbEstado.Items.AddRange(new object[] { "Activo", "Inactivo" });
+            CargarLista();
+            Nuevo();
         }
 
-        private void CargarTiposDesdeBD()
+        private void EnlazarEventos()
         {
-            _tipos.Clear();
+            this.Load += FrmTiposPrestamo_Load;
 
-            string sql = @"SELECT idTipoPrestamo,
-                                  ISNULL(nombre, '') AS nombre,
-                                  ISNULL(descripcion, '') AS descripcion,
-                                  ISNULL(estado, 0) AS estado
-                           FROM TiposPrestamo
-                           ORDER BY nombre, idTipoPrestamo DESC";
+            btnNuevo.Click += (s, e) => Nuevo();
+            btnGuardar.Click += (s, e) => Guardar();
+            btnModificar.Click += (s, e) => Modificar();
+            btnEliminar.Click += (s, e) => Inactivar();
+            btnLimpiar.Click += (s, e) => Limpiar();
+            btnCerrar.Click += (s, e) => this.Close();
 
+            dgvLista.CellClick += DgvLista_CellClick;
+            dgvLista.CellFormatting += DgvLista_CellFormatting;
+            dgvLista.DataBindingComplete += (s, e) => ConfigurarColumnas();
+            cmbEstado.SelectedIndexChanged += (s, e) => ActualizarIconoEstado();
+
+        }
+
+        // ====================== ESTILO ======================
+        private void EstilizarGrid()
+        {
+            var g = dgvLista;
+            g.EnableHeadersVisualStyles = false;
+            g.BorderStyle = BorderStyle.None;
+            g.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            g.GridColor = Color.FromArgb(226, 232, 240);
+            g.AllowUserToResizeRows = false;
+            g.AllowUserToAddRows = false;
+            g.RowTemplate.Height = 34;
+            g.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            g.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            g.ColumnHeadersHeight = 38;
+            g.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(241, 245, 249);
+            g.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(51, 65, 85);
+            g.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(241, 245, 249);
+            g.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(51, 65, 85);
+            g.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            g.DefaultCellStyle.Font = new Font("Segoe UI", 9F);
+            g.DefaultCellStyle.ForeColor = Color.FromArgb(30, 41, 59);
+            g.DefaultCellStyle.SelectionBackColor = Color.FromArgb(167, 243, 208);
+            g.DefaultCellStyle.SelectionForeColor = Color.FromArgb(15, 23, 42);
+        }
+
+        private void ConfigurarColumnas()
+        {
+            foreach (DataGridViewColumn c in dgvLista.Columns)
+            {
+                switch (c.Name)
+                {
+                    case "Id": c.HeaderText = "ID"; c.FillWeight = 25; break;
+                    case "nombre": c.HeaderText = "Tipo de Préstamo"; break;
+                    case "descripcion": c.HeaderText = "Descripción"; break;
+                    case "Estado": c.HeaderText = "Estado"; c.FillWeight = 40; break;
+                }
+            }
+        }
+
+        private void DgvLista_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || dgvLista.Columns[e.ColumnIndex].Name != "Estado") return;
+            bool activo = Convert.ToString(e.Value) == "Activo";
+            e.CellStyle.ForeColor = activo ? _verde : _rojo;
+            e.CellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        }
+
+        private void ActualizarIconoEstado()
+        {
+            bool activo = cmbEstado.SelectedIndex <= 0;
+            lblEstadoIcono.Text = activo ? "✔" : "✖";
+            lblEstadoIcono.ForeColor = activo ? _verde : _rojo;
+        }
+
+        // ====================== DATOS ======================
+        private void CargarLista()
+        {
             try
             {
-                using (SqlConnection conexion = Conexion.ObtenerConexion())
-                using (SqlCommand cmd = new SqlCommand(sql, conexion))
+                using (var cn = new SqlConnection(_connectionString))
+                using (var da = new SqlDataAdapter(@"
+                    SELECT idTipoPrestamo AS Id, nombre, descripcion,
+                           CASE WHEN estado = 1 THEN 'Activo' ELSE 'Inactivo' END AS Estado
+                    FROM TiposPrestamo
+                    ORDER BY idTipoPrestamo", cn))
                 {
-                    conexion.Open();
-                    using (SqlDataReader dr = cmd.ExecuteReader())
-                    {
-                        while (dr.Read())
-                        {
-                            _tipos.Add(new TipoPrestamoItem
-                            {
-                                IdTipoPrestamo = dr.IsDBNull(0) ? 0 : dr.GetInt32(0),
-                                Nombre = dr.IsDBNull(1) ? string.Empty : dr.GetString(1),
-                                Descripcion = dr.IsDBNull(2) ? string.Empty : dr.GetString(2),
-                                Estado = !dr.IsDBNull(3) && dr.GetBoolean(3)
-                            });
-                        }
-                    }
+                    var dt = new DataTable();
+                    da.Fill(dt);
+                    dgvLista.DataSource = dt;
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al cargar tipos de préstamo desde SQL Server: " + ex.Message,
-                    "Base de Datos", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error cargando los registros: " + ex.Message, "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void RefrescarGrilla(string filtro = "")
+        private void DgvLista_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            var consulta = _tipos.AsEnumerable();
+            if (e.RowIndex < 0) return;
+            CargarDesdeFila(dgvLista.Rows[e.RowIndex]);
+            EstadoConsulta();
+        }
 
-            if (!string.IsNullOrWhiteSpace(filtro))
+        private void CargarDesdeFila(DataGridViewRow r)
+        {
+            _id = Convert.ToInt32(r.Cells["Id"].Value);
+            txtCodigo.Text = _id.ToString();
+            txtNombre.Text = Convert.ToString(r.Cells["nombre"].Value);
+            txtDescripcion.Text = Convert.ToString(r.Cells["descripcion"].Value);
+            cmbEstado.SelectedIndex = Convert.ToString(r.Cells["Estado"].Value) == "Activo" ? 0 : 1;
+        }
+
+        private void SeleccionarFila(int id)
+        {
+            foreach (DataGridViewRow r in dgvLista.Rows)
             {
-                string f = filtro.Trim().ToLower();
-                consulta = consulta.Where(t =>
-                    t.Nombre.ToLower().Contains(f) ||
-                    t.Descripcion.ToLower().Contains(f));
-            }
-
-            dgvTiposPrestamo.Rows.Clear();
-            foreach (var t in consulta)
-            {
-                dgvTiposPrestamo.Rows.Add(
-                    t.Nombre,
-                    "-",
-                    "-",
-                    "-",
-                    t.Descripcion,
-                    t.Estado ? "Activo" : "Inactivo"
-                );
-                dgvTiposPrestamo.Rows[dgvTiposPrestamo.Rows.Count - 1].Tag = t;
+                if (Convert.ToInt32(r.Cells["Id"].Value) != id) continue;
+                dgvLista.ClearSelection();
+                r.Selected = true;
+                dgvLista.CurrentCell = r.Cells[1];
+                CargarDesdeFila(r);
+                return;
             }
         }
 
-        private void EstablecerModoEdicion(bool habilitado)
+        // ====================== MODOS ======================
+        private void Habilitar(bool habilitar)
         {
-            txtNombreTipo.Enabled = habilitado;
-            txtDescripcion.Enabled = habilitado;
-            tglEstado.Enabled = habilitado;
-
-            btnGuardar.Enabled = habilitado;
-            btnLimpiar.Enabled = habilitado;
-            btnModificar.Enabled = !habilitado && _seleccionado != null;
-            btnDesactivar.Enabled = !habilitado && _seleccionado != null;
+            _editando = habilitar;
+            foreach (Control c in new Control[] { txtNombre, txtDescripcion, cmbEstado })
+                c.Enabled = habilitar;
         }
 
-        private void LimpiarCampos()
+        private void EstadoConsulta()
         {
-            _seleccionado = null;
-            txtNombreTipo.Clear();
+            Habilitar(false);
+            btnGuardar.Enabled = false;
+            btnModificar.Enabled = _id > 0;
+            btnEliminar.Enabled = _id > 0 && cmbEstado.SelectedIndex == 0;
+        }
+
+        private void Nuevo()
+        {
+            _id = 0;
+            txtCodigo.Text = "(automático)";
+            txtNombre.Clear();
             txtDescripcion.Clear();
-            tglEstado.Checked = true;
-            EstablecerModoEdicion(false);
+            cmbEstado.SelectedIndex = 0;
+            dgvLista.ClearSelection();
+            Habilitar(true);
+            btnGuardar.Enabled = true;
+            btnModificar.Enabled = false;
+            btnEliminar.Enabled = false;
+            txtNombre.Focus();
         }
 
-        private bool ValidarCampos()
+        private void Modificar()
         {
-            if (string.IsNullOrWhiteSpace(txtNombreTipo.Text))
+            if (_id <= 0)
             {
-                MessageBox.Show("Ingresa el nombre del tipo de préstamo.",
-                    "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtNombreTipo.Focus();
-                return false;
+                MessageBox.Show("Seleccione un registro de la lista para modificar.", "Aviso",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
             }
+            Habilitar(true);
+            btnGuardar.Enabled = true;
+            btnModificar.Enabled = false;
+            btnEliminar.Enabled = false;
+            txtNombre.Focus();
+        }
+
+        private void Limpiar()
+        {
+            if (!_editando) { Nuevo(); return; }
+            txtNombre.Clear();
+            txtDescripcion.Clear();
+            txtNombre.Focus();
+        }
+
+        // ====================== GUARDAR / INACTIVAR ======================
+        private bool Aviso(string mensaje, Control foco)
+        {
+            MessageBox.Show(mensaje, "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            if (foco != null) foco.Focus();
+            return false;
+        }
+
+        private bool Validar()
+        {
+            if (string.IsNullOrWhiteSpace(txtNombre.Text))
+                return Aviso("Ingrese el nombre del tipo de préstamo.", txtNombre);
+            if (txtNombre.Text.Trim().Length > 40)
+                return Aviso("Tipo de préstamo no puede exceder 40 caracteres.", txtNombre);
+            if (string.IsNullOrWhiteSpace(txtDescripcion.Text))
+                return Aviso("Ingrese la descripción.", txtDescripcion);
+            if (txtDescripcion.Text.Trim().Length > 200)
+                return Aviso("Descripción no puede exceder 200 caracteres.", txtDescripcion);
             return true;
         }
 
-        private void btnNuevo_Click(object sender, EventArgs e)
+        private void Guardar()
         {
-            LimpiarCampos();
-            EstablecerModoEdicion(true);
-            txtNombreTipo.Focus();
-        }
-
-        private void btnGuardar_Click(object sender, EventArgs e)
-        {
-            if (!ValidarCampos()) return;
+            if (!_editando || !Validar()) return;
 
             try
             {
-                using (SqlConnection conexion = Conexion.ObtenerConexion())
+                using (var cn = new SqlConnection(_connectionString))
                 {
-                    conexion.Open();
+                    cn.Open();
 
-                    if (_seleccionado == null)
+                    using (var chk = new SqlCommand(
+                        "SELECT COUNT(1) FROM TiposPrestamo WHERE nombre = @nombre AND idTipoPrestamo <> @id", cn))
                     {
-                        string insertSql = @"INSERT INTO TiposPrestamo
-                            (nombre, descripcion, estado)
-                            VALUES (@nombre, @descripcion, @estado)";
-
-                        using (SqlCommand cmd = new SqlCommand(insertSql, conexion))
+                        chk.Parameters.AddWithValue("@nombre", txtNombre.Text.Trim());
+                        chk.Parameters.AddWithValue("@id", _id);
+                        if (Convert.ToInt32(chk.ExecuteScalar()) > 0)
                         {
-                            AgregarParametrosTipo(cmd);
+                            MessageBox.Show("Ya existe un registro con ese nombre.", "Duplicado",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            txtNombre.Focus();
+                            return;
+                        }
+                    }
+
+                    bool esNuevo = _id == 0;
+                    string sql = esNuevo
+                        ? "INSERT INTO TiposPrestamo (nombre, descripcion, estado) VALUES (@nombre, @descripcion, @estado); SELECT CAST(SCOPE_IDENTITY() AS int);"
+                        : "UPDATE TiposPrestamo SET nombre = @nombre, descripcion = @descripcion, estado = @estado WHERE idTipoPrestamo = @id;";
+
+                    using (var cmd = new SqlCommand(sql, cn))
+                    {
+                        cmd.Parameters.AddWithValue("@nombre", txtNombre.Text.Trim());
+                        cmd.Parameters.AddWithValue("@descripcion", txtDescripcion.Text.Trim());
+                        cmd.Parameters.AddWithValue("@estado", cmbEstado.SelectedIndex == 0);
+                        if (esNuevo)
+                            _id = Convert.ToInt32(cmd.ExecuteScalar());
+                        else
+                        {
+                            cmd.Parameters.AddWithValue("@id", _id);
                             cmd.ExecuteNonQuery();
                         }
                     }
-                    else
-                    {
-                        string updateSql = @"UPDATE TiposPrestamo SET
-                            nombre = @nombre,
-                            descripcion = @descripcion,
-                            estado = @estado
-                            WHERE idTipoPrestamo = @idTipoPrestamo";
 
-                        using (SqlCommand cmd = new SqlCommand(updateSql, conexion))
-                        {
-                            cmd.Parameters.Add("@idTipoPrestamo", SqlDbType.Int).Value = _seleccionado.IdTipoPrestamo;
-                            AgregarParametrosTipo(cmd);
-                            cmd.ExecuteNonQuery();
-                        }
-                    }
+                    MessageBox.Show(esNuevo ? "Registro guardado correctamente." : "Registro actualizado correctamente.",
+                        "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
 
-                CargarTiposDesdeBD();
-                RefrescarGrilla(txtBuscar.Text);
-                LimpiarCampos();
-                MessageBox.Show("Tipo de préstamo guardado correctamente.", "Éxito",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                CargarLista();
+                SeleccionarFila(_id);
+                EstadoConsulta();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al guardar tipo de préstamo en SQL Server: " + ex.Message,
-                    "Base de Datos", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("No se pudo guardar el registro.\nDetalle: " + ex.Message, "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void AgregarParametrosTipo(SqlCommand cmd)
+        // Los registros no se borran: se marcan como inactivos
+        private void Inactivar()
         {
-            cmd.Parameters.Add("@nombre", SqlDbType.NVarChar, 100).Value = txtNombreTipo.Text.Trim();
-            cmd.Parameters.Add("@descripcion", SqlDbType.NVarChar, 250).Value =
-                string.IsNullOrWhiteSpace(txtDescripcion.Text) ? (object)DBNull.Value : txtDescripcion.Text.Trim();
-            cmd.Parameters.Add("@estado", SqlDbType.Bit).Value = tglEstado.Checked;
-        }
+            if (_id <= 0)
+            {
+                MessageBox.Show("Seleccione un registro de la lista.", "Aviso",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
 
-        private void btnModificar_Click(object sender, EventArgs e)
-        {
-            if (_seleccionado == null) return;
-            EstablecerModoEdicion(true);
-            txtNombreTipo.Focus();
-        }
-
-        private void btnDesactivar_Click(object sender, EventArgs e)
-        {
-            if (_seleccionado == null) return;
-
-            bool nuevoEstado = !_seleccionado.Estado;
-            string sql = "UPDATE TiposPrestamo SET estado = @estado WHERE idTipoPrestamo = @idTipoPrestamo";
+            if (MessageBox.Show("¿Desea inactivar este tipo de préstamo?\nEl registro no se elimina, solo pasa a estado Inactivo.",
+                    "Confirmar", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
 
             try
             {
-                using (SqlConnection conexion = Conexion.ObtenerConexion())
-                using (SqlCommand cmd = new SqlCommand(sql, conexion))
+                using (var cn = new SqlConnection(_connectionString))
+                using (var cmd = new SqlCommand("UPDATE TiposPrestamo SET estado = 0 WHERE idTipoPrestamo = @id", cn))
                 {
-                    conexion.Open();
-                    cmd.Parameters.Add("@estado", SqlDbType.Bit).Value = nuevoEstado;
-                    cmd.Parameters.Add("@idTipoPrestamo", SqlDbType.Int).Value = _seleccionado.IdTipoPrestamo;
+                    cmd.Parameters.AddWithValue("@id", _id);
+                    cn.Open();
                     cmd.ExecuteNonQuery();
                 }
 
-                CargarTiposDesdeBD();
-                RefrescarGrilla(txtBuscar.Text);
-                LimpiarCampos();
+                CargarLista();
+                SeleccionarFila(_id);
+                EstadoConsulta();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al actualizar estado en SQL Server: " + ex.Message,
-                    "Base de Datos", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("No se pudo inactivar el registro.\nDetalle: " + ex.Message, "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void btnLimpiar_Click(object sender, EventArgs e)
+        private void SoloNumeros_KeyPress(object sender, KeyPressEventArgs e)
         {
-            LimpiarCampos();
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+                e.Handled = true;
         }
 
-        private void btnBuscar_Click(object sender, EventArgs e)
+        private void lblTitulo_Click(object sender, EventArgs e)
         {
-            RefrescarGrilla(txtBuscar.Text);
-        }
 
-        private void txtBuscar_TextChanged(object sender, EventArgs e)
-        {
-            RefrescarGrilla(txtBuscar.Text);
-        }
-
-        private void btnImprimir_Click(object sender, EventArgs e)
-        {
-            MessageBox.Show($"Total de tipos de préstamo en vista: {dgvTiposPrestamo.Rows.Count}",
-                "Reporte de Tipos de Préstamo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-
-        private void btnCerrar_Click(object sender, EventArgs e)
-        {
-            Close();
-        }
-
-        private void dgvTiposPrestamo_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex < 0) return;
-
-            if (dgvTiposPrestamo.Rows[e.RowIndex].Tag is TipoPrestamoItem item)
-            {
-                _seleccionado = item;
-                txtNombreTipo.Text = item.Nombre;
-                txtDescripcion.Text = item.Descripcion;
-                tglEstado.Checked = item.Estado;
-                EstablecerModoEdicion(false);
-            }
-        }
-
-        private void txtNombreTipo_TextChanged(object sender, EventArgs e)
-        {
         }
     }
 }

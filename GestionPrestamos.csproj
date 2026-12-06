@@ -144,7 +144,44 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AmortizacionService.cs" />
+    <Compile Include="BuscarCliente.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BuscarCliente.Designer.cs">
+      <DependentUpon>BuscarCliente.cs</DependentUpon>
+    </Compile>
     <Compile Include="Conexion.cs" />
+    <Compile Include="FrmAperturaPrestamo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmAperturaPrestamo.Designer.cs">
+      <DependentUpon>FrmAperturaPrestamo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormNacionalidades.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormNacionalidades.Designer.cs">
+      <DependentUpon>FormNacionalidades.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormTiposAmortizacion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormTiposAmortizacion.Designer.cs">
+      <DependentUpon>FormTiposAmortizacion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormTiposDocumento.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormTiposDocumento.Designer.cs">
+      <DependentUpon>FormTiposDocumento.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormTiposPlazo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormTiposPlazo.Designer.cs">
+      <DependentUpon>FormTiposPlazo.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -206,6 +243,21 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="PruebaConexion.cs" />
+    <EmbeddedResource Include="BuscarCliente.resx">
+      <DependentUpon>BuscarCliente.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormNacionalidades.resx">
+      <DependentUpon>FormNacionalidades.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormTiposAmortizacion.resx">
+      <DependentUpon>FormTiposAmortizacion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormTiposDocumento.resx">
+      <DependentUpon>FormTiposDocumento.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormTiposPlazo.resx">
+      <DependentUpon>FormTiposPlazo.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmLogin.resx">
       <DependentUpon>FrmLogin.cs</DependentUpon>
     </EmbeddedResource>

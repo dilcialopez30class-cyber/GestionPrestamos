@@ -1,377 +1,439 @@
-﻿using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Security.Cryptography;
 using System.Windows.Forms;
 
 namespace GestionPrestamos
 {
     public partial class FrmUsuarios : Form
     {
-        private class RolItem
-        {
-            public int IdRol { get; set; }
-            public string Nombre { get; set; }
-            public override string ToString() => Nombre;
-        }
+        private readonly string _connectionString =
+            System.Configuration.ConfigurationManager.ConnectionStrings["GestionPrestamos"]?.ConnectionString
+            ?? "Server=localhost;Database=GestionPrestamos;Trusted_Connection=True;";
 
-        private class UsuarioItem
-        {
-            public int IdUsuario { get; set; }
-            public string NombreCompleto { get; set; }
-            public string Usuario { get; set; }
-            public string ClaveHash { get; set; }
-            public int IdRol { get; set; }
-            public string RolNombre { get; set; }
-            public bool Estado { get; set; }
-        }
+        private readonly Color _verde = Color.FromArgb(17, 110, 79);
+        private readonly Color _rojo = Color.FromArgb(185, 28, 28);
 
-        private readonly List<RolItem> _roles = new List<RolItem>();
-        private readonly List<UsuarioItem> _usuarios = new List<UsuarioItem>();
-        private UsuarioItem _seleccionado;
+        private const int IteracionesHash = 100000;
+
+        private int _id = 0;            // 0 = usuario nuevo
+        private bool _editando = false;
 
         public FrmUsuarios()
         {
             InitializeComponent();
+            EstilizarGrid();
+            EnlazarEventos();
         }
 
         private void FrmUsuarios_Load(object sender, EventArgs e)
         {
-            CargarRolesDesdeBD();
-            CargarUsuariosDesdeBD();
-            RefrescarGrilla();
-            LimpiarCampos();
-        }
-
-        private void CargarRolesDesdeBD()
-        {
-            _roles.Clear();
             cmbRol.Items.Clear();
+            cmbRol.Items.AddRange(new object[] { "Administrador", "Empleado", "Usuario" });
+            cmbEstado.Items.Clear();
+            cmbEstado.Items.AddRange(new object[] { "Activo", "Inactivo" });
+            CargarLista();
+            Nuevo();
+        }
 
-            string sql = @"SELECT idRol, ISNULL(nombre, '') AS nombre
-                           FROM Roles
-                           ORDER BY idRol";
+        private void EnlazarEventos()
+        {
+            this.Load += FrmUsuarios_Load;
 
+            btnNuevo.Click += (s, e) => Nuevo();
+            btnGuardar.Click += (s, e) => Guardar();
+            btnModificar.Click += (s, e) => Modificar();
+            btnEliminar.Click += (s, e) => Inactivar();
+            btnCerrar.Click += (s, e) => this.Close();
+
+            dgvLista.CellClick += DgvLista_CellClick;
+            dgvLista.CellFormatting += DgvLista_CellFormatting;
+            dgvLista.DataBindingComplete += (s, e) => ConfigurarColumnas();
+            cmbEstado.SelectedIndexChanged += (s, e) => ActualizarIconoEstado();
+        }
+
+        // ====================== CONTRASEÑAS (PBKDF2 con sal) ======================
+        // Formato guardado en contraseñaHash:  PBKDF2$iteraciones$sal$hash  (Base64)
+        public static string HashContrasena(string contrasena)
+        {
+            byte[] sal = new byte[16];
+            using (var rng = RandomNumberGenerator.Create())
+                rng.GetBytes(sal);
+
+            using (var kdf = new Rfc2898DeriveBytes(contrasena, sal, IteracionesHash))
+            {
+                byte[] hash = kdf.GetBytes(32);
+                return "PBKDF2$" + IteracionesHash + "$" + Convert.ToBase64String(sal) + "$" + Convert.ToBase64String(hash);
+            }
+        }
+
+        // Úsalo en el login: VerificarContrasena(textoEscrito, contraseñaHash leído de la BD)
+        public static bool VerificarContrasena(string contrasena, string almacenado)
+        {
+            if (string.IsNullOrEmpty(contrasena) || string.IsNullOrEmpty(almacenado)) return false;
+
+            string[] p = almacenado.Split('$');
+            int iteraciones;
+            if (p.Length != 4 || p[0] != "PBKDF2" || !int.TryParse(p[1], out iteraciones)) return false;
+
+            byte[] sal = Convert.FromBase64String(p[2]);
+            byte[] esperado = Convert.FromBase64String(p[3]);
+
+            using (var kdf = new Rfc2898DeriveBytes(contrasena, sal, iteraciones))
+            {
+                byte[] calculado = kdf.GetBytes(esperado.Length);
+                int diferencia = 0;
+                for (int i = 0; i < esperado.Length; i++)
+                    diferencia |= esperado[i] ^ calculado[i];
+                return diferencia == 0;
+            }
+        }
+
+        // ====================== ESTILO ======================
+        private void EstilizarGrid()
+        {
+            var g = dgvLista;
+            g.EnableHeadersVisualStyles = false;
+            g.BorderStyle = BorderStyle.None;
+            g.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            g.GridColor = Color.FromArgb(226, 232, 240);
+            g.AllowUserToResizeRows = false;
+            g.AllowUserToAddRows = false;
+            g.RowTemplate.Height = 34;
+            g.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            g.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            g.ColumnHeadersHeight = 38;
+            g.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(241, 245, 249);
+            g.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(51, 65, 85);
+            g.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(241, 245, 249);
+            g.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(51, 65, 85);
+            g.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            g.DefaultCellStyle.Font = new Font("Segoe UI", 9F);
+            g.DefaultCellStyle.ForeColor = Color.FromArgb(30, 41, 59);
+            g.DefaultCellStyle.SelectionBackColor = Color.FromArgb(167, 243, 208);
+            g.DefaultCellStyle.SelectionForeColor = Color.FromArgb(15, 23, 42);
+        }
+
+        private void ConfigurarColumnas()
+        {
+            foreach (DataGridViewColumn c in dgvLista.Columns)
+            {
+                switch (c.Name)
+                {
+                    case "Id": c.HeaderText = "ID"; c.FillWeight = 25; break;
+                    case "nombres": c.HeaderText = "Nombre"; break;
+                    case "apellidos": c.HeaderText = "Apellido"; break;
+                    case "nombreUsuario": c.HeaderText = "Usuario"; break;
+                    case "rol": c.HeaderText = "Rol"; break;
+                    case "Estado": c.HeaderText = "Estado"; c.FillWeight = 50; break;
+                    case "fechaCreacion":
+                        c.HeaderText = "Fecha Creación";
+                        c.DefaultCellStyle.Format = "dd/MM/yyyy";
+                        break;
+                }
+            }
+        }
+
+        private void DgvLista_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || dgvLista.Columns[e.ColumnIndex].Name != "Estado") return;
+            bool activo = Convert.ToString(e.Value) == "Activo";
+            e.CellStyle.ForeColor = activo ? _verde : _rojo;
+            e.CellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        }
+
+        private void ActualizarIconoEstado()
+        {
+            bool activo = cmbEstado.SelectedIndex <= 0;
+            lblEstadoIcono.Text = activo ? "✔" : "✖";
+            lblEstadoIcono.ForeColor = activo ? _verde : _rojo;
+        }
+
+        // ====================== DATOS ======================
+        private void CargarLista()
+        {
             try
             {
-                using (SqlConnection conexion = Conexion.ObtenerConexion())
-                using (SqlCommand cmd = new SqlCommand(sql, conexion))
+                using (var cn = new SqlConnection(_connectionString))
+                using (var da = new SqlDataAdapter(@"
+                    SELECT idUsuario AS Id, nombres, apellidos, nombreUsuario, rol,
+                           CASE WHEN estado = 1 THEN 'Activo' ELSE 'Inactivo' END AS Estado,
+                           fechaCreacion
+                    FROM Usuarios
+                    ORDER BY idUsuario", cn))
                 {
-                    conexion.Open();
-                    using (SqlDataReader dr = cmd.ExecuteReader())
-                    {
-                        while (dr.Read())
-                        {
-                            var rol = new RolItem
-                            {
-                                IdRol = dr.IsDBNull(0) ? 0 : dr.GetInt32(0),
-                                Nombre = dr.IsDBNull(1) ? string.Empty : dr.GetString(1)
-                            };
-                            _roles.Add(rol);
-                            cmbRol.Items.Add(rol);
-                        }
-                    }
+                    var dt = new DataTable();
+                    da.Fill(dt);
+                    dgvLista.DataSource = dt;
                 }
-
-                if (cmbRol.Items.Count > 0)
-                    cmbRol.SelectedIndex = 0;
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al cargar roles desde SQL Server: " + ex.Message,
-                    "Base de Datos", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error cargando los usuarios: " + ex.Message, "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void CargarUsuariosDesdeBD()
+        private void DgvLista_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            _usuarios.Clear();
+            if (e.RowIndex < 0) return;
+            CargarDesdeFila(dgvLista.Rows[e.RowIndex]);
+            EstadoConsulta();
+        }
 
-            string sql = @"SELECT u.idUsuario,
-                                  ISNULL(u.nombreCompleto, '') AS nombreCompleto,
-                                  ISNULL(u.usuario, '') AS usuario,
-                                  ISNULL(u.claveHash, '') AS claveHash,
-                                  ISNULL(u.idRol, 0) AS idRol,
-                                  ISNULL(r.nombre, '') AS rolNombre,
-                                  ISNULL(u.estado, 0) AS estado
-                           FROM Usuarios u
-                           LEFT JOIN Roles r ON u.idRol = r.idRol
-                           ORDER BY u.nombreCompleto, u.idUsuario DESC";
+        private void CargarDesdeFila(DataGridViewRow r)
+        {
+            _id = Convert.ToInt32(r.Cells["Id"].Value);
+            txtNombres.Text = Convert.ToString(r.Cells["nombres"].Value);
+            txtApellidos.Text = Convert.ToString(r.Cells["apellidos"].Value);
+            txtNombreUsuario.Text = Convert.ToString(r.Cells["nombreUsuario"].Value);
 
-            try
+            string rol = Convert.ToString(r.Cells["rol"].Value);
+            int pos = cmbRol.Items.IndexOf(rol);
+            if (pos < 0 && !string.IsNullOrWhiteSpace(rol))
             {
-                using (SqlConnection conexion = Conexion.ObtenerConexion())
-                using (SqlCommand cmd = new SqlCommand(sql, conexion))
-                {
-                    conexion.Open();
-                    using (SqlDataReader dr = cmd.ExecuteReader())
-                    {
-                        while (dr.Read())
-                        {
-                            _usuarios.Add(new UsuarioItem
-                            {
-                                IdUsuario = dr.IsDBNull(0) ? 0 : dr.GetInt32(0),
-                                NombreCompleto = dr.IsDBNull(1) ? string.Empty : dr.GetString(1),
-                                Usuario = dr.IsDBNull(2) ? string.Empty : dr.GetString(2),
-                                ClaveHash = dr.IsDBNull(3) ? string.Empty : dr.GetString(3),
-                                IdRol = dr.IsDBNull(4) ? 0 : dr.GetInt32(4),
-                                RolNombre = dr.IsDBNull(5) ? string.Empty : dr.GetString(5),
-                                Estado = !dr.IsDBNull(6) && dr.GetBoolean(6)
-                            });
-                        }
-                    }
-                }
+                cmbRol.Items.Add(rol);   // rol que no estaba en la lista base
+                pos = cmbRol.Items.Count - 1;
             }
-            catch (Exception ex)
+            cmbRol.SelectedIndex = pos;
+
+            cmbEstado.SelectedIndex = Convert.ToString(r.Cells["Estado"].Value) == "Activo" ? 0 : 1;
+            txtContrasena.Clear();
+            txtConfirmar.Clear();
+        }
+
+        private void SeleccionarFila(int id)
+        {
+            foreach (DataGridViewRow r in dgvLista.Rows)
             {
-                MessageBox.Show("Error al cargar usuarios desde SQL Server: " + ex.Message,
-                    "Base de Datos", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (Convert.ToInt32(r.Cells["Id"].Value) != id) continue;
+                dgvLista.ClearSelection();
+                r.Selected = true;
+                dgvLista.CurrentCell = r.Cells[1];
+                CargarDesdeFila(r);
+                return;
             }
         }
 
-        private void RefrescarGrilla(string filtro = "")
+        // ====================== MODOS ======================
+        private void Habilitar(bool habilitar)
         {
-            var consulta = _usuarios.AsEnumerable();
+            _editando = habilitar;
+            foreach (Control c in new Control[] { txtNombres, txtApellidos, txtNombreUsuario, cmbRol, cmbEstado, txtContrasena, txtConfirmar })
+                c.Enabled = habilitar;
+        }
 
-            if (!string.IsNullOrWhiteSpace(filtro))
+        private void EstadoConsulta()
+        {
+            Habilitar(false);
+            btnGuardar.Enabled = false;
+            btnModificar.Enabled = _id > 0;
+            btnEliminar.Enabled = _id > 0 && cmbEstado.SelectedIndex == 0;
+        }
+
+        private void Nuevo()
+        {
+            _id = 0;
+            txtNombres.Clear();
+            txtApellidos.Clear();
+            txtNombreUsuario.Clear();
+            txtContrasena.Clear();
+            txtConfirmar.Clear();
+            cmbRol.SelectedIndex = -1;
+            cmbEstado.SelectedIndex = 0;
+            dgvLista.ClearSelection();
+            Habilitar(true);
+            btnGuardar.Enabled = true;
+            btnModificar.Enabled = false;
+            btnEliminar.Enabled = false;
+            txtNombres.Focus();
+        }
+
+        private void Modificar()
+        {
+            if (_id <= 0)
             {
-                string f = filtro.Trim().ToLower();
-                consulta = consulta.Where(u =>
-                    u.Usuario.ToLower().Contains(f) ||
-                    u.NombreCompleto.ToLower().Contains(f) ||
-                    u.RolNombre.ToLower().Contains(f));
+                MessageBox.Show("Seleccione un usuario de la lista para modificar.", "Aviso",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
             }
+            Habilitar(true);
+            btnGuardar.Enabled = true;
+            btnModificar.Enabled = false;
+            btnEliminar.Enabled = false;
+            txtNombres.Focus();
+        }
 
-            dgvUsuarios.Rows.Clear();
-            foreach (var u in consulta)
+        // ====================== GUARDAR / INACTIVAR ======================
+        private bool Aviso(string mensaje, Control foco)
+        {
+            MessageBox.Show(mensaje, "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            if (foco != null) foco.Focus();
+            return false;
+        }
+
+        private bool Validar()
+        {
+            if (string.IsNullOrWhiteSpace(txtNombres.Text))
+                return Aviso("Ingrese los nombres del usuario.", txtNombres);
+            if (txtNombres.Text.Trim().Length > 80)
+                return Aviso("Los nombres no pueden exceder 80 caracteres.", txtNombres);
+
+            if (string.IsNullOrWhiteSpace(txtApellidos.Text))
+                return Aviso("Ingrese los apellidos del usuario.", txtApellidos);
+            if (txtApellidos.Text.Trim().Length > 80)
+                return Aviso("Los apellidos no pueden exceder 80 caracteres.", txtApellidos);
+
+            string usuario = txtNombreUsuario.Text.Trim();
+            if (usuario.Length == 0)
+                return Aviso("Ingrese el nombre de usuario.", txtNombreUsuario);
+            if (usuario.Length > 50)
+                return Aviso("El nombre de usuario no puede exceder 50 caracteres.", txtNombreUsuario);
+            if (usuario.Contains(" "))
+                return Aviso("El nombre de usuario no puede contener espacios.", txtNombreUsuario);
+
+            if (cmbRol.SelectedIndex < 0)
+                return Aviso("Seleccione un rol.", cmbRol);
+
+            bool hayClave = txtContrasena.Text.Length > 0 || txtConfirmar.Text.Length > 0;
+            if (_id == 0 && !hayClave)
+                return Aviso("Ingrese una contraseña para el nuevo usuario.", txtContrasena);
+
+            if (hayClave)
             {
-                dgvUsuarios.Rows.Add(
-                    u.Usuario,
-                    u.NombreCompleto,
-                    u.RolNombre,
-                    "-",
-                    "-",
-                    u.Estado ? "Activo" : "Inactivo"
-                );
-                dgvUsuarios.Rows[dgvUsuarios.Rows.Count - 1].Tag = u;
+                if (txtContrasena.Text.Length < 6)
+                    return Aviso("La contraseña debe tener al menos 6 caracteres.", txtContrasena);
+                if (txtContrasena.Text != txtConfirmar.Text)
+                    return Aviso("La contraseña y su confirmación no coinciden.", txtConfirmar);
             }
-        }
 
-        private void EstablecerModoEdicion(bool habilitado)
-        {
-            txtNombreCompleto.Enabled = habilitado;
-            txtUsuario.Enabled = habilitado;
-            txtContraseña.Enabled = habilitado;
-            cmbRol.Enabled = habilitado;
-            tglEstado.Enabled = habilitado;
-
-            btnGuardar.Enabled = habilitado;
-            btnLimpiar.Enabled = habilitado;
-            btnModificar.Enabled = !habilitado && _seleccionado != null;
-            btnDesactivar.Enabled = !habilitado && _seleccionado != null;
-        }
-
-        private void LimpiarCampos()
-        {
-            _seleccionado = null;
-            txtNombreCompleto.Clear();
-            txtUsuario.Clear();
-            txtContraseña.Clear();
-            if (cmbRol.Items.Count > 0)
-                cmbRol.SelectedIndex = 0;
-            txtCorreo.Clear();
-            txtTelefono.Clear();
-            txtObservaciones.Clear();
-            tglEstado.Checked = true;
-            EstablecerModoEdicion(false);
-        }
-
-        private int ObtenerIdRolSeleccionado()
-        {
-            if (cmbRol.SelectedItem is RolItem rol)
-                return rol.IdRol;
-
-            var match = _roles.FirstOrDefault(r =>
-                string.Equals(r.Nombre, cmbRol.Text.Trim(), StringComparison.OrdinalIgnoreCase));
-
-            return match?.IdRol ?? 0;
-        }
-
-        private bool ValidarCampos()
-        {
-            if (string.IsNullOrWhiteSpace(txtNombreCompleto.Text) ||
-                string.IsNullOrWhiteSpace(txtUsuario.Text) ||
-                string.IsNullOrWhiteSpace(txtContraseña.Text) ||
-                ObtenerIdRolSeleccionado() <= 0)
-            {
-                MessageBox.Show("Completa los campos obligatorios marcados con * y selecciona un rol válido.",
-                    "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return false;
-            }
             return true;
         }
 
-        private void btnNuevo_Click(object sender, EventArgs e)
+        private void Guardar()
         {
-            LimpiarCampos();
-            EstablecerModoEdicion(true);
-            txtNombreCompleto.Focus();
-        }
-
-        private void btnGuardar_Click(object sender, EventArgs e)
-        {
-            if (!ValidarCampos()) return;
-
-            int idRol = ObtenerIdRolSeleccionado();
+            if (!_editando || !Validar()) return;
 
             try
             {
-                using (SqlConnection conexion = Conexion.ObtenerConexion())
+                using (var cn = new SqlConnection(_connectionString))
                 {
-                    conexion.Open();
+                    cn.Open();
 
-                    if (_seleccionado == null)
+                    using (var chk = new SqlCommand(
+                        "SELECT COUNT(1) FROM Usuarios WHERE nombreUsuario = @usuario AND idUsuario <> @id", cn))
                     {
-                        string insertSql = @"INSERT INTO Usuarios
-                            (nombreCompleto, usuario, claveHash, idRol, estado)
-                            VALUES (@nombreCompleto, @usuario, @claveHash, @idRol, @estado)";
-
-                        using (SqlCommand cmd = new SqlCommand(insertSql, conexion))
+                        chk.Parameters.AddWithValue("@usuario", txtNombreUsuario.Text.Trim());
+                        chk.Parameters.AddWithValue("@id", _id);
+                        if (Convert.ToInt32(chk.ExecuteScalar()) > 0)
                         {
-                            AgregarParametrosUsuario(cmd, idRol);
+                            MessageBox.Show("Ya existe un usuario con ese nombre de usuario.", "Duplicado",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            txtNombreUsuario.Focus();
+                            return;
+                        }
+                    }
+
+                    bool esNuevo = _id == 0;
+                    bool cambiaClave = txtContrasena.Text.Length > 0;
+
+                    string sql = esNuevo
+                        ? @"INSERT INTO Usuarios (nombres, apellidos, nombreUsuario, [contraseñaHash], rol, estado, fechaCreacion)
+                            VALUES (@nombres, @apellidos, @usuario, @hash, @rol, @estado, SYSDATETIME());
+                            SELECT CAST(SCOPE_IDENTITY() AS int);"
+                        : @"UPDATE Usuarios SET nombres = @nombres, apellidos = @apellidos, nombreUsuario = @usuario,
+                                   rol = @rol, estado = @estado"
+                          + (cambiaClave ? ", [contraseñaHash] = @hash" : "")
+                          + " WHERE idUsuario = @id;";
+
+                    using (var cmd = new SqlCommand(sql, cn))
+                    {
+                        cmd.Parameters.AddWithValue("@nombres", txtNombres.Text.Trim());
+                        cmd.Parameters.AddWithValue("@apellidos", txtApellidos.Text.Trim());
+                        cmd.Parameters.AddWithValue("@usuario", txtNombreUsuario.Text.Trim());
+                        cmd.Parameters.AddWithValue("@rol", cmbRol.SelectedItem.ToString());
+                        cmd.Parameters.AddWithValue("@estado", cmbEstado.SelectedIndex == 0);
+                        if (esNuevo || cambiaClave)
+                            cmd.Parameters.AddWithValue("@hash", HashContrasena(txtContrasena.Text));
+
+                        if (esNuevo)
+                            _id = Convert.ToInt32(cmd.ExecuteScalar());
+                        else
+                        {
+                            cmd.Parameters.AddWithValue("@id", _id);
                             cmd.ExecuteNonQuery();
                         }
                     }
-                    else
-                    {
-                        string updateSql = @"UPDATE Usuarios SET
-                            nombreCompleto = @nombreCompleto,
-                            usuario = @usuario,
-                            claveHash = @claveHash,
-                            idRol = @idRol,
-                            estado = @estado
-                            WHERE idUsuario = @idUsuario";
 
-                        using (SqlCommand cmd = new SqlCommand(updateSql, conexion))
-                        {
-                            cmd.Parameters.AddWithValue("@idUsuario", _seleccionado.IdUsuario);
-                            AgregarParametrosUsuario(cmd, idRol);
-                            cmd.ExecuteNonQuery();
-                        }
-                    }
+                    MessageBox.Show(esNuevo ? "Usuario guardado correctamente." : "Usuario actualizado correctamente.",
+                        "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
 
-                CargarUsuariosDesdeBD();
-                RefrescarGrilla(txtBuscar.Text);
-                LimpiarCampos();
-                MessageBox.Show("Usuario guardado correctamente.", "Éxito",
+                CargarLista();
+                SeleccionarFila(_id);
+                EstadoConsulta();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo guardar el usuario.\nDetalle: " + ex.Message, "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        // Los usuarios no se borran: se marcan como inactivos
+        private void Inactivar()
+        {
+            if (_id <= 0)
+            {
+                MessageBox.Show("Seleccione un usuario de la lista.", "Aviso",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error al guardar usuario en SQL Server: " + ex.Message,
-                    "Base de Datos", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
 
-        private void AgregarParametrosUsuario(SqlCommand cmd, int idRol)
-        {
-            cmd.Parameters.AddWithValue("@nombreCompleto", txtNombreCompleto.Text.Trim());
-            cmd.Parameters.AddWithValue("@usuario", txtUsuario.Text.Trim());
-            cmd.Parameters.AddWithValue("@claveHash", txtContraseña.Text);
-            cmd.Parameters.AddWithValue("@idRol", idRol);
-            cmd.Parameters.AddWithValue("@estado", tglEstado.Checked);
-        }
-
-        private void btnModificar_Click(object sender, EventArgs e)
-        {
-            if (_seleccionado == null) return;
-            EstablecerModoEdicion(true);
-            txtNombreCompleto.Focus();
-        }
-
-        private void btnDesactivar_Click(object sender, EventArgs e)
-        {
-            if (_seleccionado == null) return;
-
-            bool nuevoEstado = !_seleccionado.Estado;
-            string sql = "UPDATE Usuarios SET estado = @estado WHERE idUsuario = @idUsuario";
+            if (MessageBox.Show("¿Desea inactivar este usuario?\nEl registro no se elimina, solo pasa a estado Inactivo.",
+                    "Confirmar", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
 
             try
             {
-                using (SqlConnection conexion = Conexion.ObtenerConexion())
-                using (SqlCommand cmd = new SqlCommand(sql, conexion))
+                using (var cn = new SqlConnection(_connectionString))
                 {
-                    conexion.Open();
-                    cmd.Parameters.AddWithValue("@estado", nuevoEstado);
-                    cmd.Parameters.AddWithValue("@idUsuario", _seleccionado.IdUsuario);
-                    cmd.ExecuteNonQuery();
+                    cn.Open();
+
+                    // Nunca dejar el sistema sin un administrador activo
+                    if (Convert.ToString(cmbRol.SelectedItem) == "Administrador")
+                    {
+                        using (var chk = new SqlCommand(
+                            "SELECT COUNT(1) FROM Usuarios WHERE rol = 'Administrador' AND estado = 1 AND idUsuario <> @id", cn))
+                        {
+                            chk.Parameters.AddWithValue("@id", _id);
+                            if (Convert.ToInt32(chk.ExecuteScalar()) == 0)
+                            {
+                                MessageBox.Show("No se puede inactivar al único administrador activo del sistema.",
+                                    "Regla de negocio", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                return;
+                            }
+                        }
+                    }
+
+                    using (var cmd = new SqlCommand("UPDATE Usuarios SET estado = 0 WHERE idUsuario = @id", cn))
+                    {
+                        cmd.Parameters.AddWithValue("@id", _id);
+                        cmd.ExecuteNonQuery();
+                    }
                 }
 
-                CargarUsuariosDesdeBD();
-                RefrescarGrilla(txtBuscar.Text);
-                LimpiarCampos();
+                CargarLista();
+                SeleccionarFila(_id);
+                EstadoConsulta();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al cambiar estado del usuario: " + ex.Message,
-                    "Base de Datos", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("No se pudo inactivar el usuario.\nDetalle: " + ex.Message, "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-
-        private void btnLimpiar_Click(object sender, EventArgs e)
-        {
-            LimpiarCampos();
-        }
-
-        private void btnBuscar_Click(object sender, EventArgs e)
-        {
-            RefrescarGrilla(txtBuscar.Text);
-        }
-
-        private void txtBuscar_TextChanged(object sender, EventArgs e)
-        {
-            RefrescarGrilla(txtBuscar.Text);
-        }
-
-        private void btnImprimir_Click(object sender, EventArgs e)
-        {
-            MessageBox.Show($"Total de usuarios en vista: {dgvUsuarios.Rows.Count}",
-                "Reporte de Usuarios", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-
-        private void btnCerrar_Click(object sender, EventArgs e)
-        {
-            Close();
-        }
-
-        private void dgvUsuarios_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex < 0) return;
-
-            if (dgvUsuarios.Rows[e.RowIndex].Tag is UsuarioItem item)
-            {
-                _seleccionado = item;
-                txtNombreCompleto.Text = item.NombreCompleto;
-                txtUsuario.Text = item.Usuario;
-                txtContraseña.Text = item.ClaveHash;
-                tglEstado.Checked = item.Estado;
-
-                var rolMatch = cmbRol.Items.Cast<RolItem>()
-                    .FirstOrDefault(r => r.IdRol == item.IdRol);
-                if (rolMatch != null)
-                    cmbRol.SelectedItem = rolMatch;
-
-                EstablecerModoEdicion(false);
-            }
-        }
-
-        private void dgvUsuarios_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-        }
-
-        private void txtObservaciones_TextChanged(object sender, EventArgs e)
-        {
         }
     }
 }

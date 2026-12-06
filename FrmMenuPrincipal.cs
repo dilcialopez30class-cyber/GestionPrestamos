@@ -1,158 +1,234 @@
-﻿using Microsoft.Data.SqlClient;
-using System;
-using System.Globalization;
-using System.Linq;
+﻿using System;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace GestionPrestamos
 {
     public partial class FrmMenuPrincipal : Form
     {
-        private static readonly CultureInfo CulturaRD = new CultureInfo("es-DO");
+        private readonly Color _colorNavActivo = Color.FromArgb(22, 128, 86);
 
         public FrmMenuPrincipal()
         {
             InitializeComponent();
+            EnlazarFichasDesplegables();
+        }
+
+        public FrmMenuPrincipal(string usuario, string rol) : this()
+        {
+            if (lblUsuarioActual != null && !string.IsNullOrWhiteSpace(usuario))
+                lblUsuarioActual.Text = usuario;
+
+            if (lblRolActual != null && !string.IsNullOrWhiteSpace(rol))
+                lblRolActual.Text = rol;
         }
 
         private void FrmMenuPrincipal_Load(object sender, EventArgs e)
         {
             this.WindowState = FormWindowState.Maximized;
-            CargarResumenDashboardDesdeBD();
+            if (lblIndicadorModulo != null)
+                lblIndicadorModulo.Text = "Aquí se mostrará la ventana que seleccione.";
         }
 
-        private void CargarResumenDashboardDesdeBD()
+        private void EnlazarFichasDesplegables()
         {
-            try
+            btnSecMantenimientos.Click += (s, e) =>
+                AlternarFicha(flpMantenimientos, btnSecMantenimientos, "  ⚙   Mantenimientos");
+
+            btnSecOperaciones.Click += (s, e) =>
+                AlternarFicha(flpOperaciones, btnSecOperaciones, "  ⚙   Operaciones");
+
+            btnConsultas.Click += (s, e) =>
+                AlternarFicha(flpConsultas, btnConsultas, "  🔍   Consultas");
+
+            btnReportes.Click += (s, e) =>
+                AlternarFicha(flpReportes, btnReportes, "  📊   Reportes");
+
+            btnTiposDoc.Click += (s, e) =>
             {
-                using (SqlConnection conexion = Conexion.ObtenerConexion())
-                {
-                    conexion.Open();
+                MarcarBotonActivo(btnTiposDoc);
+                MostrarModuloPendiente("Tipos de Documentos");
+            };
 
-                    int totalClientes = ObtenerEscalarEntero(conexion,
-                        "SELECT COUNT(*) FROM Clientes WHERE estado = 'Activo'");
-
-                    int totalTipos = ObtenerEscalarEntero(conexion,
-                        "SELECT COUNT(*) FROM TiposPrestamo WHERE estado = 1");
-
-                    ActualizarEtiquetaSiExiste("lblTotalClientes", totalClientes.ToString("N0", CulturaRD));
-                    ActualizarEtiquetaSiExiste("lblTotalTiposPrestamo", totalTipos.ToString("N0", CulturaRD));
-                    ActualizarEtiquetaSiExiste("lblTotalCajas", "0");
-                    ActualizarEtiquetaSiExiste("lblSaldoTotal", $"RD$ {0m.ToString("N2", CulturaRD)}");
-                }
-            }
-            catch (Exception ex)
+            btnNacionalidades.Click += (s, e) =>
             {
-                System.Diagnostics.Debug.WriteLine($"Error al cargar resumen del dashboard: {ex.Message}");
+                MarcarBotonActivo(btnNacionalidades);
+                MostrarModuloPendiente("Nacionalidades");
+            };
+
+            btnTiposPlazo.Click += (s, e) =>
+            {
+                MarcarBotonActivo(btnTiposPlazo);
+                MostrarModuloPendiente("Tipos de Plazo");
+            };
+
+            btnTiposAmort.Click += (s, e) =>
+            {
+                MarcarBotonActivo(btnTiposAmort);
+                MostrarModuloPendiente("Tipos de Amortización");
+            };
+
+            btnConsultaGarantes.Click += (s, e) =>
+            {
+                MarcarBotonActivo(btnConsultaGarantes);
+                MostrarModuloPendiente("Consulta Garantes");
+            };
+
+            btnConsultaUsuarios.Click += (s, e) =>
+            {
+                MarcarBotonActivo(btnConsultaUsuarios);
+                MostrarModuloPendiente("Consulta Usuarios");
+            };
+
+            btnConsultaMora.Click += (s, e) =>
+            {
+                MarcarBotonActivo(btnConsultaMora);
+                MostrarModuloPendiente("Consulta Cartera y Mora");
+            };
+
+            btnReporteIngresos.Click += (s, e) =>
+            {
+                MarcarBotonActivo(btnReporteIngresos);
+                MostrarModuloPendiente("Reporte de Ingresos");
+            };
+        }
+
+        private void AlternarFicha(FlowLayoutPanel contenedor, Guna.UI2.WinForms.Guna2Button encabezado, string tituloBase)
+        {
+            bool abrir = !contenedor.Visible;
+            contenedor.Visible = abrir;
+
+            int anchoTotal = encabezado.Width;
+            string flecha = abrir ? "⌄" : "›";
+            int espacios = Math.Max(4, (anchoTotal / 8) - tituloBase.Length);
+            encabezado.Text = tituloBase + new string(' ', espacios) + flecha;
+        }
+
+        private void MarcarBotonActivo(Guna.UI2.WinForms.Guna2Button activo)
+        {
+            var navegables = new[]
+            {
+                btnClientes,
+                btnTiposDoc,
+                btnNacionalidades,
+                btnTiposPlazo,
+                btnTiposPrestamo,
+                btnTiposAmort,
+                btnUsuarios,
+                btnAperturaPrestamo,
+                btnRecibos,
+                btnRenovacion,
+               
+                btnConsultaCliente,
+                btnConsultaPrestamos,
+                btnConsultaTiposPrestamos,
+                btnConsultaGarantes,
+                btnConsultaUsuarios,
+                btnConsultaMora,
+                btnReportePrestamos,
+                btnReporteCartera,
+                btnReporteIngresos
+            };
+
+            foreach (var btn in navegables)
+            {
+                bool esActivo = activo != null && btn == activo;
+                btn.FillColor = esActivo ? _colorNavActivo : Color.Transparent;
+                btn.ForeColor = esActivo ? Color.White : Color.FromArgb(236, 253, 245);
+                btn.Font = new Font(btn.Font, esActivo ? FontStyle.Bold : FontStyle.Regular);
             }
         }
 
-        private int ObtenerEscalarEntero(SqlConnection conexion, string sql)
+        private void MostrarModuloPendiente(string nombreModulo)
         {
-            using (SqlCommand cmd = new SqlCommand(sql, conexion))
-            {
-                object resultado = cmd.ExecuteScalar();
-                return resultado != null && resultado != DBNull.Value ? Convert.ToInt32(resultado) : 0;
-            }
+            if (lblIndicadorModulo != null)
+                lblIndicadorModulo.Text = $"Módulo seleccionado: {nombreModulo}";
+
+            MessageBox.Show($"El módulo de \"{nombreModulo}\" aún está en construcción o pendiente de conectar.",
+                "Módulo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            if (lblIndicadorModulo != null)
+                lblIndicadorModulo.Text = "Aquí se mostrará la ventana que seleccione.";
         }
 
-        private void ActualizarEtiquetaSiExiste(string nombreControl, string valor)
+        private void AbrirFormularioModal(Form formulario, string nombreModulo)
         {
-            if (this.Controls.Find(nombreControl, true).FirstOrDefault() is Label lbl)
-            {
-                lbl.Text = valor;
-            }
-        }
+            if (lblIndicadorModulo != null)
+                lblIndicadorModulo.Text = $"Abriendo: {nombreModulo}";
 
-        private void AbrirFormularioModal(Form formulario)
-        {
             using (formulario)
             {
                 formulario.ShowDialog(this);
             }
-            CargarResumenDashboardDesdeBD();
+
+            if (lblIndicadorModulo != null)
+                lblIndicadorModulo.Text = "Aquí se mostrará la ventana que seleccione.";
         }
 
-        // --- MENÚ LATERAL: MÓDULOS GENERALES ---
+        // --- MANTENIMIENTOS ---
         private void btnClientes_Click(object sender, EventArgs e)
         {
-            AbrirFormularioModal(new FrmClientes());
+            MarcarBotonActivo(btnClientes);
+            AbrirFormularioModal(new FrmClientes(), "Clientes");
         }
 
         private void btnTiposPrestamo_Click(object sender, EventArgs e)
         {
-            AbrirFormularioModal(new FrmTiposPrestamo());
+            MarcarBotonActivo(btnTiposPrestamo);
+            AbrirFormularioModal(new FrmTiposPrestamo(), "Tipos de Préstamo");
         }
 
+        private void btnUsuarios_Click(object sender, EventArgs e)
+        {
+            MarcarBotonActivo(btnUsuarios);
+            AbrirFormularioModal(new FrmUsuarios(), "Usuarios");
+        }
+
+        // --- OPERACIONES ---
         private void btnAperturaPrestamo_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Módulo de Apertura de Préstamos.", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MarcarBotonActivo(btnAperturaPrestamo);
+            MostrarModuloPendiente("Apertura de Préstamos");
         }
 
         private void btnRecibos_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Módulo de Recibo de Ingresos.", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MarcarBotonActivo(btnRecibos);
+            MostrarModuloPendiente("Recibos de Ingresos");
         }
 
         private void btnRenovacion_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Módulo de Renovación de Préstamos.", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MarcarBotonActivo(btnRenovacion);
+            MostrarModuloPendiente("Renovación de Préstamos");
         }
 
-        private void btnConsultas_Click(object sender, EventArgs e)
-        {
-            AbrirFormularioModal(new FormConsultas());
-        }
-
-        private void btnSalir_Click(object sender, EventArgs e)
-        {
-            Close();
-        }
-
-        // --- ACCESOS RÁPIDOS: ACCIONES Y VISTAS PUNTUALES ---
-        private void cardNuevoCliente_Click(object sender, EventArgs e)
-        {
-            AbrirFormularioModal(new FrmClientes());
-        }
-
-        private void cardCalcularApertura_Click(object sender, EventArgs e)
-        {
-            MessageBox.Show("Acceso rápido: Simular y calcular apertura de préstamo.", "Acceso Rápido", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-
-        private void cardCobrarCuota_Click(object sender, EventArgs e)
-        {
-            MessageBox.Show("Acceso rápido: Registrar cobro de cuota / recibo.", "Acceso Rápido", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-
-        private void cardPrestamosActivos_Click(object sender, EventArgs e)
-        {
-            AbrirFormularioModal(new FormConsultaPrestamos());
-        }
-
-        private void cardCarteraMora_Click(object sender, EventArgs e)
-        {
-            AbrirFormularioModal(new FormConsultasCliente());
-        }
-
-        private void cardRenovarActivo_Click(object sender, EventArgs e)
-        {
-            MessageBox.Show("Acceso rápido: Renovar préstamo activo.", "Acceso Rápido", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
+        // --- CONSULTAS ---
+      
+        
 
         private void btnConsultaCliente_Click(object sender, EventArgs e)
         {
-            AbrirFormularioModal(new FormConsultasCliente());
+            MarcarBotonActivo(btnConsultaCliente);
+            AbrirFormularioModal(new FormConsultasCliente(), "Consulta Clientes");
         }
 
         private void btnConsultaPrestamos_Click(object sender, EventArgs e)
         {
-            AbrirFormularioModal(new FormConsultaPrestamos());
+            MarcarBotonActivo(btnConsultaPrestamos);
+            AbrirFormularioModal(new FormConsultaPrestamos(), "Consulta Préstamos");
         }
 
         private void btnConsultaTiposPrestamos_Click(object sender, EventArgs e)
         {
-            AbrirFormularioModal(new FormConsultaTiposPrestamos());
+            MarcarBotonActivo(btnConsultaTiposPrestamos);
+            AbrirFormularioModal(new FormConsultaTiposPrestamos(), "Tipos de Préstamo");
+        }
+
+        // --- SALIR / CERRAR SESIÓN ---
+        private void btnSalir_Click(object sender, EventArgs e)
+        {
+            Close();
         }
     }
 }
