@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Data;
-using System.Data.SqlClient;
 using System.Drawing;
 using System.Globalization;
 using System.Linq;
@@ -8,6 +7,7 @@ using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using Guna2Button = Guna.UI2.WinForms.Guna2Button;
 using Guna2TextBox = Guna.UI2.WinForms.Guna2TextBox;
+using Microsoft.Data.SqlClient;
 
 namespace GestionPrestamos
 {
@@ -51,7 +51,11 @@ namespace GestionPrestamos
 
         private void FrmClientes_Load(object sender, EventArgs e)
         {
-            this.WindowState = FormWindowState.Maximized;
+            // Solo se maximiza cuando el formulario se abre como ventana propia.
+            // Dentro de FrmMenuPrincipal se muestra embebido en el panel central.
+            if (this.TopLevel)
+                this.WindowState = FormWindowState.Maximized;
+
             CargarCatalogos();
             CargarListadoClientes();
             PrepararNuevoCliente();
@@ -626,7 +630,8 @@ namespace GestionPrestamos
                         idCliente,
                         numeroDocumento AS Documento,
                         (nombre + ' ' + apellido) AS NombreCompleto,
-                        CASE WHEN estado = 1 THEN 'Activo' ELSE 'Inactivo' END AS Estado
+                        CASE WHEN UPPER(LTRIM(RTRIM(CONVERT(nvarchar(30), estado))))
+                                  IN ('1', 'ACTIVO', 'ACTIVE') THEN 'Activo' ELSE 'Inactivo' END AS Estado
                     FROM Clientes
                     WHERE (@filtro = ''
                         OR numeroDocumento LIKE '%' + @filtro + '%'
@@ -818,6 +823,32 @@ namespace GestionPrestamos
             txtNumeroDocumento.Focus();
         }
 
+        // Punto de entrada usado por el menú "Registrar cliente" del contenedor.
+        public void IniciarNuevoCliente()
+        {
+            PrepararNuevoCliente();
+            ResaltarSubTab(btnSubDatosGenerales);
+            MostrarSeccionCentro("DatosGenerales");
+        }
+
+        // La columna Clientes.estado es nvarchar y puede contener "Activo",
+        // "Inactivo" o valores heredados como 1/0. Se interpreta sin forzar
+        // conversiones numéricas en SQL Server ni en C#.
+        private static bool EsEstadoActivo(object valor)
+        {
+            if (valor == null || valor == DBNull.Value) return false;
+            if (valor is bool) return (bool)valor;
+
+            string texto = Convert.ToString(valor).Trim();
+            int numero;
+            if (int.TryParse(texto, out numero)) return numero != 0;
+
+            return texto.Equals("Activo", StringComparison.OrdinalIgnoreCase)
+                || texto.Equals("Active", StringComparison.OrdinalIgnoreCase)
+                || texto.Equals("Si", StringComparison.OrdinalIgnoreCase)
+                || texto.Equals("Sí", StringComparison.OrdinalIgnoreCase);
+        }
+
         private void LimpiarCampos()
         {
             _idClienteSeleccionado = 0;
@@ -983,7 +1014,7 @@ namespace GestionPrestamos
                             cmd.Parameters.AddWithValue("@direccion", string.IsNullOrWhiteSpace(dirCompleta) ? (object)DBNull.Value : dirCompleta);
                             cmd.Parameters.AddWithValue("@referenciaDireccion", string.IsNullOrWhiteSpace(txtReferenciaDireccion.Text) ? (object)DBNull.Value : txtReferenciaDireccion.Text.Trim());
                             cmd.Parameters.AddWithValue("@limiteCredito", limite);
-                            cmd.Parameters.AddWithValue("@estado", swEstadoCliente.Checked ? 1 : 0);
+                            cmd.Parameters.Add("@estado", SqlDbType.NVarChar, 30).Value = swEstadoCliente.Checked ? "Activo" : "Inactivo";
                             cmd.Parameters.AddWithValue("@idUsuarioCreacion", _idUsuarioActual);
 
                             nuevoIdCliente = Convert.ToInt32(cmd.ExecuteScalar());
@@ -1069,7 +1100,7 @@ namespace GestionPrestamos
                             cmd.Parameters.AddWithValue("@direccion", string.IsNullOrWhiteSpace(dirCompleta) ? (object)DBNull.Value : dirCompleta);
                             cmd.Parameters.AddWithValue("@referenciaDireccion", string.IsNullOrWhiteSpace(txtReferenciaDireccion.Text) ? (object)DBNull.Value : txtReferenciaDireccion.Text.Trim());
                             cmd.Parameters.AddWithValue("@limiteCredito", limite);
-                            cmd.Parameters.AddWithValue("@estado", swEstadoCliente.Checked ? 1 : 0);
+                            cmd.Parameters.Add("@estado", SqlDbType.NVarChar, 30).Value = swEstadoCliente.Checked ? "Activo" : "Inactivo";
                             cmd.Parameters.AddWithValue("@idUsuarioModificacion", _idUsuarioActual);
 
                             cmd.ExecuteNonQuery();
@@ -1103,7 +1134,16 @@ namespace GestionPrestamos
 
         private void GuardarDatosRelacionados(SqlConnection cn, SqlTransaction tx, int idCliente)
         {
-            bool hayPrincipal = _dtTelefonos.AsEnumerable().Any(r => r["Principal"]?.ToString() == "Sí");
+            bool hayPrincipal = false;
+            foreach (System.Data.DataRow r in _dtTelefonos.Rows)
+            {
+                string p = r["Principal"]?.ToString() ?? string.Empty;
+                if (p == "Sí" || p == "Si" || p == "S�")
+                {
+                    hayPrincipal = true;
+                    break;
+                }
+            }
             for (int i = 0; i < _dtTelefonos.Rows.Count; i++)
             {
                 var row = _dtTelefonos.Rows[i];
@@ -1406,7 +1446,7 @@ namespace GestionPrestamos
                                     ? FormatoMonto(Convert.ToDecimal(rd["limiteCredito"]))
                                     : "0.00";
 
-                                bool activo = rd["estado"] != DBNull.Value && Convert.ToInt32(rd["estado"]) == 1;
+                                bool activo = EsEstadoActivo(rd["estado"]);
                                 swEstadoCliente.Checked = activo;
                                 CambiarEstado(activo);
 
@@ -1578,6 +1618,11 @@ namespace GestionPrestamos
                 ResaltarSubTabMasInfo(btnSubTabLaboral);
                 MostrarSubTabMasInfo("Laboral");
             }
+        }
+
+        private void dgvClientes_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }

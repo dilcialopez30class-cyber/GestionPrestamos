@@ -1,17 +1,17 @@
 ﻿using System;
 using System.Data;
-using System.Data.SqlClient;
 using System.Drawing;
 using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
 
 namespace GestionPrestamos
 {
-    // Ventana modal para elegir un cliente activo. Se usa en Apertura y Renovación de préstamos.
+    // Ventana modal para elegir un cliente activo. Se usa en Apertura y Renovaciones.
     public partial class FrmBuscarCliente : Form
     {
         private readonly string _connectionString =
             System.Configuration.ConfigurationManager.ConnectionStrings["GestionPrestamos"]?.ConnectionString
-            ?? "Server=localhost;Database=GestionPrestamos;Trusted_Connection=True;";
+            ?? "Server=localhost;Database=GestionPrestamos;Trusted_Connection=True;TrustServerCertificate=True;";
 
         // Resultado de la selección
         public int IdCliente { get; private set; }
@@ -117,7 +117,7 @@ namespace GestionPrestamos
                         (nombre + ' ' + apellido) AS NombreCompleto,
                         ISNULL(limiteCredito, 0) AS LimiteCredito
                     FROM Clientes
-                    WHERE estado = 1
+                    WHERE UPPER(LTRIM(RTRIM(CONVERT(nvarchar(30), estado)))) IN ('1', 'ACTIVO', 'ACTIVE')
                       AND (@f = ''
                            OR numeroDocumento LIKE '%' + @f + '%'
                            OR REPLACE(numeroDocumento, '-', '') LIKE '%' + REPLACE(@f, '-', '') + '%'

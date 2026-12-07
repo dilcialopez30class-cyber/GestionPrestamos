@@ -11,6 +11,7 @@ namespace GestionPrestamos
         public FormConsultasCliente()
         {
             InitializeComponent();
+            this.Load += FormConsultasCliente_Load;
         }
 
         private void FormConsultasCliente_Load(object sender, EventArgs e)
@@ -27,7 +28,15 @@ namespace GestionPrestamos
                     conexion.Open();
 
                     string sql = @"
-                        SELECT *
+                        SELECT
+                            idCliente,
+                            numeroDocumento AS Documento,
+                            nombre AS Nombre,
+                            apellido AS Apellido,
+                            correo AS Correo,
+                            direccion AS Direccion,
+                            CASE WHEN UPPER(LTRIM(RTRIM(CONVERT(nvarchar(30), estado))))
+                                      IN ('1', 'ACTIVO', 'ACTIVE') THEN 'Activo' ELSE 'Inactivo' END AS Estado
                         FROM Clientes
                         WHERE 1 = 1";
 
@@ -38,15 +47,18 @@ namespace GestionPrestamos
                               CAST(idCliente AS NVARCHAR(50)) LIKE @Filtro
                               OR nombre LIKE @Filtro
                               OR apellido LIKE @Filtro
-                              OR cedula LIKE @Filtro
-                              OR telefono LIKE @Filtro
+                              OR numeroDocumento LIKE @Filtro
+                              OR ISNULL(correo, '') LIKE @Filtro
                           )";
                     }
 
-                    if (!string.IsNullOrWhiteSpace(estadoSeleccionado) &&
-                        !estadoSeleccionado.Equals("Todos", StringComparison.OrdinalIgnoreCase))
+                    if (estadoSeleccionado.Equals("Activo", StringComparison.OrdinalIgnoreCase))
                     {
-                        sql += " AND estado = @Estado";
+                        sql += " AND UPPER(LTRIM(RTRIM(CONVERT(nvarchar(30), estado)))) IN ('1', 'ACTIVO', 'ACTIVE')";
+                    }
+                    else if (estadoSeleccionado.Equals("Inactivo", StringComparison.OrdinalIgnoreCase))
+                    {
+                        sql += " AND UPPER(LTRIM(RTRIM(CONVERT(nvarchar(30), estado)))) NOT IN ('1', 'ACTIVO', 'ACTIVE')";
                     }
 
                     sql += " ORDER BY idCliente DESC";
@@ -56,12 +68,6 @@ namespace GestionPrestamos
                         if (!string.IsNullOrWhiteSpace(filtroTexto))
                         {
                             cmd.Parameters.Add("@Filtro", SqlDbType.NVarChar, 150).Value = $"%{filtroTexto.Trim()}%";
-                        }
-
-                        if (!string.IsNullOrWhiteSpace(estadoSeleccionado) &&
-                            !estadoSeleccionado.Equals("Todos", StringComparison.OrdinalIgnoreCase))
-                        {
-                            cmd.Parameters.Add("@Estado", SqlDbType.NVarChar, 50).Value = estadoSeleccionado.Trim();
                         }
 
                         using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.Data.SqlClient;
 
 namespace GestionPrestamos
 {
@@ -61,6 +62,63 @@ namespace GestionPrestamos
         public static decimal Redondear(decimal valor)
         {
             return Math.Round(valor, 2, MidpointRounding.AwayFromZero);
+        }
+
+        /// <summary>
+        /// Aplica mora automática (una sola vez por cuota vencida) según Prestamo.tipoMora/valorMora.
+        /// No afecta cuotas Pagadas/Canceladas. No duplica si moraAcumulada > 0.
+        /// </summary>
+        public static void GenerarMoraPendiente(SqlConnection cn, SqlTransaction tx, int idPrestamo)
+        {
+            string tipoMora = null;
+            decimal valorMora = 0m;
+            using (var cmdP = new SqlCommand("SELECT tipoMora, ISNULL(valorMora,0) AS valorMora FROM Prestamo WHERE idPrestamo=@id", cn, tx))
+            {
+                cmdP.Parameters.AddWithValue("@id", idPrestamo);
+                using (var rd = cmdP.ExecuteReader())
+                {
+                    if (!rd.Read()) return;
+                    tipoMora = rd["tipoMora"] != DBNull.Value ? rd["tipoMora"].ToString().Trim().ToLowerInvariant() : null;
+                    valorMora = Convert.ToDecimal(rd["valorMora"]);
+                    rd.Close();
+                }
+            }
+            if (string.IsNullOrEmpty(tipoMora) || valorMora <= 0) return;
+
+            using (var cmdSel = new SqlCommand(@"
+SELECT idCuota,
+       (ISNULL(capital,0)-ISNULL(capitalPagado,0) + ISNULL(interes,0)-ISNULL(interesPagado,0) + ISNULL(seguro,0)-ISNULL(seguroPagado,0)) AS pendiente
+FROM PrestamosCuotas
+WHERE idPrestamo=@id AND estado <> 'Pagada' AND estado <> 'Cancelada' AND fechaPago < CAST(GETDATE() AS DATE) AND ISNULL(moraAcumulada,0) = 0", cn, tx))
+            {
+                cmdSel.Parameters.AddWithValue("@id", idPrestamo);
+                using (var rd = cmdSel.ExecuteReader())
+                {
+                    var lista = new System.Collections.Generic.List<(int idCuota, decimal pendiente)>();
+                    while (rd.Read())
+                    {
+                        decimal pendiente = rd["pendiente"] != DBNull.Value ? Convert.ToDecimal(rd["pendiente"]) : 0m;
+                        if (pendiente < 0) pendiente = 0m;
+                        lista.Add((Convert.ToInt32(rd["idCuota"]), pendiente));
+                    }
+                    rd.Close();
+                    foreach (var it in lista)
+                    {
+                        decimal moraCalc = 0m;
+                        if (tipoMora == "porcentaje" || tipoMora == "%")
+                            moraCalc = Redondear(it.pendiente * (valorMora / 100m));
+                        else
+                            moraCalc = Redondear(valorMora);
+                        if (moraCalc <= 0) continue;
+                        using (var cmdUp = new SqlCommand("UPDATE PrestamosCuotas SET moraAcumulada = @mora, balance = balance + @mora WHERE idCuota=@idc", cn, tx))
+                        {
+                            cmdUp.Parameters.AddWithValue("@mora", moraCalc);
+                            cmdUp.Parameters.AddWithValue("@idc", it.idCuota);
+                            cmdUp.ExecuteNonQuery();
+                        }
+                    }
+                }
+            }
         }
 
         // Interpreta el nombre del catálogo TiposAmortizacion

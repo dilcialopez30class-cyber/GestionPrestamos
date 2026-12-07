@@ -12,8 +12,6 @@
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
-    <NuGetPackageImportStamp>
-    </NuGetPackageImportStamp>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -37,274 +35,203 @@
   <ItemGroup>
     <Reference Include="Guna.UI2, Version=2.0.5.1, Culture=neutral, PublicKeyToken=8b9d14aa5142e261, processorArchitecture=MSIL">
       <HintPath>packages\Guna.UI2.WinForms.2.0.5.1\lib\net472\Guna.UI2.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.15, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\Microsoft.Bcl.AsyncInterfaces.10.0.15\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Bcl.Cryptography, Version=10.0.0.15, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\Microsoft.Bcl.Cryptography.10.0.15\lib\net462\Microsoft.Bcl.Cryptography.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Bcl.TimeProvider, Version=10.0.0.15, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\Microsoft.Bcl.TimeProvider.10.0.15\lib\net462\Microsoft.Bcl.TimeProvider.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.Data.SqlClient, Version=8.0.0.0, Culture=neutral, PublicKeyToken=23ec7fc2d6eaa4a5, processorArchitecture=MSIL">
       <HintPath>packages\Microsoft.Data.SqlClient.8.0.0\lib\net462\Microsoft.Data.SqlClient.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="Microsoft.Data.SqlClient.Extensions.Abstractions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=23ec7fc2d6eaa4a5, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces">
+      <HintPath>packages\Microsoft.Bcl.AsyncInterfaces.10.0.15\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.Cryptography">
+      <HintPath>packages\Microsoft.Bcl.Cryptography.10.0.15\lib\net462\Microsoft.Bcl.Cryptography.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.TimeProvider">
+      <HintPath>packages\Microsoft.Bcl.TimeProvider.10.0.15\lib\net462\Microsoft.Bcl.TimeProvider.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Data.SqlClient.Extensions.Abstractions">
       <HintPath>packages\Microsoft.Data.SqlClient.Extensions.Abstractions.8.0.0\lib\net462\Microsoft.Data.SqlClient.Extensions.Abstractions.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="Microsoft.Data.SqlClient.Internal.Logging, Version=8.0.0.0, Culture=neutral, PublicKeyToken=23ec7fc2d6eaa4a5, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.Data.SqlClient.Internal.Logging">
       <HintPath>packages\Microsoft.Data.SqlClient.Internal.Logging.8.0.0\lib\netstandard2.0\Microsoft.Data.SqlClient.Internal.Logging.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="Microsoft.Extensions.Caching.Abstractions, Version=10.0.0.15, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.Extensions.Caching.Abstractions">
       <HintPath>packages\Microsoft.Extensions.Caching.Abstractions.10.0.15\lib\net462\Microsoft.Extensions.Caching.Abstractions.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="Microsoft.Extensions.Caching.Memory, Version=10.0.0.15, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.Extensions.Caching.Memory">
       <HintPath>packages\Microsoft.Extensions.Caching.Memory.10.0.15\lib\net462\Microsoft.Extensions.Caching.Memory.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=10.0.0.15, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
       <HintPath>packages\Microsoft.Extensions.DependencyInjection.Abstractions.10.0.15\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=10.0.0.15, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions">
       <HintPath>packages\Microsoft.Extensions.Logging.Abstractions.10.0.15\lib\net462\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="Microsoft.Extensions.Options, Version=10.0.0.15, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.Extensions.Options">
       <HintPath>packages\Microsoft.Extensions.Options.10.0.15\lib\net462\Microsoft.Extensions.Options.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="Microsoft.Extensions.Primitives, Version=10.0.0.15, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.Extensions.Primitives">
       <HintPath>packages\Microsoft.Extensions.Primitives.10.0.15\lib\net462\Microsoft.Extensions.Primitives.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="System" />
-    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+    <Reference Include="System.Buffers">
       <HintPath>packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
-    <Reference Include="System.Data.Common, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>packages\System.Data.Common.4.3.0\lib\net451\System.Data.Common.dll</HintPath>
-      <Private>True</Private>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Design" />
-    <Reference Include="System.Diagnostics.DiagnosticSource, Version=10.0.0.15, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.Diagnostics.DiagnosticSource.10.0.15\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Formats.Asn1, Version=10.0.0.15, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.Formats.Asn1.10.0.15\lib\net462\System.Formats.Asn1.dll</HintPath>
-    </Reference>
-    <Reference Include="System.IO.Pipelines, Version=10.0.0.15, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.IO.Pipelines.10.0.15\lib\net462\System.IO.Pipelines.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Management" />
-    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Numerics" />
-    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Runtime.InteropServices.RuntimeInformation, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>packages\System.Runtime.InteropServices.RuntimeInformation.4.3.0\lib\net45\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
-      <Private>True</Private>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Security" />
-    <Reference Include="System.Security.Cryptography.Pkcs, Version=10.0.0.15, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>packages\System.Security.Cryptography.Pkcs.10.0.15\lib\net462\System.Security.Cryptography.Pkcs.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Text.Encodings.Web, Version=10.0.0.15, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.Text.Encodings.Web.10.0.15\lib\net462\System.Text.Encodings.Web.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Text.Json, Version=10.0.0.15, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.Text.Json.10.0.15\lib\net462\System.Text.Json.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Threading.Channels, Version=10.0.0.15, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.Threading.Channels.10.0.15\lib\net462\System.Threading.Channels.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Threading.RateLimiting, Version=10.0.0.15, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.Threading.RateLimiting.10.0.15\lib\net462\System.Threading.RateLimiting.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
-    </Reference>
-    <Reference Include="System.ValueTuple" />
-    <Reference Include="System.Web" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Data" />
-    <Reference Include="System.Deployment" />
+    <Reference Include="System.Data.Common, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>True</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Diagnostics.DiagnosticSource">
+      <HintPath>packages\System.Diagnostics.DiagnosticSource.10.0.15\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="System.Drawing" />
-    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Formats.Asn1">
+      <HintPath>packages\System.Formats.Asn1.10.0.15\lib\net462\System.Formats.Asn1.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.Pipelines">
+      <HintPath>packages\System.IO.Pipelines.10.0.15\lib\net462\System.IO.Pipelines.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Memory">
+      <HintPath>packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Numerics.Vectors">
+      <HintPath>packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe">
+      <HintPath>packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>True</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Pkcs">
+      <HintPath>packages\System.Security.Cryptography.Pkcs.10.0.15\lib\net462\System.Security.Cryptography.Pkcs.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web">
+      <HintPath>packages\System.Text.Encodings.Web.10.0.15\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Text.Json">
+      <HintPath>packages\System.Text.Json.10.0.15\lib\net462\System.Text.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Threading.Channels">
+      <HintPath>packages\System.Threading.Channels.10.0.15\lib\net462\System.Threading.Channels.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Threading.RateLimiting">
+      <HintPath>packages\System.Threading.RateLimiting.10.0.15\lib\net462\System.Threading.RateLimiting.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions">
+      <HintPath>packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.ValueTuple">
+      <HintPath>packages\System.ValueTuple.4.6.2\lib\net462\System.ValueTuple.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AmortizacionService.cs" />
-    <Compile Include="BuscarCliente.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="BuscarCliente.Designer.cs">
-      <DependentUpon>BuscarCliente.cs</DependentUpon>
-    </Compile>
+    <Compile Include="BuscarCliente.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="BuscarCliente.Designer.cs"><DependentUpon>BuscarCliente.cs</DependentUpon></Compile>
     <Compile Include="Conexion.cs" />
-    <Compile Include="FrmAperturaPrestamo.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmAperturaPrestamo.Designer.cs">
-      <DependentUpon>FrmAperturaPrestamo.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormNacionalidades.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormNacionalidades.Designer.cs">
-      <DependentUpon>FormNacionalidades.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormTiposAmortizacion.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormTiposAmortizacion.Designer.cs">
-      <DependentUpon>FormTiposAmortizacion.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormTiposDocumento.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormTiposDocumento.Designer.cs">
-      <DependentUpon>FormTiposDocumento.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormTiposPlazo.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormTiposPlazo.Designer.cs">
-      <DependentUpon>FormTiposPlazo.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmLogin.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmLogin.Designer.cs">
-      <DependentUpon>FrmLogin.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormConsultaPrestamos.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormConsultaPrestamos.Designer.cs">
-      <DependentUpon>FormConsultaPrestamos.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormConsultaTiposPrestamo.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormConsultaTiposPrestamo.Designer.cs">
-      <DependentUpon>FormConsultaTiposPrestamo.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormConsultas.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormConsultas.Designer.cs">
-      <DependentUpon>FormConsultas.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormConsultasCliente.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormConsultasCliente.Designer.cs">
-      <DependentUpon>FormConsultasCliente.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmClientes.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmClientes.Designer.cs">
-      <DependentUpon>FrmClientes.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmMenuPrincipal.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmMenuPrincipal.Designer.cs">
-      <DependentUpon>FrmMenuPrincipal.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmTiposPrestamo.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmTiposPrestamo.Designer.cs">
-      <DependentUpon>FrmTiposPrestamo.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmUsuarios.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmUsuarios.Designer.cs">
-      <DependentUpon>FrmUsuarios.cs</DependentUpon>
-    </Compile>
+    <Compile Include="FormBuscarPrestamoSimple.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FormBuscarPrestamoSimple.Designer.cs"><DependentUpon>FormBuscarPrestamoSimple.cs</DependentUpon></Compile>
+    <Compile Include="FormConsultaCarteraMora.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FormConsultaCarteraMora.Designer.cs"><DependentUpon>FormConsultaCarteraMora.cs</DependentUpon></Compile>
+    <Compile Include="FormConsultaCuotas.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FormConsultaCuotas.Designer.cs"><DependentUpon>FormConsultaCuotas.cs</DependentUpon></Compile>
+    <Compile Include="FormConsultaGarantes.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FormConsultaGarantes.Designer.cs"><DependentUpon>FormConsultaGarantes.cs</DependentUpon></Compile>
+    <Compile Include="FormConsultaPrestamos.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FormConsultaPrestamos.Designer.cs"><DependentUpon>FormConsultaPrestamos.cs</DependentUpon></Compile>
+    <Compile Include="FormConsultaRecibos.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FormConsultaRecibos.Designer.cs"><DependentUpon>FormConsultaRecibos.cs</DependentUpon></Compile>
+    <Compile Include="FormConsultaRenovaciones.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FormConsultaRenovaciones.Designer.cs"><DependentUpon>FormConsultaRenovaciones.cs</DependentUpon></Compile>
+    <Compile Include="FormConsultaTiposPrestamo.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FormConsultaTiposPrestamo.Designer.cs"><DependentUpon>FormConsultaTiposPrestamo.cs</DependentUpon></Compile>
+    <Compile Include="FormConsultaUsuarios.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FormConsultaUsuarios.Designer.cs"><DependentUpon>FormConsultaUsuarios.cs</DependentUpon></Compile>
+    <Compile Include="FormConsultas.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FormConsultas.Designer.cs"><DependentUpon>FormConsultas.cs</DependentUpon></Compile>
+    <Compile Include="FormConsultasCliente.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FormConsultasCliente.Designer.cs"><DependentUpon>FormConsultasCliente.cs</DependentUpon></Compile>
+    <Compile Include="FormNacionalidades.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FormNacionalidades.Designer.cs"><DependentUpon>FormNacionalidades.cs</DependentUpon></Compile>
+    <Compile Include="FormRecibosIngreso.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FormRecibosIngreso.Designer.cs"><DependentUpon>FormRecibosIngreso.cs</DependentUpon></Compile>
+    <Compile Include="FormRenovacionPrestamo.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FormRenovacionPrestamo.Designer.cs"><DependentUpon>FormRenovacionPrestamo.cs</DependentUpon></Compile>
+    <Compile Include="FormTiposAmortizacion.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FormTiposAmortizacion.Designer.cs"><DependentUpon>FormTiposAmortizacion.cs</DependentUpon></Compile>
+    <Compile Include="FormTiposDocumento.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FormTiposDocumento.Designer.cs"><DependentUpon>FormTiposDocumento.cs</DependentUpon></Compile>
+    <Compile Include="FormTiposPlazo.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FormTiposPlazo.Designer.cs"><DependentUpon>FormTiposPlazo.cs</DependentUpon></Compile>
+    <Compile Include="FrmAperturaPrestamo.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FrmAperturaPrestamo.Designer.cs"><DependentUpon>FrmAperturaPrestamo.cs</DependentUpon></Compile>
+    <Compile Include="FrmClientes.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FrmClientes.Designer.cs"><DependentUpon>FrmClientes.cs</DependentUpon></Compile>
+    <Compile Include="FrmLogin.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FrmLogin.Designer.cs"><DependentUpon>FrmLogin.cs</DependentUpon></Compile>
+    <Compile Include="FrmMenuPrincipal.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FrmMenuPrincipal.Designer.cs"><DependentUpon>FrmMenuPrincipal.cs</DependentUpon></Compile>
+    <Compile Include="FrmTiposPrestamo.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FrmTiposPrestamo.Designer.cs"><DependentUpon>FrmTiposPrestamo.cs</DependentUpon></Compile>
+    <Compile Include="FrmUsuarios.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="FrmUsuarios.Designer.cs"><DependentUpon>FrmUsuarios.cs</DependentUpon></Compile>
     <Compile Include="Program.cs" />
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
     <Compile Include="PruebaConexion.cs" />
-    <EmbeddedResource Include="BuscarCliente.resx">
-      <DependentUpon>BuscarCliente.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormNacionalidades.resx">
-      <DependentUpon>FormNacionalidades.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormTiposAmortizacion.resx">
-      <DependentUpon>FormTiposAmortizacion.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormTiposDocumento.resx">
-      <DependentUpon>FormTiposDocumento.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormTiposPlazo.resx">
-      <DependentUpon>FormTiposPlazo.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmLogin.resx">
-      <DependentUpon>FrmLogin.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormConsultaPrestamos.resx">
-      <DependentUpon>FormConsultaPrestamos.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormConsultaTiposPrestamo.resx">
-      <DependentUpon>FormConsultaTiposPrestamo.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormConsultas.resx">
-      <DependentUpon>FormConsultas.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormConsultasCliente.resx">
-      <DependentUpon>FormConsultasCliente.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmClientes.resx">
-      <DependentUpon>FrmClientes.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmMenuPrincipal.resx">
-      <DependentUpon>FrmMenuPrincipal.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmTiposPrestamo.resx">
-      <DependentUpon>FrmTiposPrestamo.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmUsuarios.resx">
-      <DependentUpon>FrmUsuarios.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <None Include="packages.config" />
+    <Compile Include="Properties\Resources.Designer.cs"><AutoGen>True</AutoGen><DesignTime>True</DesignTime><DependentUpon>Resources.resx</DependentUpon></Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="BuscarCliente.resx"><DependentUpon>BuscarCliente.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="FormConsultaPrestamos.resx"><DependentUpon>FormConsultaPrestamos.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="FormConsultas.resx"><DependentUpon>FormConsultas.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="FormConsultasCliente.resx"><DependentUpon>FormConsultasCliente.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="FormConsultaTiposPrestamo.resx"><DependentUpon>FormConsultaTiposPrestamo.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="FormNacionalidades.resx"><DependentUpon>FormNacionalidades.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="FormTiposAmortizacion.resx"><DependentUpon>FormTiposAmortizacion.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="FormTiposDocumento.resx"><DependentUpon>FormTiposDocumento.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="FormTiposPlazo.resx"><DependentUpon>FormTiposPlazo.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="FrmClientes.resx"><DependentUpon>FrmClientes.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="FrmLogin.resx"><DependentUpon>FrmLogin.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="FrmMenuPrincipal.resx"><DependentUpon>FrmMenuPrincipal.cs</DependentUpon><SubType>Designer</SubType></EmbeddedResource>
+    <EmbeddedResource Include="FrmTiposPrestamo.resx"><DependentUpon>FrmTiposPrestamo.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="FrmUsuarios.resx"><DependentUpon>FrmUsuarios.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx"><Generator>ResXFileCodeGenerator</Generator><LastGenOutput>Resources.Designer.cs</LastGenOutput></EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="packages\Microsoft.Data.SqlClient.SNI.8.0.0\build\net462\Microsoft.Data.SqlClient.SNI.targets" Condition="Exists('packages\Microsoft.Data.SqlClient.SNI.8.0.0\build\net462\Microsoft.Data.SqlClient.SNI.targets')" />
-  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
-    <PropertyGroup>
-      <ErrorText>Este proyecto hace referencia a los paquetes NuGet que faltan en este equipo. Use la restauración de paquetes NuGet para descargarlos. Para obtener más información, consulte http://go.microsoft.com/fwlink/?LinkID=322105. El archivo que falta es {0}.</ErrorText>
-    </PropertyGroup>
-    <Error Condition="!Exists('packages\Microsoft.Data.SqlClient.SNI.8.0.0\build\net462\Microsoft.Data.SqlClient.SNI.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.Data.SqlClient.SNI.8.0.0\build\net462\Microsoft.Data.SqlClient.SNI.targets'))" />
-    <Error Condition="!Exists('packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets'))" />
-    <Error Condition="!Exists('packages\Microsoft.Data.SqlClient.8.0.0\build\Microsoft.Data.SqlClient.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.Data.SqlClient.8.0.0\build\Microsoft.Data.SqlClient.targets'))" />
-  </Target>
-  <Import Project="packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets" Condition="Exists('packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" />
-  <Import Project="packages\Microsoft.Data.SqlClient.8.0.0\build\Microsoft.Data.SqlClient.targets" Condition="Exists('packages\Microsoft.Data.SqlClient.8.0.0\build\Microsoft.Data.SqlClient.targets')" />
 </Project>

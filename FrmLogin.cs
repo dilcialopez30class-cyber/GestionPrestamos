@@ -97,6 +97,10 @@ namespace GestionPrestamos
 
             try
             {
+                bool accesoConcedido = false;
+                string nombreCompleto = usuario;
+                string rol = string.Empty;
+
                 using (SqlConnection conexion = Conexion.ObtenerConexion())
                 using (SqlCommand cmd = new SqlCommand(sql, conexion))
                 {
@@ -108,23 +112,32 @@ namespace GestionPrestamos
                     {
                         if (dr.Read())
                         {
-                            this.Hide();
-                            using (var menu = new FrmMenuPrincipal())
-                            {
-                                menu.ShowDialog();
-                            }
-                            this.Close();
-                        }
-                        else
-                        {
-                            string mensajeError = "Usuario o contraseña incorrectos, o usuario inactivo.";
-                            if (lblEstado != null) lblEstado.Text = mensajeError;
-                            MessageBox.Show(mensajeError, "Inicio de Sesión",
-                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                            txtContrasena?.SelectAll();
-                            txtContrasena?.Focus();
+                            accesoConcedido = true;
+                            string nombre = Convert.ToString(dr["NombreCompleto"]);
+                            if (!string.IsNullOrWhiteSpace(nombre))
+                                nombreCompleto = nombre.Trim();
+                            rol = Convert.ToString(dr["RolNombre"]);
                         }
                     }
+                }
+
+                if (accesoConcedido)
+                {
+                    this.Hide();
+                    using (var menu = new FrmMenuPrincipal(nombreCompleto, rol))
+                    {
+                        menu.ShowDialog(this);
+                    }
+                    this.Close();
+                }
+                else
+                {
+                    string mensajeError = "Usuario o contraseña incorrectos, o usuario inactivo.";
+                    if (lblEstado != null) lblEstado.Text = mensajeError;
+                    MessageBox.Show(mensajeError, "Inicio de Sesión",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtContrasena?.SelectAll();
+                    txtContrasena?.Focus();
                 }
             }
             catch (Exception ex)
