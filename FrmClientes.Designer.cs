@@ -776,7 +776,7 @@
             this.pnlDirInputsCard.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.pnlDirInputsCard.Location = new System.Drawing.Point(18, 55);
             this.pnlDirInputsCard.Name = "pnlDirInputsCard";
-            this.pnlDirInputsCard.Size = new System.Drawing.Size(600, 440);
+            this.pnlDirInputsCard.Size = new System.Drawing.Size(600, 460);
             this.pnlDirInputsCard.TabIndex = 1;
             // 
             // lblDirProvincia
@@ -801,7 +801,7 @@
             this.cmbProvincia.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.cmbProvincia.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
             this.cmbProvincia.ItemHeight = 30;
-            this.cmbProvincia.Location = new System.Drawing.Point(18, 42);
+            this.cmbProvincia.Location = new System.Drawing.Point(18, 44);
             this.cmbProvincia.Name = "cmbProvincia";
             this.cmbProvincia.Size = new System.Drawing.Size(564, 36);
             this.cmbProvincia.TabIndex = 1;
@@ -811,7 +811,7 @@
             this.lblDirMunicipio.AutoSize = true;
             this.lblDirMunicipio.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblDirMunicipio.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.lblDirMunicipio.Location = new System.Drawing.Point(18, 86);
+            this.lblDirMunicipio.Location = new System.Drawing.Point(18, 96);
             this.lblDirMunicipio.Name = "lblDirMunicipio";
             this.lblDirMunicipio.Size = new System.Drawing.Size(97, 25);
             this.lblDirMunicipio.TabIndex = 2;
@@ -828,7 +828,7 @@
             this.cmbMunicipio.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.cmbMunicipio.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
             this.cmbMunicipio.ItemHeight = 30;
-            this.cmbMunicipio.Location = new System.Drawing.Point(18, 114);
+            this.cmbMunicipio.Location = new System.Drawing.Point(18, 126);
             this.cmbMunicipio.Name = "cmbMunicipio";
             this.cmbMunicipio.Size = new System.Drawing.Size(564, 36);
             this.cmbMunicipio.TabIndex = 3;
@@ -838,7 +838,7 @@
             this.lblDirSector.AutoSize = true;
             this.lblDirSector.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblDirSector.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.lblDirSector.Location = new System.Drawing.Point(18, 158);
+            this.lblDirSector.Location = new System.Drawing.Point(18, 178);
             this.lblDirSector.Name = "lblDirSector";
             this.lblDirSector.Size = new System.Drawing.Size(138, 25);
             this.lblDirSector.TabIndex = 4;
@@ -851,7 +851,7 @@
             this.txtSector.Cursor = System.Windows.Forms.Cursors.IBeam;
             this.txtSector.DefaultText = "";
             this.txtSector.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtSector.Location = new System.Drawing.Point(18, 186);
+            this.txtSector.Location = new System.Drawing.Point(18, 208);
             this.txtSector.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.txtSector.Name = "txtSector";
             this.txtSector.PlaceholderText = "Ej. Los Jardines";
@@ -864,7 +864,7 @@
             this.lblDireccion.AutoSize = true;
             this.lblDireccion.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblDireccion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.lblDireccion.Location = new System.Drawing.Point(18, 240);
+            this.lblDireccion.Location = new System.Drawing.Point(18, 268);
             this.lblDireccion.Name = "lblDireccion";
             this.lblDireccion.Size = new System.Drawing.Size(139, 25);
             this.lblDireccion.TabIndex = 6;
@@ -877,7 +877,7 @@
             this.txtDireccion.Cursor = System.Windows.Forms.Cursors.IBeam;
             this.txtDireccion.DefaultText = "";
             this.txtDireccion.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtDireccion.Location = new System.Drawing.Point(18, 268);
+            this.txtDireccion.Location = new System.Drawing.Point(18, 298);
             this.txtDireccion.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.txtDireccion.Name = "txtDireccion";
             this.txtDireccion.PlaceholderText = "Ej. Calle 5, Casa 12";
@@ -890,7 +890,7 @@
             this.lblReferenciaDir.AutoSize = true;
             this.lblReferenciaDir.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblReferenciaDir.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.lblReferenciaDir.Location = new System.Drawing.Point(18, 322);
+            this.lblReferenciaDir.Location = new System.Drawing.Point(18, 358);
             this.lblReferenciaDir.Name = "lblReferenciaDir";
             this.lblReferenciaDir.Size = new System.Drawing.Size(216, 25);
             this.lblReferenciaDir.TabIndex = 8;
@@ -903,13 +903,13 @@
             this.txtReferenciaDireccion.Cursor = System.Windows.Forms.Cursors.IBeam;
             this.txtReferenciaDireccion.DefaultText = "";
             this.txtReferenciaDireccion.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtReferenciaDireccion.Location = new System.Drawing.Point(18, 350);
+            this.txtReferenciaDireccion.Location = new System.Drawing.Point(18, 388);
             this.txtReferenciaDireccion.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.txtReferenciaDireccion.Multiline = true;
             this.txtReferenciaDireccion.Name = "txtReferenciaDireccion";
             this.txtReferenciaDireccion.PlaceholderText = "Ej. Frente al supermercado";
             this.txtReferenciaDireccion.SelectedText = "";
-            this.txtReferenciaDireccion.Size = new System.Drawing.Size(564, 80);
+            this.txtReferenciaDireccion.Size = new System.Drawing.Size(564, 64);
             this.txtReferenciaDireccion.TabIndex = 9;
             // 
             // pnlDirResumenCard

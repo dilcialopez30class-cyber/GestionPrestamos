@@ -19,7 +19,7 @@ namespace GestionPrestamos
             CargarClientes();
         }
 
-        private void CargarClientes(string filtroTexto = "", string estadoSeleccionado = "Todos")
+        private void CargarClientes(string filtroTexto = "", string estadoSeleccionado = "Todos", string filtroDocumento = "")
         {
             try
             {
@@ -52,6 +52,11 @@ namespace GestionPrestamos
                           )";
                     }
 
+                    if (!string.IsNullOrWhiteSpace(filtroDocumento))
+                    {
+                        sql += " AND numeroDocumento LIKE @Documento";
+                    }
+
                     if (estadoSeleccionado.Equals("Activo", StringComparison.OrdinalIgnoreCase))
                     {
                         sql += " AND UPPER(LTRIM(RTRIM(CONVERT(nvarchar(30), estado)))) IN ('1', 'ACTIVO', 'ACTIVE')";
@@ -68,6 +73,11 @@ namespace GestionPrestamos
                         if (!string.IsNullOrWhiteSpace(filtroTexto))
                         {
                             cmd.Parameters.Add("@Filtro", SqlDbType.NVarChar, 150).Value = $"%{filtroTexto.Trim()}%";
+                        }
+
+                        if (!string.IsNullOrWhiteSpace(filtroDocumento))
+                        {
+                            cmd.Parameters.Add("@Documento", SqlDbType.NVarChar, 80).Value = $"%{filtroDocumento.Trim()}%";
                         }
 
                         using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
@@ -111,13 +121,10 @@ namespace GestionPrestamos
 
         private void button2_Click(object sender, EventArgs e)
         {
-            TextBox txtBuscar = BuscarControl<TextBox>();
             ComboBox cboEstado = BuscarControl<ComboBox>();
-
-            string texto = txtBuscar?.Text ?? string.Empty;
             string estado = cboEstado?.SelectedItem?.ToString() ?? "Todos";
 
-            CargarClientes(texto, estado);
+            CargarClientes(textNombre.Text, estado, textDocumento.Text);
         }
 
         private void button3_Click(object sender, EventArgs e)
@@ -136,6 +143,11 @@ namespace GestionPrestamos
             }
 
             CargarClientes();
+        }
+
+        private void btnVolver_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
 
         private void lblTitulo_Click(object sender, EventArgs e)

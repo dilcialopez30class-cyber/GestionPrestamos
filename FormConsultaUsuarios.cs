@@ -16,6 +16,28 @@ namespace GestionPrestamos
             InitializeComponent();
             this.Load += (s, e) => Cargar();
             btnBuscar.Click += (s, e) => Cargar();
+            dgv.DataBindingComplete += (s, e) => ConfigurarColumnas();
+        }
+
+        private void ConfigurarColumnas()
+        {
+            var titulos = new System.Collections.Generic.Dictionary<string, string>
+            {
+                { "idUsuario", "ID" },
+                { "nombres", "Nombres" },
+                { "apellidos", "Apellidos" },
+                { "usuario", "Usuario" },
+                { "rol", "Rol" },
+                { "estado", "Estado" },
+                { "fechaCreacion", "Fecha creación" }
+            };
+
+            foreach (DataGridViewColumn columna in dgv.Columns)
+            {
+                string titulo;
+                if (titulos.TryGetValue(columna.Name, out titulo))
+                    columna.HeaderText = titulo;
+            }
         }
 
         private void Cargar()
@@ -26,18 +48,18 @@ namespace GestionPrestamos
                 using (var cmd = new SqlCommand(@"
 SELECT TOP 500
     idUsuario,
-    nombre,
-    apellido,
-    usuario,
+    nombres,
+    apellidos,
+    nombreUsuario AS usuario,
     rol,
     estado,
     fechaCreacion
 FROM Usuarios
 WHERE (@f = ''
-   OR nombre LIKE '%' + @f + '%'
-   OR apellido LIKE '%' + @f + '%'
-   OR usuario LIKE '%' + @f + '%')
-ORDER BY nombre, apellido", cn))
+   OR nombres LIKE '%' + @f + '%'
+   OR apellidos LIKE '%' + @f + '%'
+   OR nombreUsuario LIKE '%' + @f + '%')
+ORDER BY nombres, apellidos", cn))
                 {
                     cmd.Parameters.AddWithValue("@f", (txtFiltro.Text ?? "").Trim());
                     var dt = new DataTable();

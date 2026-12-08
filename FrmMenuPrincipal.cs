@@ -40,7 +40,6 @@ namespace GestionPrestamos
             public string Titulo;
             public Func<Form> CrearFormulario;
             public Action<Form> AlAbrir;
-            public Action Accion;
         }
 
         public FrmMenuPrincipal()
@@ -85,46 +84,46 @@ namespace GestionPrestamos
             flpMenu.Controls.Add(_btnInicio);
             _botonesModulo.Add(_btnInicio);
 
-            AgregarCategoria("👥", "GESTIÓN DE CLIENTES", new[]
+            AgregarCategoria("⚙", "MANTENIMIENTOS", new[]
             {
-                Opcion("👥", "Clientes", "Clientes", () => new FrmClientes()),
-                Opcion("➕", "Registrar cliente", "Registrar cliente", () => new FrmClientes(),
-                    f => ((FrmClientes)f).IniciarNuevoCliente()),
-                Opcion("🔍", "Consultar clientes", "Consultar clientes", () => new FormConsultasCliente()),
-                Opcion("🛡", "Garantes", "Consulta de garantes", () => new FormConsultaGarantes())
+                Opcion("👥", "Clientes y Garante", "Clientes y Garante", () => new FrmClientes()),
+                Opcion("🏷", "Tipos de préstamos", "Tipos de préstamos", () => new FrmTiposPrestamo()),
+                Opcion("📐", "Tipos de amortización", "Tipos de amortización", () => new FrmTiposAmortizacion()),
+                Opcion("🗓", "Tipos de plazos", "Tipos de plazos", () => new FrmTiposPlazo()),
+                Opcion("🪪", "Tipos de documentos", "Tipos de documentos", () => new FrmTiposDocumento()),
+                Opcion("🌐", "Nacionalidades", "Nacionalidades", () => new FrmNacionalidades()),
+                Opcion("👤", "Usuarios", "Usuarios", () => new FrmUsuarios())
             });
 
             AgregarCategoria("💼", "OPERACIONES", new[]
             {
                 Opcion("📄", "Apertura de préstamos", "Apertura de préstamos", () => new FrmAperturaPrestamo()),
-                Opcion("📊", "Amortización", "Amortización y cuotas", () => new FormConsultaCuotas()),
+                Opcion("📊", "Amortización", "Amortización", () => new FormAmortizacion()),
                 Opcion("🧾", "Recibos de ingreso", "Recibos de ingreso", () => new FormRecibosIngreso()),
                 Opcion("🔄", "Renovaciones", "Renovación de préstamos", () => new FormRenovacionPrestamo())
             });
 
-            AgregarCategoria("📈", "CONSULTAS Y REPORTES", new[]
+            AgregarCategoria("🔍", "CONSULTAS", new[]
             {
-                Opcion("💼", "Cartera de préstamos", "Cartera de préstamos", () => new FormConsultaPrestamos()),
-                Opcion("⚠", "Cartera en mora", "Cartera en mora", () => new FormConsultaCarteraMora()),
-                Opcion("📅", "Cuotas", "Consulta de cuotas", () => new FormConsultaCuotas()),
-                Opcion("🧾", "Recibos", "Consulta de recibos", () => new FormConsultaRecibos()),
-                Opcion("🔁", "Renovaciones", "Consulta de renovaciones", () => new FormConsultaRenovaciones())
+                Opcion("👥", "Clientes", "Consulta de clientes", () => new FormConsultasCliente()),
+                Opcion("🛡", "Garantes", "Consulta de garantes", () => new FormConsultaGarantes()),
+                Opcion("🏷", "Tipos de préstamos", "Consulta de tipos de préstamos", () => new FormConsultaTiposPrestamos()),
+                Opcion("👤", "Usuarios", "Consulta de usuarios", () => new FormConsultaUsuarios()),
+                Opcion("📅", "Cuotas", "Consulta de cuotas", () => new FormConsultaCuotas())
             });
 
-            AgregarCategoria("⚙", "MANTENIMIENTOS", new[]
+            AgregarCategoria("📈", "REPORTES", new[]
             {
-                Opcion("🏷", "Tipos de préstamos", "Tipos de préstamos", () => new FrmTiposPrestamo()),
-                Opcion("📐", "Tipos de amortización", "Tipos de amortización", () => new FrmTiposAmortizacion()),
-                Opcion("🗓", "Tipos de plazos", "Tipos de plazos", () => new FrmTiposPlazo()),
-                Opcion("🪪", "Tipos de documentos", "Tipos de documentos", () => new FrmTiposDocumento()),
-                Opcion("🌐", "Nacionalidades", "Nacionalidades", () => new FrmNacionalidades())
+                Opcion("💼", "Cartera de préstamos", "Reporte de cartera de préstamos", () => new FormConsultaPrestamos()),
+                Opcion("⚠", "Cartera en mora", "Reporte de cartera en mora", () => new FormConsultaCarteraMora()),
+                Opcion("🧾", "Recibos", "Reporte de recibos", () => new FormConsultaRecibos()),
+                Opcion("🔁", "Renovaciones", "Reporte de renovaciones", () => new FormConsultaRenovaciones())
             });
 
-            AgregarCategoria("🛠", "ADMINISTRACIÓN", new[]
-            {
-                Opcion("👤", "Usuarios", "Usuarios", () => new FrmUsuarios()),
-                new OpcionMenu { Icono = "↪", Texto = "Cerrar sesión", Accion = CerrarSesion }
-            });
+            var btnCerrarSesion = CrearBotonMenu("↪", "CERRAR SESIÓN", true);
+            btnCerrarSesion.Margin = new Padding(0, 12, 0, 4);
+            btnCerrarSesion.Click += (s, e) => CerrarSesion();
+            flpMenu.Controls.Add(btnCerrarSesion);
 
             flpMenu.ResumeLayout(true);
         }
@@ -210,12 +209,6 @@ namespace GestionPrestamos
 
         private void EjecutarOpcion(Guna2Button boton, OpcionMenu opcion)
         {
-            if (opcion.Accion != null)
-            {
-                opcion.Accion();
-                return;
-            }
-
             if (opcion.CrearFormulario == null)
                 return;
 

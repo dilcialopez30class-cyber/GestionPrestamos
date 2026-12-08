@@ -16,6 +16,27 @@ namespace GestionPrestamos
             InitializeComponent();
             this.Load += (s, e) => Cargar();
             btnBuscar.Click += (s, e) => Cargar();
+            dgv.DataBindingComplete += (s, e) => ConfigurarColumnas();
+        }
+
+        private void ConfigurarColumnas()
+        {
+            var titulos = new System.Collections.Generic.Dictionary<string, string>
+            {
+                { "idRenovacion", "ID" },
+                { "fecha", "Fecha" },
+                { "PrestamoNuevo", "Préstamo nuevo" },
+                { "totalSaldoCancelado", "Saldo cancelado" },
+                { "desembolsoFinal", "Desembolso" },
+                { "fechaCreacion", "Fecha creación" }
+            };
+
+            foreach (DataGridViewColumn columna in dgv.Columns)
+            {
+                string titulo;
+                if (titulos.TryGetValue(columna.Name, out titulo))
+                    columna.HeaderText = titulo;
+            }
         }
 
         private void Cargar()
