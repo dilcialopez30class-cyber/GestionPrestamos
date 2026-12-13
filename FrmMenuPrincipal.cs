@@ -5,7 +5,6 @@ using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
 using Guna.UI2.WinForms;
-using Microsoft.Data.SqlClient;
 
 namespace GestionPrestamos
 {
@@ -20,10 +19,6 @@ namespace GestionPrestamos
         private static readonly Color VerdeCategoria = Color.FromArgb(14, 92, 66);
         private static readonly Color VerdeActivo = Color.FromArgb(22, 128, 86);
         private static readonly Color TextoMenu = Color.FromArgb(236, 253, 245);
-
-        private readonly string _cs =
-            System.Configuration.ConfigurationManager.ConnectionStrings["GestionPrestamos"]?.ConnectionString
-            ?? "Server=localhost;Database=GestionPrestamos;Trusted_Connection=True;TrustServerCertificate=True;";
 
         private readonly List<Guna2Button> _botonesModulo = new List<Guna2Button>();
         private readonly Guna2Panel pnlBienvenida;
@@ -65,7 +60,6 @@ namespace GestionPrestamos
         {
             WindowState = FormWindowState.Maximized;
             lblFechaHeader.Text = DateTime.Now.ToString("dddd, dd 'de' MMMM 'de' yyyy", new CultureInfo("es-ES"));
-            GenerarMoraAlInicio();
             MostrarInicio();
         }
 
@@ -370,35 +364,9 @@ namespace GestionPrestamos
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                 return;
 
+            Sesion.Cerrar();
             Hide();
             Application.Restart();
-        }
-
-        private void GenerarMoraAlInicio()
-        {
-            try
-            {
-                using (var cn = new SqlConnection(_cs))
-                {
-                    cn.Open();
-                    using (var cmd = new SqlCommand("SELECT idPrestamo FROM Prestamo WHERE ISNULL(estado,'')='Activo'", cn))
-                    using (var rd = cmd.ExecuteReader())
-                    {
-                        var ids = new List<int>();
-                        while (rd.Read()) ids.Add(Convert.ToInt32(rd["idPrestamo"]));
-                        rd.Close();
-                        foreach (var idp in ids)
-                        {
-                            AmortizacionService.GenerarMoraPendiente(cn, null, idp);
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("No se pudo generar mora automática al iniciar: " + ex.Message,
-                    "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
         }
     }
 }

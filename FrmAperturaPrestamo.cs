@@ -27,6 +27,8 @@ namespace GestionPrestamos
         private void FrmAperturaPrestamo_Load(object sender, EventArgs e)
         {
             CargarCombos();
+            if (cboTipoMora.Items.Count > 0 && cboTipoMora.SelectedIndex < 0) cboTipoMora.SelectedIndex = 0;
+            if (cboTipoSeguro.Items.Count > 0 && cboTipoSeguro.SelectedIndex < 0) cboTipoSeguro.SelectedIndex = 0;
             dtpFechaApertura.Value = DateTime.Today;
             ActualizarFechaPrimerPago();
         }
@@ -133,7 +135,7 @@ namespace GestionPrestamos
                     IncluyeSabado = chkSabado.Checked,
                     IncluyeDomingo = chkDomingo.Checked,
                     MontoSeguro = seguro,
-                    SeguroRepartido = false,
+                    SeguroRepartido = chkSeguroRepartido.Checked,
                     GastoCierre = gastoCierre,
                     GastoCierreFinanciado = chkGastoFinanciado.Checked
                 };
@@ -159,6 +161,76 @@ namespace GestionPrestamos
 
             try
             {
+                if (_idCliente <= 0)
+                {
+                    MessageBox.Show("Seleccione un cliente.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                // Se reconstruye el cronograma con los valores actuales de la
+                // pantalla, de modo que la cabecera guardada y las cuotas siempre
+                // coincidan (evita guardar un cálculo viejo tras editar campos).
+                if (!decimal.TryParse(txtMonto.Text.Trim(), out decimal monto) || monto <= 0) { MessageBox.Show("Monto inválido.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+                if (!int.TryParse(txtPlazo.Text.Trim(), out int plazo) || plazo <= 0) { MessageBox.Show("Plazo inválido.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+                if (!decimal.TryParse(txtTasa.Text.Trim(), out decimal tasa)) { MessageBox.Show("Tasa inválida.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+                decimal.TryParse(txtSeguro.Text.Trim(), out decimal seguro);
+                decimal.TryParse(txtGastoCierre.Text.Trim(), out decimal gastoCierre);
+                decimal.TryParse(txtValorMora.Text.Trim(), out decimal valorMora);
+
+                var drvPlazo = cboTipoPlazo.SelectedItem as DataRowView;
+                int diasPeriodo = drvPlazo != null && drvPlazo.Row.Table.Columns.Contains("dias") && drvPlazo["dias"] != DBNull.Value
+                    ? Convert.ToInt32(drvPlazo["dias"]) : 30;
+
+                int idTipoPrestamo = Convert.ToInt32(cboTipoPrestamo.SelectedValue);
+                int idTipoPlazo = Convert.ToInt32(cboTipoPlazo.SelectedValue);
+                int idTipoAmort = Convert.ToInt32(cboTipoAmort.SelectedValue);
+                var tipo = AmortizacionService.ObtenerTipo(cboTipoAmort.Text ?? "");
+
+                var parametros = new ParametrosAmortizacion
+                {
+                    Monto = monto,
+                    TasaMensual = tasa,
+                    Plazo = plazo,
+                    DiasPeriodo = diasPeriodo,
+                    Tipo = tipo,
+                    FechaApertura = dtpFechaApertura.Value.Date,
+                    FechaPrimerPago = dtpFechaPrimerPago.Value.Date,
+                    IncluyeSabado = chkSabado.Checked,
+                    IncluyeDomingo = chkDomingo.Checked,
+                    MontoSeguro = seguro,
+                    SeguroRepartido = chkSeguroRepartido.Checked,
+                    GastoCierre = gastoCierre,
+                    GastoCierreFinanciado = chkGastoFinanciado.Checked
+                };
+                var res = AmortizacionService.Calcular(parametros);
+
+                var input = new PrestamoInput
+                {
+                    IdCliente = _idCliente,
+                    IdTipoPrestamo = idTipoPrestamo,
+                    IdTipoPlazo = idTipoPlazo,
+                    IdTipoAmortizacion = idTipoAmort,
+                    Plazo = plazo,
+                    DiasPeriodo = diasPeriodo,
+                    Monto = monto,
+                    TasaMensual = tasa,
+                    MontoSeguro = seguro,
+                    GastoCierre = gastoCierre,
+                    ValorMora = valorMora,
+                    TipoMora = cboTipoMora.SelectedItem != null ? cboTipoMora.SelectedItem.ToString() : null,
+                    TipoSeguro = cboTipoSeguro.SelectedItem != null ? cboTipoSeguro.SelectedItem.ToString() : null,
+                    IncluyeSabado = chkSabado.Checked,
+                    IncluyeDomingo = chkDomingo.Checked,
+                    GastoCierreFinanciado = chkGastoFinanciado.Checked,
+                    SeguroRepartido = chkSeguroRepartido.Checked,
+                    FechaApertura = dtpFechaApertura.Value.Date,
+                    FechaPrimerPago = dtpFechaPrimerPago.Value.Date,
+                    IdUsuario = Sesion.IdUsuarioActual
+                };
+
+                int idPrestamoNuevo;
+                string numeroPrestamo = "P-" + DateTime.Now.ToString("yyyyMMddHHmmss");
+
                 using (var cn = new SqlConnection(_cs))
                 {
                     cn.Open();
@@ -166,82 +238,9 @@ namespace GestionPrestamos
                     {
                         try
                         {
-                            // Generar numeroPrestamo simple
-                            string numeroPrestamo = "P-" + DateTime.Now.ToString("yyyyMMddHHmmss");
-                            int idTipoPrestamo = Convert.ToInt32(cboTipoPrestamo.SelectedValue);
-                            int idTipoPlazo = Convert.ToInt32(cboTipoPlazo.SelectedValue);
-                            int idTipoAmort = Convert.ToInt32(cboTipoAmort.SelectedValue);
-                            decimal monto = decimal.Parse(txtMonto.Text.Trim());
-                            int plazo = int.Parse(txtPlazo.Text.Trim());
-                            decimal tasa = decimal.Parse(txtTasa.Text.Trim());
-                            decimal seguro = decimal.TryParse(txtSeguro.Text.Trim(), out var s) ? s : 0m;
-                            decimal gastoCierre = decimal.TryParse(txtGastoCierre.Text.Trim(), out var g) ? g : 0m;
-
-                            int idPrestamoNuevo;
-                            using (var cmd = new SqlCommand(@"
-INSERT INTO Prestamo
-(numeroPrestamo, idCliente, idTipoPrestamo, monto, plazo, tasaInteres, idTipoPlazo, idTipoAmortizacion,
- incluyeSabado, incluyeDomingo, tipoMora, valorMora, tipoSeguro, montoSeguro, gastoCierre, gastoCierreFinanciado,
- desembolso, fechaApertura, fechaPrimerPago, capitalPendiente, estado, fechaCreacion)
-VALUES
-(@numeroPrestamo, @idCliente, @idTipoPrestamo, @monto, @plazo, @tasa, @idTipoPlazo, @idTipoAmort,
- @incluyeSabado, @incluyeDomingo, NULL, NULL, NULL, @montoSeguro, @gastoCierre, @gastoFinanciado,
- @desembolso, @fechaApertura, @fechaPrimerPago, @capitalPendiente, 'Activo', GETDATE());
-SELECT CAST(SCOPE_IDENTITY() AS INT);", cn, tx))
-                            {
-                                cmd.Parameters.AddWithValue("@numeroPrestamo", numeroPrestamo);
-                                cmd.Parameters.AddWithValue("@idCliente", _idCliente);
-                                cmd.Parameters.AddWithValue("@idTipoPrestamo", idTipoPrestamo);
-                                cmd.Parameters.AddWithValue("@monto", monto);
-                                cmd.Parameters.AddWithValue("@plazo", plazo);
-                                cmd.Parameters.AddWithValue("@tasa", tasa);
-                                cmd.Parameters.AddWithValue("@idTipoPlazo", idTipoPlazo);
-                                cmd.Parameters.AddWithValue("@idTipoAmort", idTipoAmort);
-                                cmd.Parameters.AddWithValue("@incluyeSabado", chkSabado.Checked);
-                                cmd.Parameters.AddWithValue("@incluyeDomingo", chkDomingo.Checked);
-                                cmd.Parameters.AddWithValue("@montoSeguro", seguro);
-                                cmd.Parameters.AddWithValue("@gastoCierre", gastoCierre);
-                                cmd.Parameters.AddWithValue("@gastoFinanciado", chkGastoFinanciado.Checked);
-                                cmd.Parameters.AddWithValue("@desembolso", _resultado.Desembolso);
-                                cmd.Parameters.AddWithValue("@fechaApertura", dtpFechaApertura.Value.Date);
-                                cmd.Parameters.AddWithValue("@fechaPrimerPago", dtpFechaPrimerPago.Value.Date);
-                                cmd.Parameters.AddWithValue("@capitalPendiente", monto);
-                                idPrestamoNuevo = Convert.ToInt32(cmd.ExecuteScalar());
-                            }
-
-                            foreach (var c in _resultado.Cuotas)
-                            {
-                                using (var cmd2 = new SqlCommand(@"
-INSERT INTO PrestamosCuotas
-(idPrestamo, numeroCuota, fechaPago, capital, interes, seguro, gastoCierre, moraAcumulada, valorCuota,
- capitalPagado, interesPagado, seguroPagado, moraPagada, balance, estado)
-VALUES
-(@idPrestamo, @numeroCuota, @fechaPago, @capital, @interes, @seguro, @gastoCierre, 0, @valorCuota,
- 0, 0, 0, 0, @balance, @estado);", cn, tx))
-                                {
-                                    cmd2.Parameters.AddWithValue("@idPrestamo", idPrestamoNuevo);
-                                    cmd2.Parameters.AddWithValue("@numeroCuota", c.NumeroCuota);
-                                    cmd2.Parameters.AddWithValue("@fechaPago", c.FechaPago.Date);
-                                    cmd2.Parameters.AddWithValue("@capital", c.Capital);
-                                    cmd2.Parameters.AddWithValue("@interes", c.Interes);
-                                    cmd2.Parameters.AddWithValue("@seguro", c.Seguro);
-                                    cmd2.Parameters.AddWithValue("@gastoCierre", c.GastoCierre);
-                                    cmd2.Parameters.AddWithValue("@valorCuota", c.ValorCuota);
-                                    cmd2.Parameters.AddWithValue("@balance", c.Balance);
-                                    cmd2.Parameters.AddWithValue("@estado", c.Estado ?? "Pendiente");
-                                    cmd2.ExecuteNonQuery();
-                                }
-                            }
-
+                            input.NumeroPrestamo = numeroPrestamo;
+                            idPrestamoNuevo = PrestamoService.CrearPrestamo(cn, tx, input, res);
                             tx.Commit();
-                            MessageBox.Show($"Préstamo guardado. N°: {numeroPrestamo}", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            _resultado = null;
-                            dgvCuotas.DataSource = null;
-                            txtCliente.Text = "";
-                            _idCliente = 0;
-                            txtMonto.Text = "";
-                            txtPlazo.Text = "";
-                            txtTasa.Text = "";
                         }
                         catch
                         {
@@ -250,6 +249,18 @@ VALUES
                         }
                     }
                 }
+
+                MessageBox.Show($"Préstamo guardado. N°: {numeroPrestamo}", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                _resultado = null;
+                dgvCuotas.DataSource = null;
+                txtCliente.Text = "";
+                _idCliente = 0;
+                txtMonto.Text = "";
+                txtPlazo.Text = "";
+                txtTasa.Text = "";
+                txtSeguro.Text = "0";
+                txtGastoCierre.Text = "0";
+                txtValorMora.Text = "0";
             }
             catch (Exception ex)
             {

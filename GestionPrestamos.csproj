@@ -86,6 +86,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="System.Buffers">
       <HintPath>packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
       <Private>True</Private>
@@ -157,6 +158,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AmortizacionService.cs" />
+    <Compile Include="FinanzasService.cs" />
+    <Compile Include="PrestamoService.cs" />
+    <Compile Include="RenovacionService.cs" />
+    <Compile Include="ReciboDocumento.cs" />
+    <Compile Include="Sesion.cs" />
+    <Compile Include="AutenticacionService.cs" />
     <Compile Include="BuscarCliente.cs">
       <SubType>Form</SubType>
     </Compile>

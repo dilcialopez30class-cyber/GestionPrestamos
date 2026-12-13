@@ -34,6 +34,8 @@ namespace GestionPrestamos
             this.txtNuevoMonto = new System.Windows.Forms.TextBox();
             this.lblDesembolsoFinal = new System.Windows.Forms.Label();
             this.txtDesembolsoFinal = new System.Windows.Forms.TextBox();
+            this.lblDescuento = new System.Windows.Forms.Label();
+            this.txtDescuento = new System.Windows.Forms.TextBox();
             this.btnCalcular = new System.Windows.Forms.Button();
             this.btnGuardarRenovacion = new System.Windows.Forms.Button();
             this.pnlTop.SuspendLayout();
@@ -164,42 +166,55 @@ namespace GestionPrestamos
             this.lblNuevoMonto.AutoSize = true;
             this.lblNuevoMonto.Location = new System.Drawing.Point(12, 420);
             this.lblNuevoMonto.Name = "lblNuevoMonto";
-            this.lblNuevoMonto.Size = new System.Drawing.Size(150, 15);
+            this.lblNuevoMonto.Size = new System.Drawing.Size(102, 15);
             this.lblNuevoMonto.TabIndex = 9;
-            this.lblNuevoMonto.Text = "Monto nuevo préstamo:";
+            this.lblNuevoMonto.Text = "Monto nuevo:";
             // txtNuevoMonto
-            this.txtNuevoMonto.Location = new System.Drawing.Point(170, 417);
+            this.txtNuevoMonto.Location = new System.Drawing.Point(120, 417);
             this.txtNuevoMonto.Name = "txtNuevoMonto";
-            this.txtNuevoMonto.Size = new System.Drawing.Size(140, 23);
+            this.txtNuevoMonto.Size = new System.Drawing.Size(110, 23);
             this.txtNuevoMonto.TabIndex = 10;
+            // lblDescuento
+            this.lblDescuento.AutoSize = true;
+            this.lblDescuento.Location = new System.Drawing.Point(245, 420);
+            this.lblDescuento.Name = "lblDescuento";
+            this.lblDescuento.Size = new System.Drawing.Size(68, 15);
+            this.lblDescuento.TabIndex = 11;
+            this.lblDescuento.Text = "Descuento:";
+            // txtDescuento
+            this.txtDescuento.Location = new System.Drawing.Point(320, 417);
+            this.txtDescuento.Name = "txtDescuento";
+            this.txtDescuento.Size = new System.Drawing.Size(100, 23);
+            this.txtDescuento.TabIndex = 12;
+            this.txtDescuento.Text = "0";
             // lblDesembolsoFinal
             this.lblDesembolsoFinal.AutoSize = true;
-            this.lblDesembolsoFinal.Location = new System.Drawing.Point(330, 420);
+            this.lblDesembolsoFinal.Location = new System.Drawing.Point(435, 420);
             this.lblDesembolsoFinal.Name = "lblDesembolsoFinal";
             this.lblDesembolsoFinal.Size = new System.Drawing.Size(109, 15);
-            this.lblDesembolsoFinal.TabIndex = 11;
+            this.lblDesembolsoFinal.TabIndex = 13;
             this.lblDesembolsoFinal.Text = "Desembolso final:";
             // txtDesembolsoFinal
-            this.txtDesembolsoFinal.Location = new System.Drawing.Point(450, 417);
+            this.txtDesembolsoFinal.Location = new System.Drawing.Point(550, 417);
             this.txtDesembolsoFinal.Name = "txtDesembolsoFinal";
             this.txtDesembolsoFinal.ReadOnly = true;
-            this.txtDesembolsoFinal.Size = new System.Drawing.Size(140, 23);
-            this.txtDesembolsoFinal.TabIndex = 12;
+            this.txtDesembolsoFinal.Size = new System.Drawing.Size(100, 23);
+            this.txtDesembolsoFinal.TabIndex = 14;
             // btnCalcular
-            this.btnCalcular.Location = new System.Drawing.Point(620, 415);
+            this.btnCalcular.Location = new System.Drawing.Point(660, 415);
             this.btnCalcular.Name = "btnCalcular";
-            this.btnCalcular.Size = new System.Drawing.Size(120, 30);
-            this.btnCalcular.TabIndex = 13;
+            this.btnCalcular.Size = new System.Drawing.Size(110, 30);
+            this.btnCalcular.TabIndex = 15;
             this.btnCalcular.Text = "Calcular";
             this.btnCalcular.UseVisualStyleBackColor = true;
             // btnGuardarRenovacion
             this.btnGuardarRenovacion.BackColor = System.Drawing.Color.FromArgb(14, 120, 85);
             this.btnGuardarRenovacion.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnGuardarRenovacion.ForeColor = System.Drawing.Color.White;
-            this.btnGuardarRenovacion.Location = new System.Drawing.Point(760, 415);
+            this.btnGuardarRenovacion.Location = new System.Drawing.Point(780, 415);
             this.btnGuardarRenovacion.Name = "btnGuardarRenovacion";
-            this.btnGuardarRenovacion.Size = new System.Drawing.Size(200, 30);
-            this.btnGuardarRenovacion.TabIndex = 14;
+            this.btnGuardarRenovacion.Size = new System.Drawing.Size(180, 30);
+            this.btnGuardarRenovacion.TabIndex = 16;
             this.btnGuardarRenovacion.Text = "Guardar renovación";
             this.btnGuardarRenovacion.UseVisualStyleBackColor = false;
             // FormRenovacionPrestamo
@@ -217,6 +232,8 @@ namespace GestionPrestamos
             this.Controls.Add(this.txtTotalSaldos);
             this.Controls.Add(this.lblNuevoMonto);
             this.Controls.Add(this.txtNuevoMonto);
+            this.Controls.Add(this.lblDescuento);
+            this.Controls.Add(this.txtDescuento);
             this.Controls.Add(this.lblDesembolsoFinal);
             this.Controls.Add(this.txtDesembolsoFinal);
             this.Controls.Add(this.btnCalcular);
@@ -251,6 +268,8 @@ namespace GestionPrestamos
         private System.Windows.Forms.TextBox txtTotalSaldos;
         private System.Windows.Forms.Label lblNuevoMonto;
         private System.Windows.Forms.TextBox txtNuevoMonto;
+        private System.Windows.Forms.Label lblDescuento;
+        private System.Windows.Forms.TextBox txtDescuento;
         private System.Windows.Forms.Label lblDesembolsoFinal;
         private System.Windows.Forms.TextBox txtDesembolsoFinal;
         private System.Windows.Forms.Button btnCalcular;

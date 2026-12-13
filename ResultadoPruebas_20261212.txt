@@ -1,0 +1,176 @@
+﻿================================================================
+ PRUEBAS GestionPrestamos - base: GestionPrestamos_Test
+ Fecha: 2026-12-12 23:10:11
+================================================================
+Usuario de pruebas id=11, sesión iniciada.
+
+--- 1. Apertura de préstamo ---
+[OK]   Apertura :: 3 cuotas generadas
+[OK]   Apertura :: idUsuarioCreacion guardado
+[OK]   Apertura :: tipoMora persistido
+[OK]   Apertura :: valorMora esperado=10.00 real=10.00
+[OK]   Apertura :: seguroRepartido persistido
+[OK]   Apertura :: cuota 1 Pendiente
+[OK]   Apertura :: moraPeriodos inicial 0
+[OK]   Apertura :: seguro repartido por cuota esperado=10.00 real=10.00
+[OK]   Apertura :: balance inicial real esperado=355.00 real=355.00
+[OK]   Apertura :: pendiente total 900+135+30 esperado=1,065.00 real=1,065.00
+
+--- 2. Pago parcial ---
+[OK]   Pago parcial :: estado Parcial
+[OK]   Pago parcial :: balance reducido esperado=255.00 real=255.00
+[OK]   Pago parcial :: seguro aplicado esperado=10.00 real=10.00
+[OK]   Pago parcial :: interés aplicado esperado=45.00 real=45.00
+[OK]   Pago parcial :: capital aplicado esperado=45.00 real=45.00
+[OK]   Pago parcial :: no se eliminan cuotas
+[OK]   Pago parcial :: balance posterior = capital pendiente esperado=855.00 real=855.00
+[OK]   Pago parcial :: detalle del recibo suma el abono esperado=100.00 real=100.00
+[OK]   Pago parcial :: se creó un recibo
+[OK]   Pago parcial :: recibo con idUsuario de sesión
+
+--- 3. Pago total de una cuota ---
+[OK]   Pago total cuota :: cuota Pagada
+[OK]   Pago total cuota :: balance 0 esperado=0.00 real=0.00
+[OK]   Pago total cuota :: cuota 2 sigue Pendiente
+[OK]   Pago total cuota :: capital pendiente de las 2 cuotas restantes esperado=600.00 real=600.00
+
+--- 4/6. Historial vencido y mora sin duplicar ---
+[OK]   Mora :: 40 días con período 30 => 2 x 10 esperado=20.00 real=20.00
+[OK]   Mora :: moraPeriodos = 2
+[OK]   Mora :: cuota Vencida
+[OK]   Mora :: balance incluye mora esperado=375.00 real=375.00
+[OK]   Mora :: segunda ejecución no duplica esperado=20.00 real=20.00
+[OK]   Mora :: moraPeriodos no duplica
+[OK]   Historial vencido :: cuotas vencidas conservadas
+
+--- 5. Pago solo mora y persistencia ---
+[OK]   Solo mora :: mora acumulada se conserva esperado=20.00 real=20.00
+[OK]   Solo mora :: mora pagada 10 esperado=10.00 real=10.00
+[OK]   Solo mora :: moraPeriodos se conserva
+[OK]   Solo mora :: balance baja solo la mora pagada esperado=365.00 real=365.00
+[OK]   Solo mora :: sigue Vencida
+[OK]   Solo mora :: recibo registra mora esperado=10.00 real=10.00
+[OK]   Solo mora :: monto del recibo esperado=10.00 real=10.00
+
+--- 7. Abono reducir cuota no modifica parcial/vencida ---
+[OK]   Abono reducir cuota :: cuota 1 parcial antes del abono
+[OK]   Abono reducir cuota :: cuota parcial conserva estado
+[OK]   Abono reducir cuota :: cuota parcial conserva balance esperado=245.00 real=245.00
+[OK]   Abono reducir cuota :: cuota parcial conserva capital pagado esperado=55.00 real=55.00
+[OK]   Abono reducir cuota :: cuota parcial conserva interés pagado esperado=45.00 real=45.00
+[OK]   Abono reducir cuota :: capital futuro 600-100 esperado=500.00 real=500.00
+[OK]   Abono reducir cuota :: no se eliminan cuotas
+[OK]   Abono reducir cuota :: tipo de recibo correcto
+[OK]   Abono reducir cuota :: detalle del recibo suma el abono esperado=100.00 real=100.00
+
+--- 7b. Abono rechazado si hay mora pendiente (no altera vencidas) ---
+[OK]   Abono con mora :: se rechaza el abono con mora pendiente
+[OK]   Abono con mora :: cuota vencida intacta esperado=365.00 real=365.00
+[OK]   Abono con mora :: estado vencida intacto
+[OK]   Abono con mora :: mora intacta esperado=20.00 real=20.00
+[OK]   Abono con mora :: no se generó recibo
+
+--- 8. Abono reducir plazo ---
+[OK]   Abono reducir plazo :: filas conservadas (sin DELETE)
+[OK]   Abono reducir plazo :: cuotas sobrantes Canceladas
+[OK]   Abono reducir plazo :: se reduce el número de cuotas activas a 4
+[OK]   Abono reducir plazo :: capital activo reducido esperado=600.00 real=600.00
+[OK]   Abono reducir plazo :: capital pendiente del préstamo esperado=600.00 real=600.00
+[OK]   Abono reducir plazo :: detalle del recibo suma el abono esperado=300.00 real=300.00
+
+--- 9. Préstamo Saldado ---
+[OK]   Saldado :: préstamo en estado Saldado
+[OK]   Saldado :: capital pendiente 0 esperado=0.00 real=0.00
+[OK]   Saldado :: balance cuota 0 esperado=0.00 real=0.00
+
+--- 10. Sobre-pago rechazado ---
+[OK]   Sobre-pago :: se rechaza monto mayor al pendiente
+[OK]   Sobre-pago :: cuotas intactas
+[OK]   Sobre-pago :: no se generó recibo
+[OK]   Sobre-pago :: pendiente sin cambios esperado=1,035.00 real=1,035.00
+
+--- 11. Renovación: rechazos ---
+[OK]   Renovación rechazo :: préstamo de otro cliente rechazado
+[OK]   Renovación rechazo :: monto menor al saldo rechazado
+[OK]   Renovación rechazo :: descuento mayor al saldo rechazado
+[OK]   Renovación rechazo :: no se crearon préstamos
+[OK]   Renovación rechazo :: préstamo original sigue Activo
+
+--- 12. Renovación exitosa (2 préstamos, descuento) ---
+[OK]   Renovación OK :: nuevo préstamo 68
+[OK]   Renovación OK :: saldo bruto esperado=1,500.00 real=1,500.00
+[OK]   Renovación OK :: total cancelado con descuento esperado=1,400.00 real=1,400.00
+[OK]   Renovación OK :: desembolso final esperado=100.00 real=100.00
+[OK]   Renovación OK :: préstamo 1 Renovado
+[OK]   Renovación OK :: préstamo 2 Renovado
+[OK]   Renovación OK :: capital pendiente anterior 0 esperado=0.00 real=0.00
+[OK]   Renovación OK :: no quedan cuotas pendientes en el anterior
+[OK]   Renovación OK :: nuevo préstamo Activo
+[OK]   Renovación OK :: monto del nuevo préstamo esperado=1,500.00 real=1,500.00
+[OK]   Renovación OK :: auditoría del nuevo préstamo
+[OK]   Renovación OK :: mora copiada al nuevo préstamo
+[OK]   Renovación OK :: valor mora copiado esperado=5.00 real=5.00
+[OK]   Renovación OK :: Renovaciones.totalSaldoCancelado esperado=1,400.00 real=1,400.00
+[OK]   Renovación OK :: Renovaciones.desembolsoFinal esperado=100.00 real=100.00
+[OK]   Renovación OK :: Renovaciones.idUsuario
+[OK]   Renovación OK :: 2 detalles de renovación
+[OK]   Renovación OK :: descuento repartido en detalles esperado=100.00 real=100.00
+[OK]   Renovación OK :: recibo de renovación del préstamo 1
+[OK]   Renovación OK :: no se puede renovar un préstamo ya cerrado
+
+--- 13. Impresión 80 mm y A4 ---
+[OK]   Recibo 80/A4 :: datos del recibo cargados
+[OK]   Recibo 80/A4 :: detalle por cuota cargado
+[OK]   Recibo 80/A4 :: detalle suma el monto del recibo esperado=355.00 real=355.00
+[OK]   Recibo 80/A4 :: formato 80 mm generado (25 líneas)
+[OK]   Recibo 80/A4 :: formato A4 generado (26 líneas)
+
+--- 14. PDF 80 mm y A4 ---
+[OK]   PDF :: PDF 80 mm > 800 bytes
+[OK]   PDF :: PDF A4 > 800 bytes
+[OK]   PDF :: cabecera PDF válida
+[OK]   PDF :: cierre %%EOF presente
+[OK]   PDF :: objeto Page presente
+
+--- 15. Correo: dirección inválida y servidor SMTP ---
+[OK]   Correo inválido :: dirección sin @ rechazada
+[OK]   Correo válido :: SMTP local recibió el mensaje con adjunto
+[OK]   Correo sin SMTP :: sin configuración se informa claramente (no se inventa envío)
+
+--- 16. Compartir/guardar copia ---
+[OK]   Compartir :: texto listo para compartir
+[OK]   Compartir :: copia PDF guardada
+[OK]   Compartir :: texto del recibo copiado al portapapeles
+
+--- 17. Login con usuario creado por el módulo ---
+[OK]   Login :: usuario PBKDF2 autenticado
+[OK]   Login :: rol cargado
+[OK]   Login :: contraseña incorrecta rechazada
+[OK]   Login :: usuario inactivo rechazado
+[OK]   Login :: contraseña heredada aceptada
+[OK]   Login :: contraseña heredada migrada a PBKDF2
+[OK]   Login :: login posterior con el hash migrado
+
+--- 18. Auditoría de usuario ---
+[OK]   Auditoría :: Sesion poblada por login
+[OK]   Auditoría :: Prestamo.idUsuarioCreacion
+[OK]   Auditoría :: RecibosIngreso.idUsuario
+[OK]   Auditoría :: Renovaciones.idUsuario
+[OK]   Auditoría :: Clientes.idUsuarioCreacion (mismo patrón que FrmClientes)
+
+--- 19. Formularios del menú (constructor + controles) ---
+[OK]   Formulario FrmLogin :: construido con 1 controles
+[OK]   Formulario FrmMenuPrincipal :: construido con 3 controles
+[OK]   Formulario FrmClientes :: construido con 2 controles
+[OK]   Formulario FrmAperturaPrestamo :: construido con 4 controles
+[OK]   Formulario FormRecibosIngreso :: construido con 4 controles
+[OK]   Formulario FormRenovacionPrestamo :: construido con 17 controles
+[OK]   Formulario FormConsultaRecibos :: construido con 8 controles
+[OK]   Formulario FrmUsuarios :: construido con 2 controles
+[OK]   Formulario FormConsultaPrestamos :: construido con 1 controles
+[OK]   Formulario FormConsultaCuotas :: construido con 3 controles
+[OK]   Formulario FormConsultaCarteraMora :: construido con 5 controles
+[OK]   Formulario FormConsultaRenovaciones :: construido con 3 controles
+================================================================
+ RESULTADO: 130 correctas, 0 fallidas.
+================================================================

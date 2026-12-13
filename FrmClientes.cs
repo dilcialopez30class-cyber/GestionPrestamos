@@ -30,7 +30,7 @@ namespace GestionPrestamos
         // ===== Estado del formulario =====
         private int _idClienteSeleccionado = 0;
         private int? _idGaranteSeleccionado = null;
-        private int _idUsuarioActual = 1;
+        private int _idUsuarioActual = Sesion.IdUsuarioActual;
         private bool _sincronizando = false;   // evita bucles entre controles espejo
         private bool _formateando = false;     // evita bucles al formatear texto
 

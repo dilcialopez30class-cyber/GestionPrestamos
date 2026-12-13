@@ -17,6 +17,110 @@ namespace GestionPrestamos
             this.Load += (s, e) => Cargar();
             btnBuscar.Click += (s, e) => Cargar();
             dgv.DataBindingComplete += (s, e) => ConfigurarColumnas();
+            btnImprimir80.Click += (s, e) => Imprimir(false);
+            btnImprimirA4.Click += (s, e) => Imprimir(true);
+            btnPdf.Click += (s, e) => GuardarPdf();
+            btnCorreo.Click += (s, e) => EnviarCorreo();
+            btnCompartir.Click += (s, e) => Compartir();
+        }
+
+        private int ObtenerIdSeleccionado()
+        {
+            if (dgv.CurrentRow == null || dgv.CurrentRow.Cells["idRecibo"].Value == null)
+                return 0;
+            return Convert.ToInt32(dgv.CurrentRow.Cells["idRecibo"].Value);
+        }
+
+        private bool ValidarSeleccion(out int idRecibo)
+        {
+            idRecibo = ObtenerIdSeleccionado();
+            if (idRecibo <= 0)
+            {
+                MessageBox.Show("Seleccione un recibo de la lista.", "Aviso",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            return true;
+        }
+
+        private void Imprimir(bool a4)
+        {
+            int id;
+            if (!ValidarSeleccion(out id)) return;
+            try
+            {
+                ReciboDocumento.VistaPrevia(id, a4, this);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo preparar la impresión: " + ex.Message, "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void GuardarPdf()
+        {
+            int id;
+            if (!ValidarSeleccion(out id)) return;
+            try
+            {
+                var data = ReciboDocumento.Cargar(id);
+                using (var dlg = new SaveFileDialog
+                {
+                    Filter = "Documento PDF (*.pdf)|*.pdf",
+                    FileName = "Recibo_" + data.NumeroRecibo.Replace('/', '_') + ".pdf",
+                    Title = "Guardar recibo en PDF"
+                })
+                {
+                    if (dlg.ShowDialog(this) != DialogResult.OK) return;
+                    ReciboDocumento.GenerarPdf(data, dlg.FileName, true);
+                    MessageBox.Show("PDF guardado en:\n" + dlg.FileName, "OK",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo generar el PDF: " + ex.Message, "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void EnviarCorreo()
+        {
+            int id;
+            if (!ValidarSeleccion(out id)) return;
+            try
+            {
+                var data = ReciboDocumento.Cargar(id);
+                string destino = Microsoft.VisualBasic.Interaction.InputBox(
+                    "Correo electrónico del cliente:", "Enviar recibo por correo",
+                    data.Correo ?? string.Empty);
+                if (string.IsNullOrWhiteSpace(destino)) return;
+
+                ReciboDocumento.EnviarPorCorreo(id, destino.Trim());
+                MessageBox.Show("Recibo enviado a " + destino.Trim(), "OK",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo enviar el correo: " + ex.Message, "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void Compartir()
+        {
+            int id;
+            if (!ValidarSeleccion(out id)) return;
+            try
+            {
+                ReciboDocumento.Compartir(id, this);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo compartir el recibo: " + ex.Message, "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void ConfigurarColumnas()

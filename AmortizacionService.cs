@@ -64,15 +64,38 @@ namespace GestionPrestamos
             return Math.Round(valor, 2, MidpointRounding.AwayFromZero);
         }
 
+        private sealed class MoraCuota
+        {
+            public int IdCuota;
+            public DateTime FechaPago;
+            public int MoraPeriodos;
+            public decimal MoraAcumulada;
+            public decimal CapitalPend;
+            public decimal InteresPend;
+            public decimal SeguroPend;
+        }
+
         /// <summary>
-        /// Aplica mora automática (una sola vez por cuota vencida) según Prestamo.tipoMora/valorMora.
-        /// No afecta cuotas Pagadas/Canceladas. No duplica si moraAcumulada > 0.
+        /// Genera la mora que corresponda por los períodos de atraso.
+        /// - Empieza desde el día siguiente al vencimiento (fechaPago &lt; hoy).
+        /// - Tipo fijo o porcentual sobre el saldo pendiente de la cuota.
+        /// - Usa DiasPeriodo del tipo de plazo para el período de acumulación.
+        /// - No duplica: PrestamosCuotas.moraPeriodos guarda los períodos ya cobrados.
+        /// - No toca cuotas Pagadas / Canceladas.
+        /// - Debe invocarse dentro de una transacción de una operación financiera;
+        ///   nunca al abrir o consultar una pantalla.
         /// </summary>
         public static void GenerarMoraPendiente(SqlConnection cn, SqlTransaction tx, int idPrestamo)
         {
             string tipoMora = null;
             decimal valorMora = 0m;
-            using (var cmdP = new SqlCommand("SELECT tipoMora, ISNULL(valorMora,0) AS valorMora FROM Prestamo WHERE idPrestamo=@id", cn, tx))
+            int diasPeriodo = 30;
+
+            using (var cmdP = new SqlCommand(@"
+SELECT p.tipoMora, ISNULL(p.valorMora,0) AS valorMora, ISNULL(t.dias,30) AS dias
+FROM Prestamo p
+LEFT JOIN TiposPlazo t ON t.idTipoPLAZO = p.idTipoPlazo
+WHERE p.idPrestamo=@id", cn, tx))
             {
                 cmdP.Parameters.AddWithValue("@id", idPrestamo);
                 using (var rd = cmdP.ExecuteReader())
@@ -80,44 +103,91 @@ namespace GestionPrestamos
                     if (!rd.Read()) return;
                     tipoMora = rd["tipoMora"] != DBNull.Value ? rd["tipoMora"].ToString().Trim().ToLowerInvariant() : null;
                     valorMora = Convert.ToDecimal(rd["valorMora"]);
-                    rd.Close();
+                    diasPeriodo = Convert.ToInt32(rd["dias"]);
                 }
             }
-            if (string.IsNullOrEmpty(tipoMora) || valorMora <= 0) return;
+
+            if (string.IsNullOrEmpty(tipoMora) || valorMora <= 0m) return;
+            if (diasPeriodo <= 0) diasPeriodo = 30;
+
+            DateTime hoy = DateTime.Today;
+            var lista = new List<MoraCuota>();
 
             using (var cmdSel = new SqlCommand(@"
-SELECT idCuota,
-       (ISNULL(capital,0)-ISNULL(capitalPagado,0) + ISNULL(interes,0)-ISNULL(interesPagado,0) + ISNULL(seguro,0)-ISNULL(seguroPagado,0)) AS pendiente
+SELECT idCuota, fechaPago, ISNULL(moraPeriodos,0) AS moraPeriodos,
+       ISNULL(moraAcumulada,0) AS moraAcumulada,
+       (ISNULL(capital,0) - ISNULL(capitalPagado,0)) AS capPend,
+       (ISNULL(interes,0) - ISNULL(interesPagado,0)) AS intPend,
+       (ISNULL(seguro,0)  - ISNULL(seguroPagado,0))  AS segPend
 FROM PrestamosCuotas
-WHERE idPrestamo=@id AND estado <> 'Pagada' AND estado <> 'Cancelada' AND fechaPago < CAST(GETDATE() AS DATE) AND ISNULL(moraAcumulada,0) = 0", cn, tx))
+WHERE idPrestamo=@id
+  AND estado NOT IN ('Pagada','Cancelada')
+  AND fechaPago < @hoy", cn, tx))
             {
                 cmdSel.Parameters.AddWithValue("@id", idPrestamo);
+                cmdSel.Parameters.AddWithValue("@hoy", hoy);
                 using (var rd = cmdSel.ExecuteReader())
                 {
-                    var lista = new System.Collections.Generic.List<(int idCuota, decimal pendiente)>();
                     while (rd.Read())
                     {
-                        decimal pendiente = rd["pendiente"] != DBNull.Value ? Convert.ToDecimal(rd["pendiente"]) : 0m;
-                        if (pendiente < 0) pendiente = 0m;
-                        lista.Add((Convert.ToInt32(rd["idCuota"]), pendiente));
-                    }
-                    rd.Close();
-                    foreach (var it in lista)
-                    {
-                        decimal moraCalc = 0m;
-                        if (tipoMora == "porcentaje" || tipoMora == "%")
-                            moraCalc = Redondear(it.pendiente * (valorMora / 100m));
-                        else
-                            moraCalc = Redondear(valorMora);
-                        if (moraCalc <= 0) continue;
-                        using (var cmdUp = new SqlCommand("UPDATE PrestamosCuotas SET moraAcumulada = @mora, balance = balance + @mora WHERE idCuota=@idc", cn, tx))
+                        lista.Add(new MoraCuota
                         {
-                            cmdUp.Parameters.AddWithValue("@mora", moraCalc);
-                            cmdUp.Parameters.AddWithValue("@idc", it.idCuota);
-                            cmdUp.ExecuteNonQuery();
-                        }
+                            IdCuota = Convert.ToInt32(rd["idCuota"]),
+                            FechaPago = Convert.ToDateTime(rd["fechaPago"]),
+                            MoraPeriodos = Convert.ToInt32(rd["moraPeriodos"]),
+                            MoraAcumulada = Convert.ToDecimal(rd["moraAcumulada"]),
+                            CapitalPend = Convert.ToDecimal(rd["capPend"]),
+                            InteresPend = Convert.ToDecimal(rd["intPend"]),
+                            SeguroPend = Convert.ToDecimal(rd["segPend"])
+                        });
                     }
                 }
+            }
+
+            foreach (var c in lista)
+            {
+                int diasAtraso = (hoy - c.FechaPago.Date).Days;
+                if (diasAtraso <= 0) continue;
+
+                int periodosDebidos = (int)Math.Ceiling((double)diasAtraso / diasPeriodo);
+                if (periodosDebidos < 1) periodosDebidos = 1;
+
+                // Compatibilidad con datos anteriores a la migración: si ya había
+                // mora acumulada pero no períodos registrados, se asume 1 período.
+                int periodosRegistrados = c.MoraPeriodos;
+                if (periodosRegistrados == 0 && c.MoraAcumulada > 0m) periodosRegistrados = 1;
+
+                if (periodosDebidos <= periodosRegistrados) continue;
+                int delta = periodosDebidos - periodosRegistrados;
+
+                decimal baseMora;
+                if (tipoMora == "porcentaje" || tipoMora == "%")
+                {
+                    decimal pendiente = c.CapitalPend + c.InteresPend + c.SeguroPend;
+                    if (pendiente < 0m) pendiente = 0m;
+                    baseMora = Redondear(pendiente * (valorMora / 100m));
+                }
+                else
+                {
+                    baseMora = Redondear(valorMora);
+                }
+
+                decimal moraNueva = Redondear(baseMora * delta);
+                if (moraNueva <= 0m) continue;
+
+                using (var cmdUp = new SqlCommand(@"
+UPDATE PrestamosCuotas SET
+    moraAcumulada = ISNULL(moraAcumulada,0) + @mora,
+    moraPeriodos = @periodos
+WHERE idCuota=@idc", cn, tx))
+                {
+                    cmdUp.Parameters.AddWithValue("@mora", moraNueva);
+                    cmdUp.Parameters.AddWithValue("@periodos", periodosDebidos);
+                    cmdUp.Parameters.AddWithValue("@idc", c.IdCuota);
+                    cmdUp.ExecuteNonQuery();
+                }
+
+                FinanzasService.RecalcularCuota(cn, tx, c.IdCuota);
             }
         }
 
@@ -222,6 +292,76 @@ WHERE idPrestamo=@id AND estado <> 'Pagada' AND estado <> 'Cancelada' AND fechaP
                 throw new InvalidOperationException("El balance final de la amortización no quedó en cero.");
 
             return resultado;
+        }
+
+        /// <summary>
+        /// Recalcula un bloque de cuotas futuras ya existentes (con sus fechas,
+        /// seguros y gastos de cierre) para un capital pendiente. Se usa en el
+        /// abono a capital, tanto para reducir cuota como para reducir plazo.
+        /// No genera ni elimina filas: el llamador actualiza / cancela.
+        /// </summary>
+        public static List<PrestamoCuota> CalcularCuotasFuturas(decimal capital, decimal tasaMensual,
+            int diasPeriodo, TipoAmortizacion tipo, IList<DateTime> fechas,
+            IList<decimal> seguros, IList<decimal> gastos)
+        {
+            if (fechas == null || fechas.Count == 0) throw new ArgumentException("No hay cuotas futuras.");
+            if (seguros == null || seguros.Count != fechas.Count) throw new ArgumentException("Seguros incompletos.");
+            if (gastos == null || gastos.Count != fechas.Count) throw new ArgumentException("Gastos incompletos.");
+            if (capital < 0m) throw new ArgumentException("El capital no puede ser negativo.");
+
+            int n = fechas.Count;
+            decimal r = (tasaMensual / 100m) * diasPeriodo / 30m;
+            decimal saldo = Redondear(capital);
+            decimal interesAbsoluto = Redondear(saldo * r);
+            decimal cuotaFija = tipo == TipoAmortizacion.SaldoInsoluto ? CuotaFija(saldo, r, n) : 0m;
+            decimal capitalFijo = Redondear(saldo / n);
+
+            var lista = new List<PrestamoCuota>();
+            for (int i = 0; i < n; i++)
+            {
+                bool ultima = i == n - 1;
+                decimal interes;
+                decimal cap;
+
+                switch (tipo)
+                {
+                    case TipoAmortizacion.SaldoAbsoluto:
+                        interes = interesAbsoluto;
+                        cap = ultima ? saldo : Math.Min(capitalFijo, saldo);
+                        break;
+
+                    case TipoAmortizacion.SaldoInsoluto:
+                        interes = Redondear(saldo * r);
+                        cap = ultima ? saldo : Math.Min(Math.Max(cuotaFija - interes, 0m), saldo);
+                        break;
+
+                    default: // SaldoFijo: capital fijo, interés sobre saldo
+                        interes = Redondear(saldo * r);
+                        cap = ultima ? saldo : Math.Min(capitalFijo, saldo);
+                        break;
+                }
+
+                if (cap < 0m) cap = 0m;
+                saldo -= cap;
+                if (ultima) saldo = 0m;
+
+                lista.Add(new PrestamoCuota
+                {
+                    NumeroCuota = i + 1,
+                    FechaPago = fechas[i].Date,
+                    Capital = cap,
+                    Interes = interes,
+                    Seguro = Redondear(seguros[i]),
+                    GastoCierre = Redondear(gastos[i]),
+                    MoraAcumulada = 0m,
+                    ValorCuota = Redondear(cap + interes + seguros[i] + gastos[i]),
+                    CapitalPagado = 0m,
+                    Balance = Redondear(cap + interes + seguros[i]),
+                    Estado = "Pendiente"
+                });
+            }
+
+            return lista;
         }
 
         // ---------------- auxiliares ----------------

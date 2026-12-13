@@ -87,54 +87,25 @@ namespace GestionPrestamos
                 return;
             }
 
-            string sql = @"SELECT TOP 1 idUsuario,
-                                 LTRIM(RTRIM(ISNULL(nombres, '') + ' ' + ISNULL(apellidos, ''))) AS NombreCompleto,
-                                 ISNULL(rol, '') AS RolNombre
-                          FROM Usuarios
-                          WHERE nombreUsuario = @Usuario
-                            AND contraseñaHash = @Contrasena
-                            AND estado = 1";
-
             try
             {
-                bool accesoConcedido = false;
-                string nombreCompleto = usuario;
-                string rol = string.Empty;
-
-                using (SqlConnection conexion = Conexion.ObtenerConexion())
-                using (SqlCommand cmd = new SqlCommand(sql, conexion))
+                var r = AutenticacionService.Autenticar(usuario, contrasena);
+                if (r.Exito)
                 {
-                    conexion.Open();
-                    cmd.Parameters.AddWithValue("@Usuario", usuario);
-                    cmd.Parameters.AddWithValue("@Contrasena", contrasena);
+                    Sesion.Iniciar(r.IdUsuario, r.NombreCompleto, r.Rol);
 
-                    using (SqlDataReader dr = cmd.ExecuteReader())
-                    {
-                        if (dr.Read())
-                        {
-                            accesoConcedido = true;
-                            string nombre = Convert.ToString(dr["NombreCompleto"]);
-                            if (!string.IsNullOrWhiteSpace(nombre))
-                                nombreCompleto = nombre.Trim();
-                            rol = Convert.ToString(dr["RolNombre"]);
-                        }
-                    }
-                }
-
-                if (accesoConcedido)
-                {
                     this.Hide();
-                    using (var menu = new FrmMenuPrincipal(nombreCompleto, rol))
+                    using (var menu = new FrmMenuPrincipal(r.NombreCompleto, r.Rol))
                     {
                         menu.ShowDialog(this);
                     }
+                    Sesion.Cerrar();
                     this.Close();
                 }
                 else
                 {
-                    string mensajeError = "Usuario o contraseña incorrectos, o usuario inactivo.";
-                    if (lblEstado != null) lblEstado.Text = mensajeError;
-                    MessageBox.Show(mensajeError, "Inicio de Sesión",
+                    if (lblEstado != null) lblEstado.Text = r.MensajeError;
+                    MessageBox.Show(r.MensajeError, "Inicio de Sesión",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtContrasena?.SelectAll();
                     txtContrasena?.Focus();

@@ -45,6 +45,13 @@
             this.lblGastoCierre = new System.Windows.Forms.Label();
             this.txtGastoCierre = new System.Windows.Forms.TextBox();
             this.chkGastoFinanciado = new System.Windows.Forms.CheckBox();
+            this.lblTipoMora = new System.Windows.Forms.Label();
+            this.cboTipoMora = new System.Windows.Forms.ComboBox();
+            this.lblValorMora = new System.Windows.Forms.Label();
+            this.txtValorMora = new System.Windows.Forms.TextBox();
+            this.lblTipoSeguro = new System.Windows.Forms.Label();
+            this.cboTipoSeguro = new System.Windows.Forms.ComboBox();
+            this.chkSeguroRepartido = new System.Windows.Forms.CheckBox();
             this.btnCalcular = new System.Windows.Forms.Button();
             this.btnGuardar = new System.Windows.Forms.Button();
             this.dgvCuotas = new System.Windows.Forms.DataGridView();
@@ -108,6 +115,13 @@
             this.grpDatos.Controls.Add(this.lblGastoCierre);
             this.grpDatos.Controls.Add(this.txtGastoCierre);
             this.grpDatos.Controls.Add(this.chkGastoFinanciado);
+            this.grpDatos.Controls.Add(this.lblTipoMora);
+            this.grpDatos.Controls.Add(this.cboTipoMora);
+            this.grpDatos.Controls.Add(this.lblValorMora);
+            this.grpDatos.Controls.Add(this.txtValorMora);
+            this.grpDatos.Controls.Add(this.lblTipoSeguro);
+            this.grpDatos.Controls.Add(this.cboTipoSeguro);
+            this.grpDatos.Controls.Add(this.chkSeguroRepartido);
             this.grpDatos.Location = new System.Drawing.Point(12, 150);
             this.grpDatos.Size = new System.Drawing.Size(960, 200);
             this.grpDatos.Text = "Datos del préstamo";
@@ -200,6 +214,36 @@
             this.chkGastoFinanciado.AutoSize = true;
             this.chkGastoFinanciado.Location = new System.Drawing.Point(490, 134);
             this.chkGastoFinanciado.Text = "Gasto cierre financiado";
+            // lblTipoMora
+            this.lblTipoMora.AutoSize = true;
+            this.lblTipoMora.Location = new System.Drawing.Point(10, 170);
+            this.lblTipoMora.Text = "Tipo mora:";
+            // cboTipoMora
+            this.cboTipoMora.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboTipoMora.Location = new System.Drawing.Point(120, 167);
+            this.cboTipoMora.Size = new System.Drawing.Size(120, 23);
+            this.cboTipoMora.Items.AddRange(new object[] { "Fijo", "Porcentaje" });
+            // lblValorMora
+            this.lblValorMora.AutoSize = true;
+            this.lblValorMora.Location = new System.Drawing.Point(260, 170);
+            this.lblValorMora.Text = "Valor mora:";
+            // txtValorMora
+            this.txtValorMora.Location = new System.Drawing.Point(350, 167);
+            this.txtValorMora.Size = new System.Drawing.Size(120, 23);
+            this.txtValorMora.Text = "0";
+            // lblTipoSeguro
+            this.lblTipoSeguro.AutoSize = true;
+            this.lblTipoSeguro.Location = new System.Drawing.Point(490, 170);
+            this.lblTipoSeguro.Text = "Tipo seguro:";
+            // cboTipoSeguro
+            this.cboTipoSeguro.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboTipoSeguro.Location = new System.Drawing.Point(590, 167);
+            this.cboTipoSeguro.Size = new System.Drawing.Size(140, 23);
+            this.cboTipoSeguro.Items.AddRange(new object[] { "Ninguno", "Monto fijo", "Porcentaje" });
+            // chkSeguroRepartido
+            this.chkSeguroRepartido.AutoSize = true;
+            this.chkSeguroRepartido.Location = new System.Drawing.Point(750, 170);
+            this.chkSeguroRepartido.Text = "Seguro repartido";
             // btnCalcular
             this.btnCalcular.BackColor = System.Drawing.Color.FromArgb(14, 120, 85);
             this.btnCalcular.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -279,6 +323,13 @@
         private System.Windows.Forms.Label lblGastoCierre;
         private System.Windows.Forms.TextBox txtGastoCierre;
         private System.Windows.Forms.CheckBox chkGastoFinanciado;
+        private System.Windows.Forms.Label lblTipoMora;
+        private System.Windows.Forms.ComboBox cboTipoMora;
+        private System.Windows.Forms.Label lblValorMora;
+        private System.Windows.Forms.TextBox txtValorMora;
+        private System.Windows.Forms.Label lblTipoSeguro;
+        private System.Windows.Forms.ComboBox cboTipoSeguro;
+        private System.Windows.Forms.CheckBox chkSeguroRepartido;
         private System.Windows.Forms.Button btnCalcular;
         private System.Windows.Forms.Button btnGuardar;
         private System.Windows.Forms.DataGridView dgvCuotas;
