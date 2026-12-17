@@ -68,7 +68,7 @@ ORDER BY nombre", cn))
 
         private void LimpiarFiltros()
         {
-            textNombre.Clear();
+            textNombre.Text = string.Empty;
             if (cmbEstado.Items.Count > 0)
                 cmbEstado.SelectedIndex = 0;
             CargarTipos();

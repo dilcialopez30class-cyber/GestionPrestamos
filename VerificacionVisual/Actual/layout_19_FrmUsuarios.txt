@@ -1,0 +1,8 @@
+PASO=19_FrmUsuarios form=1038x720
+    Guna2TextBox txtNombres bounds={X=140,Y=20,Width=260,Height=44} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}
+    Guna2TextBox txtApellidos bounds={X=140,Y=76,Width=260,Height=44} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}
+    Guna2TextBox txtNombreUsuario bounds={X=140,Y=132,Width=260,Height=44} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}
+    Guna2ComboBox cmbRol bounds={X=140,Y=188,Width=260,Height=36} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}
+    Guna2ComboBox cmbEstado bounds={X=140,Y=244,Width=260,Height=36} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}
+    Guna2TextBox txtContrasena bounds={X=20,Y=94,Width=310,Height=44} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}
+    Guna2TextBox txtConfirmar bounds={X=20,Y=184,Width=310,Height=44} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}

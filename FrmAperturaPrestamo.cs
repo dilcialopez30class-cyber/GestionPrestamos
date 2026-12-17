@@ -17,11 +17,74 @@ namespace GestionPrestamos
         public FrmAperturaPrestamo()
         {
             InitializeComponent();
+            ConfigurarDiseno();
             this.Load += FrmAperturaPrestamo_Load;
             btnBuscarCliente.Click += BtnBuscarCliente_Click;
             btnCalcular.Click += BtnCalcular_Click;
             btnGuardar.Click += BtnGuardar_Click;
             dtpFechaApertura.ValueChanged += (s, e) => ActualizarFechaPrimerPago();
+        }
+
+        private void ConfigurarDiseno()
+        {
+            pnlTop.Name = "pnlTop";
+            pnlTop.Dock = DockStyle.Top;
+            pnlTop.Height = 68;
+            pnlTop.BorderRadius = 14;
+
+            grpCliente.Dock = DockStyle.Top;
+            grpCliente.Height = 108;
+            grpDatos.Dock = DockStyle.Top;
+            grpDatos.Height = 340;
+            dgvCuotas.Dock = DockStyle.Fill;
+
+            UiFormulario.Organizar(grpCliente,
+                new[]
+                {
+                    new Control[] { lblCliente, txtCliente },
+                    new Control[] { btnBuscarCliente }
+                });
+
+            UiFormulario.Organizar(grpDatos,
+                new[]
+                {
+                    new Control[] { lblTipoPrestamo, cboTipoPrestamo },
+                    new Control[] { lblTipoPlazo, cboTipoPlazo },
+                    new Control[] { lblTipoAmort, cboTipoAmort }
+                },
+                new[]
+                {
+                    new Control[] { lblMonto, txtMonto },
+                    new Control[] { lblPlazo, txtPlazo },
+                    new Control[] { lblTasa, txtTasa },
+                    new Control[] { lblFechaApertura, dtpFechaApertura }
+                },
+                new[]
+                {
+                    new Control[] { lblFechaPrimerPago, dtpFechaPrimerPago },
+                    new Control[] { lblSeguro, txtSeguro },
+                    new Control[] { lblGastoCierre, txtGastoCierre },
+                    new Control[] { chkGastoFinanciado }
+                },
+                new[]
+                {
+                    new Control[] { lblTipoMora, cboTipoMora },
+                    new Control[] { lblValorMora, txtValorMora },
+                    new Control[] { lblTipoSeguro, cboTipoSeguro },
+                    new Control[] { chkSeguroRepartido }
+                },
+                new[]
+                {
+                    new Control[] { chkSabado },
+                    new Control[] { chkDomingo },
+                    new Control[] { btnCalcular },
+                    new Control[] { btnGuardar }
+                });
+
+            Controls.SetChildIndex(dgvCuotas, 0);
+            Controls.SetChildIndex(grpDatos, 1);
+            Controls.SetChildIndex(grpCliente, 2);
+            Controls.SetChildIndex(pnlTop, 3);
         }
 
         private void FrmAperturaPrestamo_Load(object sender, EventArgs e)

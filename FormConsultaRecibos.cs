@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Windows.Forms;
 using Microsoft.Data.SqlClient;
@@ -141,11 +141,34 @@ namespace GestionPrestamos
                 { "estado", "Estado" }
             };
 
+            // Reparto del ancho disponible: el número de recibo, la fecha y el
+            // cliente necesitan más espacio que las columnas de importes.
+            var anchos = new System.Collections.Generic.Dictionary<string, int>
+            {
+                { "idRecibo", 40 },
+                { "NumeroRecibo", 120 },
+                { "fecha", 120 },
+                { "Prestamo", 120 },
+                { "Cliente", 170 },
+                { "tipoPago", 85 },
+                { "montoRecibido", 85 },
+                { "totalMora", 65 },
+                { "totalInteres", 70 },
+                { "totalSeguro", 65 },
+                { "totalCapital", 75 },
+                { "balancePosterior", 85 },
+                { "estado", 80 }
+            };
+
             foreach (DataGridViewColumn columna in dgv.Columns)
             {
                 string titulo;
                 if (titulos.TryGetValue(columna.Name, out titulo))
                     columna.HeaderText = titulo;
+
+                int peso;
+                if (anchos.TryGetValue(columna.Name, out peso))
+                    columna.FillWeight = peso;
             }
         }
 

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Globalization;
@@ -21,7 +21,8 @@ namespace GestionPrestamos
         public decimal Interes;
         public decimal Seguro;
         public decimal Capital;
-        public decimal Total { get { return Mora + Interes + Seguro + Capital; } }
+        public decimal GastoCierre;
+        public decimal Total { get { return Mora + Interes + Seguro + Capital + GastoCierre; } }
     }
 
     public class ReciboData
@@ -35,6 +36,7 @@ namespace GestionPrestamos
         public decimal TotalInteres;
         public decimal TotalSeguro;
         public decimal TotalCapital;
+        public decimal TotalGastoCierre;
         public decimal? BalancePosterior;
         public string NumeroPrestamo;
         public string Cliente;
@@ -77,6 +79,7 @@ namespace GestionPrestamos
 SELECT ri.idRecibo, ri.numeroRecibo, ri.fecha, ri.tipoPago, ri.montoRecibido,
        ISNULL(ri.totalMora,0) AS totalMora, ISNULL(ri.totalInteres,0) AS totalInteres,
        ISNULL(ri.totalSeguro,0) AS totalSeguro, ISNULL(ri.totalCapital,0) AS totalCapital,
+       ISNULL(ri.totalGastoCierre,0) AS totalGastoCierre,
        ri.balancePosterior, p.numeroPrestamo,
        (c.nombre + ' ' + c.apellido) AS Cliente,
        ISNULL(c.numeroDocumento,'') AS Documento,
@@ -100,6 +103,7 @@ WHERE ri.idRecibo = @id", cn))
                         data.TotalInteres = Convert.ToDecimal(rd["totalInteres"]);
                         data.TotalSeguro = Convert.ToDecimal(rd["totalSeguro"]);
                         data.TotalCapital = Convert.ToDecimal(rd["totalCapital"]);
+                        data.TotalGastoCierre = Convert.ToDecimal(rd["totalGastoCierre"]);
                         data.BalancePosterior = rd["balancePosterior"] == DBNull.Value
                             ? (decimal?)null : Convert.ToDecimal(rd["balancePosterior"]);
                         data.NumeroPrestamo = Convert.ToString(rd["numeroPrestamo"]);
@@ -113,7 +117,8 @@ WHERE ri.idRecibo = @id", cn))
                 using (var cmd = new SqlCommand(@"
 SELECT cu.numeroCuota, cu.fechaPago,
        ISNULL(d.moraAplicada,0) AS mora, ISNULL(d.interesAplicado,0) AS interes,
-       ISNULL(d.seguroAplicado,0) AS seguro, ISNULL(d.capitalAplicado,0) AS capital
+       ISNULL(d.seguroAplicado,0) AS seguro, ISNULL(d.capitalAplicado,0) AS capital,
+       ISNULL(d.gastoCierreAplicado,0) AS gastoCierre
 FROM RecibosIngresoDetalle d
 INNER JOIN PrestamosCuotas cu ON cu.idCuota = d.idCuota
 WHERE d.idRecibo = @id
@@ -131,7 +136,8 @@ ORDER BY cu.numeroCuota", cn))
                                 Mora = Convert.ToDecimal(rd["mora"]),
                                 Interes = Convert.ToDecimal(rd["interes"]),
                                 Seguro = Convert.ToDecimal(rd["seguro"]),
-                                Capital = Convert.ToDecimal(rd["capital"])
+                                Capital = Convert.ToDecimal(rd["capital"]),
+                                GastoCierre = Convert.ToDecimal(rd["gastoCierre"])
                             });
                         }
                     }
@@ -183,6 +189,7 @@ ORDER BY cu.numeroCuota", cn))
             l.Add(Linea("Interes:", Money(d.TotalInteres), Ancho));
             l.Add(Linea("Seguro:", Money(d.TotalSeguro), Ancho));
             l.Add(Linea("Capital:", Money(d.TotalCapital), Ancho));
+            l.Add(Linea("Gasto cierre:", Money(d.TotalGastoCierre), Ancho));
             l.Add(new string('-', Ancho));
             l.Add(Linea("TOTAL RECIBIDO:", Money(d.MontoRecibido), Ancho));
             if (d.BalancePosterior.HasValue)
@@ -200,6 +207,7 @@ ORDER BY cu.numeroCuota", cn))
                     l.Add("Cuota " + x.NumeroCuota + " - vence " + x.FechaPago.ToString("dd/MM/yyyy", Cultura));
                     l.Add("  Mora: " + Money(x.Mora) + "   Interes: " + Money(x.Interes));
                     l.Add("  Seguro: " + Money(x.Seguro) + "  Capital: " + Money(x.Capital));
+                    l.Add("  Gasto cierre: " + Money(x.GastoCierre));
                 }
             }
             l.Add(new string('-', Ancho));
@@ -226,7 +234,7 @@ ORDER BY cu.numeroCuota", cn))
                 l.Add("Usuario     : " + d.Usuario);
             l.Add(string.Empty);
             l.Add("DETALLE DE CONCEPTOS APLICADOS");
-            l.Add("Cuota  Vence        Mora       Interes    Seguro     Capital    Total");
+            l.Add("Cuota  Vence        Mora       Interes    Seguro     Capital    Gasto      Total");
             l.Add(new string('-', Ancho));
             foreach (var x in d.Detalles)
             {
@@ -237,6 +245,7 @@ ORDER BY cu.numeroCuota", cn))
                     Money(x.Interes).PadLeft(10) + " " +
                     Money(x.Seguro).PadLeft(10) + " " +
                     Money(x.Capital).PadLeft(10) + " " +
+                    Money(x.GastoCierre).PadLeft(10) + " " +
                     Money(x.Total).PadLeft(10));
             }
             if (d.Detalles.Count == 0)
@@ -248,6 +257,7 @@ ORDER BY cu.numeroCuota", cn))
             l.Add(Linea("Interes:           ", Money(d.TotalInteres), Ancho));
             l.Add(Linea("Seguro:            ", Money(d.TotalSeguro), Ancho));
             l.Add(Linea("Capital:           ", Money(d.TotalCapital), Ancho));
+            l.Add(Linea("Gasto cierre:      ", Money(d.TotalGastoCierre), Ancho));
             l.Add(Linea("TOTAL RECIBIDO:    ", Money(d.MontoRecibido), Ancho));
             if (d.BalancePosterior.HasValue)
                 l.Add(Linea("Balance posterior: ", Money(d.BalancePosterior.Value), Ancho));

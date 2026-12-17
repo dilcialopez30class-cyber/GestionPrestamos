@@ -196,6 +196,7 @@ CREATE TABLE [dbo].[PrestamosCuotas](
 	[interesPagado] [decimal](12, 2) NULL,
 	[seguroPagado] [decimal](12, 2) NULL,
 	[moraPagada] [decimal](12, 2) NULL,
+	[gastoCierrePagado] [decimal](12, 2) NOT NULL CONSTRAINT [DF_PrestamosCuotas_gastoCierrePagado] DEFAULT ((0)),
 	[balance] [decimal](12, 2) NOT NULL,
 	[estado] [nvarchar](20) NULL,
 PRIMARY KEY CLUSTERED
@@ -220,6 +221,7 @@ CREATE TABLE [dbo].[RecibosIngreso](
 	[totalInteres] [decimal](12, 2) NULL,
 	[totalSeguro] [decimal](12, 2) NULL,
 	[totalCapital] [decimal](12, 2) NULL,
+	[totalGastoCierre] [decimal](12, 2) NOT NULL CONSTRAINT [DF_RecibosIngreso_totalGastoCierre] DEFAULT ((0)),
 	[balancePosterior] [decimal](12, 2) NULL,
 	[formatoImpreso] [nvarchar](10) NULL,
 	[estado] [nvarchar](20) NULL,
@@ -244,6 +246,7 @@ CREATE TABLE [dbo].[RecibosIngresoDetalle](
 	[interesAplicado] [decimal](12, 2) NULL,
 	[seguroAplicado] [decimal](12, 2) NULL,
 	[capitalAplicado] [decimal](12, 2) NULL,
+	[gastoCierreAplicado] [decimal](12, 2) NOT NULL CONSTRAINT [DF_RecibosIngresoDetalle_gastoCierreAplicado] DEFAULT ((0)),
 PRIMARY KEY CLUSTERED
 (
 	[idDetalle] ASC

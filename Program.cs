@@ -13,6 +13,7 @@ namespace GestionPrestamos
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            UiTheme.Iniciar();
             Application.Run(new FrmLogin());
         }
     }

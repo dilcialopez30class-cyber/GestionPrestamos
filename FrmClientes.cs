@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -18,14 +19,14 @@ namespace GestionPrestamos
             ?? "Server=localhost;Database=GestionPrestamos;Trusted_Connection=True;";
 
         // ===== Paleta =====
-        private readonly Color _colorNavActivo = Color.FromArgb(22, 128, 86);
+        private readonly Color _colorNavActivo = UiTheme.VerdeHover;
         private readonly Color _colorNavInactivo = Color.Transparent;
-        private readonly Color _colorVerdeActivo = Color.FromArgb(17, 110, 79);
-        private readonly Color _colorTabInactivo = Color.FromArgb(241, 245, 249);
-        private readonly Color _colorTextoTabInactivo = Color.FromArgb(51, 65, 85);
-        private readonly Color _colorBotonNeutro = Color.White;
-        private readonly Color _colorTextoBotonNeutro = Color.FromArgb(30, 41, 59);
-        private readonly Color _colorBotonGris = Color.FromArgb(241, 245, 249);
+        private readonly Color _colorVerdeActivo = UiTheme.Verde;
+        private readonly Color _colorTabInactivo = UiTheme.Blanco;
+        private readonly Color _colorTextoTabInactivo = UiTheme.VerdeOscuro;
+        private readonly Color _colorBotonNeutro = UiTheme.Blanco;
+        private readonly Color _colorTextoBotonNeutro = UiTheme.Verde;
+        private readonly Color _colorBotonGris = UiTheme.VerdeClaro;
 
         // ===== Estado del formulario =====
         private int _idClienteSeleccionado = 0;
@@ -38,7 +39,15 @@ namespace GestionPrestamos
         private readonly DataTable _dtGaranteAsignado = new DataTable();
         private readonly DataTable _dtFamiliares = new DataTable();
         private readonly DataTable _dtReferencias = new DataTable();
+        private readonly DataTable _dtClientes = new DataTable();
+        private const int RegistrosPorPaginaClientes = 25;
+        private int _paginaClientes = 1;
+        private Panel pnlPaginacionClientes;
+        private Guna2Button btnPaginaAnteriorClientes;
+        private Guna2Button btnPaginaSiguienteClientes;
+        private Label lblPaginaClientes;
         private string _tabInferiorActual = "Familiares";
+        private Panel pnlMasInfoHost;
 
         public FrmClientes()
         {
@@ -47,6 +56,689 @@ namespace GestionPrestamos
             ConfigurarEstilosGrids();
             EnlazarEventos();
             ConfigurarNavegacionLateral();
+            ConfigurarFormulariosAdaptables();
+            ConfigurarListaClientes();
+            ConfigurarDistribucionResponsive();
+        }
+
+        private void ConfigurarFormulariosAdaptables()
+        {
+            pnlWorkspace.Padding = new Padding(14);
+            pnlWorkspace.BackColor = UiTheme.Fondo;
+            pnlMainBody.AutoScroll = false;
+            pnlMainBody.BackColor = UiTheme.Fondo;
+            pnlMainBody.Padding = new Padding(0, 10, 0, 0);
+            pnlTopHeader.BorderRadius = UiTheme.RadioTarjeta;
+            pnlSubTabs.Height = 46;
+            pnlAccionesCrud.Height = 50;
+            pnlMasInfoSubTabs.Height = 44;
+            pnlHeaderLista.Height = 44;
+            pnlCenterForm.Padding = new Padding(0);
+            pnlLeftLista.Padding = new Padding(10);
+            pnlLeftLista.BorderRadius = UiTheme.RadioTarjeta;
+            pnlLeftLista.BorderColor = UiTheme.Borde;
+            pnlDirResumenCard.FillColor = Color.FromArgb(240, 253, 247);
+            pnlDirResumenCard.BorderColor = UiTheme.Borde;
+            txtReferenciaDireccion.Multiline = false;
+            txtReferenciaDireccion.ScrollBars = ScrollBars.None;
+            lblTituloSeccionDir.Text = "⌖  Dirección";
+            lblTituloDirRegistrada.Text = "⌖  Dirección Registrada";
+            lblTituloLista.Text = "♟  Lista de Clientes";
+            btnNuevo.Text = "+ Nuevo";
+            btnGuardar.Text = "Guardar";
+            btnModificar.Text = "Modificar";
+            btnLimpiar.Text = "Limpiar";
+            btnCancelar.Text = "Cancelar";
+
+            // La barra global pnlAccionesCrud ya ejecuta Guardar/Limpiar; se
+            // ocultan las copias por pestaña para no duplicar acciones.
+            btnDirGuardar.Visible = false;
+            btnDirLimpiar.Visible = false;
+            btnCredGuardar.Visible = false;
+            btnCredLimpiar.Visible = false;
+
+            // El buscador de la lista es la única búsqueda visible. Se conserva
+            // txtBuscarGlobal y su evento, pero se evita duplicar el mismo filtro.
+            txtBuscarGlobal.Visible = false;
+            if (pnlTopHeader.Controls.Find("uiIconoClientes", false).Length == 0)
+            {
+                var icono = new Label
+                {
+                    Name = "uiIconoClientes",
+                    Text = "♟",
+                    AutoSize = false,
+                    Size = new Size(42, 42),
+                    Font = new Font("Segoe UI Symbol", 20F),
+                    ForeColor = Color.White,
+                    BackColor = Color.Transparent,
+                    TextAlign = ContentAlignment.MiddleCenter
+                };
+                pnlTopHeader.Controls.Add(icono);
+                icono.SetBounds(18, 21, 42, 42);
+            }
+
+            var documentoCliente = new Panel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
+            lblDocOk.Dock = DockStyle.Right;
+            lblDocOk.Width = 24;
+            txtNumeroDocumento.Dock = DockStyle.Fill;
+            documentoCliente.Controls.Add(txtNumeroDocumento);
+            documentoCliente.Controls.Add(lblDocOk);
+
+            var busquedaGaranteDG = new Panel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
+            btnBuscarGaranteDG.Dock = DockStyle.Right;
+            btnBuscarGaranteDG.Width = 44;
+            btnBuscarGaranteDG.Height = UiTheme.AltoCampo;
+            txtDocGarante.Dock = DockStyle.Fill;
+            busquedaGaranteDG.Controls.Add(txtDocGarante);
+            busquedaGaranteDG.Controls.Add(btnBuscarGaranteDG);
+
+            var estadoDG = CrearPanelEstado(swEstadoClienteDG, lblEstadoTextoDG);
+            var limiteDG = CrearPanelMoneda(txtLimiteCreditoDG, lblPrefijoRDDG);
+
+            // Datos generales en cuatro columnas y tres filas de campos; el
+            // garante encontrado se muestra como bloque inferior de ancho total.
+            lblGarante.Text = "Datos generales del cliente";
+            UiFormulario.Organizar(pnlSeccionDatosGenerales,
+                new[] { new Control[] { lblGarante }, new Control[0], new Control[0], new Control[0] },
+                new[] { new Control[] { lblTipoDoc, cmbTipoDocumento }, new Control[] { lblNumDoc, documentoCliente }, new Control[] { lblNombres, txtNombres }, new Control[] { lblApellidos, txtApellidos } },
+                new[] { new Control[] { lblNacionalidad, cmbNacionalidad }, new Control[] { lblFechaNac, dtpFechaNacimiento }, new Control[] { lblEstadoCivil, cmbEstadoCivil }, new Control[] { lblCorreo, txtCorreo } },
+                new[] { new Control[] { lblLimiteCreditoDG, limiteDG }, new Control[] { lblEstadoClienteDG, estadoDG }, new Control[] { lblClasificacionDG, cmbClasificacionDG }, new Control[] { lblDocGaranteDG, busquedaGaranteDG } },
+                new[] { new Control[] { pnlGaranteEncontrado }, new Control[0], new Control[0], new Control[0] });
+
+            UiFormulario.Organizar(pnlDirInputsCard,
+                new[] { new Control[] { lblDirProvincia, cmbProvincia }, new Control[] { lblDirMunicipio, cmbMunicipio } },
+                new[] { new Control[] { lblDirSector, txtSector }, new Control[] { lblReferenciaDir, txtReferenciaDireccion } },
+                new[] { new Control[] { lblDireccion, txtDireccion }, new Control[0] });
+
+            UiFormulario.Organizar(pnlTelFormCard,
+                new[] { new Control[] { lblTipoTel, cmbTipoTelefono }, new Control[] { lblNumTel, txtNumeroTelefono } },
+                new[] { new Control[] { chkTelefonoPrincipal }, new Control[0] });
+
+            var limiteCredito = CrearPanelMoneda(txtLimiteCredito, lblPrefijoRD);
+            var estadoCredito = CrearPanelEstado(swEstadoCliente, lblEstadoTexto);
+            UiFormulario.Organizar(pnlCredFormCard,
+                new[] { new Control[] { lblLimiteCredito, limiteCredito }, new Control[] { lblClasificacion, cmbClasificacion } },
+                new[] { new Control[] { lblEstadoCliente, estadoCredito }, new Control[0] });
+
+            var busquedaGarante = new Panel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
+            btnBuscarGarante.Dock = DockStyle.Right;
+            btnBuscarGarante.Width = 112;
+            btnBuscarGarante.Height = UiTheme.AltoCampo;
+            txtDocumentoGarante.Dock = DockStyle.Fill;
+            busquedaGarante.Controls.Add(txtDocumentoGarante);
+            busquedaGarante.Controls.Add(btnBuscarGarante);
+
+            var accionesGarante = new Panel
+            {
+                Name = "accionesGarante",
+                Dock = DockStyle.Fill,
+                BackColor = Color.Transparent
+            };
+            btnSeleccionarGarante.Dock = DockStyle.None;
+            btnRegistrarNuevaPersona.Dock = DockStyle.None;
+            accionesGarante.Controls.Add(btnSeleccionarGarante);
+            accionesGarante.Controls.Add(btnRegistrarNuevaPersona);
+
+            UiFormulario.OrganizarConPesos(pnlSubGarante,
+                new float[] { 0.85F, 1.6F, 1.4F, 1.15F },
+                new[] { new Control[] { lblTituloDatosGarante }, new Control[0], new Control[0], new Control[0] },
+                new[] { new Control[] { lblTipoDocGarante, cmbTipoDocGarante }, new Control[] { lblDocGarante, busquedaGarante }, new Control[] { lblNombreGaranteCampo, txtNombreGarante }, new Control[] { lblTelefonoGaranteCampo, txtTelefonoGarante } },
+                new[] { new Control[] { accionesGarante }, new Control[0], new Control[0], new Control[0] },
+                new[] { new Control[] { lblGaranteAsignadoTitulo }, new Control[0], new Control[0], new Control[0] },
+                new[] { new Control[] { dgvGaranteAsignado }, new Control[0], new Control[0], new Control[0] });
+
+            UiFormulario.Organizar(pnlSubLaboral,
+                new[] { new Control[] { lblEmpresa, txtEmpresa }, new Control[] { lblCargoOcupacion, txtCargoOcupacion }, new Control[] { lblTiempoLaborando, txtTiempoLaborando } },
+                new[] { new Control[] { lblSueldo, txtSueldo }, new Control[] { lblTelefonoEmpresa, txtTelefonoEmpresa }, new Control[] { lblDireccionEmpresa, txtDireccionEmpresa } });
+
+            ConfigurarPanelReferencias();
+            DesactivarDesplazamientoInterno(pnlCenterForm);
+            CompactarCamposDireccion();
+        }
+
+        private static void DesactivarDesplazamientoInterno(Control raiz)
+        {
+            foreach (Control control in raiz.Controls)
+            {
+                ScrollableControl desplazable = control as ScrollableControl;
+                if (desplazable != null && !(control is DataGridView))
+                    desplazable.AutoScroll = false;
+                if (control.HasChildren)
+                    DesactivarDesplazamientoInterno(control);
+            }
+        }
+
+        private void CompactarCamposDireccion()
+        {
+            foreach (TableLayoutPanel tabla in pnlDirInputsCard.Controls.OfType<TableLayoutPanel>())
+            {
+                tabla.AutoScroll = false;
+                tabla.Padding = new Padding(8, 5, 8, 4);
+                for (int i = 0; i < tabla.RowStyles.Count; i++)
+                {
+                    tabla.RowStyles[i].SizeType = SizeType.Absolute;
+                    tabla.RowStyles[i].Height = 58F;
+                }
+                CompactarEtiquetasYCampos(tabla);
+            }
+        }
+
+        private static void CompactarEtiquetasYCampos(Control raiz)
+        {
+            foreach (Control control in raiz.Controls)
+            {
+                Label etiqueta = control as Label;
+                if (etiqueta != null && etiqueta.Dock == DockStyle.Top)
+                    etiqueta.Height = 21;
+                Panel panel = control as Panel;
+                if (panel != null && panel.Dock == DockStyle.Top && panel.Height == UiTheme.AltoCampo)
+                    panel.Height = 34;
+                if (control.HasChildren)
+                    CompactarEtiquetasYCampos(control);
+            }
+        }
+
+        private Panel CrearPanelMoneda(Control campo, Label prefijo)
+        {
+            var panel = new Panel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
+            prefijo.Dock = DockStyle.Left;
+            prefijo.Width = 46;
+            prefijo.Padding = new Padding(0, 0, 6, 0);
+            prefijo.BackColor = Color.Transparent;
+            campo.Dock = DockStyle.Fill;
+            panel.Controls.Add(campo);
+            panel.Controls.Add(prefijo);
+            return panel;
+        }
+
+        private Panel CrearPanelEstado(Guna.UI2.WinForms.Guna2ToggleSwitch interruptor, Label texto)
+        {
+            var panel = new Panel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
+            interruptor.Dock = DockStyle.None;
+            interruptor.Size = new Size(46, 24);
+            texto.AutoSize = false;
+            texto.Dock = DockStyle.None;
+            texto.TextAlign = ContentAlignment.MiddleLeft;
+            texto.Padding = new Padding(0);
+            Action ubicar = () =>
+            {
+                if (panel.IsDisposed || interruptor.IsDisposed || texto.IsDisposed)
+                    return;
+                int alto = Math.Max(1, panel.ClientSize.Height);
+                interruptor.SetBounds(0, Math.Max(0, (alto - interruptor.Height) / 2), 46, 24);
+                texto.SetBounds(56, 0, Math.Max(40, panel.ClientSize.Width - 56), alto);
+            };
+            panel.Controls.Add(texto);
+            panel.Controls.Add(interruptor);
+            panel.Resize += (s, e) => ubicar();
+            ubicar();
+            return panel;
+        }
+
+        private void ConfigurarPanelReferencias()
+        {
+            // Reutiliza el antiguo panel inferior como pestaña visible de Más
+            // información. Los botones y el grid conservan todos sus eventos.
+            // Todas las sub-pestañas viven en un host debajo de la barra de
+            // sub-pestañas para que ésta no las tape.
+            pnlMasInfoHost = new Panel
+            {
+                Name = "pnlMasInfoHost",
+                Dock = DockStyle.Fill,
+                BackColor = System.Drawing.Color.Transparent
+            };
+            pnlSeccionMasInfo.Controls.Add(pnlMasInfoHost);
+            pnlMasInfoHost.Controls.Add(pnlSubGarante);
+            pnlMasInfoHost.Controls.Add(pnlSubFamiliares);
+            pnlMasInfoHost.Controls.Add(pnlSubLaboral);
+            pnlMasInfoHost.Controls.Add(pnlBottomDetalle);
+            pnlSubGarante.Dock = DockStyle.Fill;
+            pnlSubFamiliares.Dock = DockStyle.Fill;
+            pnlSubLaboral.Dock = DockStyle.Fill;
+            pnlBottomDetalle.Dock = DockStyle.Fill;
+            pnlBottomDetalle.Visible = false;
+            pnlBottomDetalle.BorderThickness = 0;
+            pnlBottomDetalle.FillColor = Color.White;
+            pnlSeccionMasInfo.Controls.SetChildIndex(pnlMasInfoHost, 0);
+            pnlSeccionMasInfo.Controls.SetChildIndex(pnlMasInfoSubTabs, 1);
+
+            btnTabFamiliares.Visible = false;
+            btnTabLaboral.Visible = false;
+            pnlMasInfoSubTabs.Controls.Add(btnTabReferencias);
+            btnTabReferencias.Text = "Referencias";
+            btnTabReferencias.Visible = true;
+
+            var acciones = new Panel { Dock = DockStyle.Top, Height = 46, BackColor = Color.White, Padding = new Padding(0, 5, 8, 5) };
+            btnAgregarDetalle.Dock = DockStyle.Right;
+            btnAgregarDetalle.Text = "+ Agregar Referencia";
+            btnAgregarDetalle.Width = UiTheme.AnchoBoton(btnAgregarDetalle.Text, 164, 240);
+            btnAgregarDetalle.Height = 36;
+            btnQuitarDetalle.Dock = DockStyle.Right;
+            btnQuitarDetalle.Width = UiTheme.AnchoBoton(btnQuitarDetalle.Text, 100, 160);
+            btnQuitarDetalle.Height = 36;
+            // Se agrega primero Quitar para que Agregar quede en el extremo derecho.
+            acciones.Controls.Add(btnQuitarDetalle);
+            acciones.Controls.Add(btnAgregarDetalle);
+
+            dgvDetalleSecundario.Dock = DockStyle.Fill;
+            pnlBottomDetalle.Controls.Add(dgvDetalleSecundario);
+            pnlBottomDetalle.Controls.Add(acciones);
+            // acciones queda con indice mayor que el grid para que el dock Top
+            // reserve la franja superior y el grid llene solo el resto.
+            pnlBottomDetalle.Controls.SetChildIndex(acciones, pnlBottomDetalle.Controls.Count - 1);
+            pnlBottomDetalle.Controls.SetChildIndex(dgvDetalleSecundario, 0);
+            dgvDetalleSecundario.DataSource = _dtReferencias;
+        }
+
+        private void ConfigurarListaClientes()
+        {
+            if (dgvClientes.Columns["Acciones"] == null)
+            {
+                var acciones = new DataGridViewTextBoxColumn
+                {
+                    Name = "Acciones",
+                    HeaderText = "Acciones",
+                    ReadOnly = true,
+                    SortMode = DataGridViewColumnSortMode.NotSortable,
+                    DefaultCellStyle = { NullValue = string.Empty }
+                };
+                dgvClientes.Columns.Add(acciones);
+            }
+
+            dgvClientes.ScrollBars = ScrollBars.Vertical;
+            dgvClientes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvClientes.RowTemplate.Height = 38;
+            dgvClientes.ColumnHeadersHeight = 38;
+            dgvClientes.DefaultCellStyle.Padding = new Padding(4, 0, 4, 0);
+
+            var pie = new Panel
+            {
+                Name = "pnlPieListaClientes",
+                Dock = DockStyle.Bottom,
+                Height = 32,
+                BackColor = Color.Transparent
+            };
+            lblResumenLista.Dock = DockStyle.Fill;
+            lblResumenLista.Padding = new Padding(4, 0, 0, 0);
+            pie.Controls.Add(lblResumenLista);
+
+            pnlPaginacionClientes = new Panel
+            {
+                Name = "pnlPaginacionClientes",
+                Dock = DockStyle.Right,
+                Width = 132,
+                BackColor = Color.Transparent
+            };
+            btnPaginaAnteriorClientes = new Guna2Button
+            {
+                Name = "btnPaginaAnteriorClientes",
+                Text = "‹",
+                Dock = DockStyle.Left,
+                Width = 30,
+                Height = 26,
+                BorderRadius = 6,
+                Font = new Font("Segoe UI", 11F, FontStyle.Bold),
+                Margin = new Padding(0)
+            };
+            lblPaginaClientes = new Label
+            {
+                Name = "lblPaginaClientes",
+                Text = "1",
+                Dock = DockStyle.Fill,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+                ForeColor = UiTheme.Texto,
+                BackColor = Color.Transparent
+            };
+            btnPaginaSiguienteClientes = new Guna2Button
+            {
+                Name = "btnPaginaSiguienteClientes",
+                Text = "›",
+                Dock = DockStyle.Right,
+                Width = 30,
+                Height = 26,
+                BorderRadius = 6,
+                Font = new Font("Segoe UI", 11F, FontStyle.Bold),
+                Margin = new Padding(0)
+            };
+            pnlPaginacionClientes.Controls.Add(lblPaginaClientes);
+            pnlPaginacionClientes.Controls.Add(btnPaginaAnteriorClientes);
+            pnlPaginacionClientes.Controls.Add(btnPaginaSiguienteClientes);
+            pnlPaginacionClientes.Padding = new Padding(0, 2, 0, 2);
+            pie.Controls.Add(pnlPaginacionClientes);
+            pnlLeftLista.Controls.Add(pie);
+            pnlLeftLista.Controls.SetChildIndex(pnlHeaderLista, pnlLeftLista.Controls.Count - 1);
+
+            btnPaginaAnteriorClientes.Click += (s, e) =>
+            {
+                if (_paginaClientes > 1)
+                {
+                    _paginaClientes--;
+                    MostrarPaginaClientes();
+                }
+            };
+            btnPaginaSiguienteClientes.Click += (s, e) =>
+            {
+                int paginas = Math.Max(1, (int)Math.Ceiling(_dtClientes.Rows.Count / (double)RegistrosPorPaginaClientes));
+                if (_paginaClientes < paginas)
+                {
+                    _paginaClientes++;
+                    MostrarPaginaClientes();
+                }
+            };
+        }
+
+        // Distribución visual adaptable. El cuerpo solo usa desplazamiento vertical
+        // cuando la ventana no ofrece espacio suficiente para el formulario y la lista.
+        private static void CentrarVertical(Control contenedor, Control hijo)
+        {
+            Action centrar = () =>
+            {
+                if (contenedor.IsDisposed || hijo.IsDisposed)
+                    return;
+                hijo.Left = 0;
+                hijo.Top = Math.Max(0, (contenedor.ClientSize.Height - hijo.Height) / 2);
+            };
+            centrar();
+            contenedor.Resize += (s, e) => centrar();
+        }
+
+        private bool _ajustandoDistribucion;
+
+        private void ConfigurarDistribucionResponsive()
+        {
+            pnlWorkspace.SizeChanged += (s, e) => AjustarAlturaCuerpo();
+            pnlMainBody.SizeChanged += (s, e) => AjustarAlturaCuerpo();
+            pnlCenterForm.SizeChanged += (s, e) => AjustarAlturaCuerpo();
+            pnlSubTabs.SizeChanged += (s, e) => AjustarTabsPrincipales();
+            pnlAccionesCrud.SizeChanged += (s, e) => AjustarBotonesCrud();
+            pnlHeaderLista.SizeChanged += (s, e) => AjustarEncabezadoLista();
+            this.SizeChanged += (s, e) => AjustarAlturaCuerpo();
+            this.Shown += (s, e) =>
+            {
+                // AutoScaleMode.Dpi puede cambiar los tamaños después del Load.
+                // Recalcular al mostrar evita que pestañas y tarjetas queden fuera.
+                AjustarAlturaCuerpo();
+                BeginInvoke(new Action(AjustarAlturaCuerpo));
+            };
+
+            pnlSubTabs.Dock = DockStyle.Top;
+            pnlAccionesCrud.Dock = DockStyle.Bottom;
+            pnlLeftLista.Dock = DockStyle.Bottom;
+            pnlSeparadorLista.Dock = DockStyle.Bottom;
+            pnlSeparadorLista.BackColor = UiTheme.Fondo;
+            pnlCenterForm.Dock = DockStyle.Fill;
+            pnlLeftLista.Height = 200;
+            pnlSeparadorLista.Height = 12;
+            pnlCenterForm.BringToFront();
+            AjustarAlturaCuerpo();
+        }
+
+        private void AjustarAlturaCuerpo()
+        {
+            if (_ajustandoDistribucion || pnlWorkspace == null || pnlMainBody == null || pnlTopHeader == null)
+                return;
+
+            _ajustandoDistribucion = true;
+            try
+            {
+                AjustarEncabezadoResponsive();
+                AjustarTabsPrincipales();
+
+                int altoDisponible = pnlMainBody.ClientSize.Height;
+                pnlLeftLista.Height = Math.Max(180, Math.Min(220, altoDisponible * 30 / 100));
+                pnlSeparadorLista.Height = 12;
+                pnlMainBody.AutoScroll = false;
+
+                AjustarBotonesCrud();
+                AjustarEncabezadoLista();
+
+                int ancho = pnlCenterForm.ClientSize.Width;
+                if (ancho > 0)
+                {
+                    AjustarDatosGenerales(ancho);
+                    AjustarDireccion(ancho);
+                    AjustarTelefonos(ancho);
+                    AjustarCrediticios(ancho);
+                    AjustarMasInformacion(ancho);
+                }
+            }
+            finally
+            {
+                _ajustandoDistribucion = false;
+            }
+        }
+
+        private void AjustarEncabezadoResponsive()
+        {
+            int ancho = pnlTopHeader.ClientSize.Width;
+            if (ancho <= 0)
+                return;
+
+            pnlTopHeader.Height = 88;
+            btnActualizar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            string textoActualizar = UiTheme.LimpiarTextoBoton(btnActualizar.Text);
+            if (textoActualizar.Length > 0)
+                btnActualizar.Text = textoActualizar;
+            int anchoActualizar = Math.Max(128, UiTheme.AnchoBoton(textoActualizar, 128, 180));
+            btnActualizar.SetBounds(Math.Max(80, ancho - anchoActualizar - 16), 25, anchoActualizar, 36);
+            int anchoTexto = Math.Max(180, btnActualizar.Left - 92);
+            lblTituloHeader.SetBounds(72, 9, anchoTexto, 34);
+            lblSubtituloHeader.SetBounds(74, 46, anchoTexto, 23);
+            lblTituloHeader.AutoEllipsis = true;
+            lblSubtituloHeader.AutoEllipsis = true;
+        }
+
+        private void AjustarTabsPrincipales()
+        {
+            var tabs = new[] { btnSubDatosGenerales, btnSubDireccion, btnSubTelefonos, btnSubCrediticios, btnSubMasInfo };
+            const int margen = 10;
+            const int separacion = 8;
+            int disponible = Math.Max(300,
+                pnlSubTabs.ClientSize.Width - (margen * 2) - (separacion * (tabs.Length - 1)));
+            int ancho = disponible / tabs.Length;
+            for (int i = 0; i < tabs.Length; i++)
+            {
+                int anchoActual = i == tabs.Length - 1 ? disponible - ((ancho + separacion) * i) : ancho;
+                tabs[i].SetBounds(margen + i * (ancho + separacion), 5, Math.Max(48, anchoActual), 34);
+                tabs[i].Font = new Font("Segoe UI", anchoActual < 135 ? 8.25F : 9F, FontStyle.Bold);
+            }
+        }
+
+        private void AjustarBotonesCrud()
+        {
+            // Una sola fila compacta y en el orden solicitado. Los botones no se
+            // estiran para ocupar todo el ancho ni se superponen en ventanas pequeñas.
+            var botones = new[] { btnNuevo, btnGuardar, btnModificar, btnLimpiar, btnCancelar };
+            const int margen = 20;
+            const int separacion = 8;
+            int x = margen;
+            foreach (Guna2Button boton in botones)
+            {
+                int ancho = boton == btnGuardar || boton == btnModificar ? 112 : 100;
+                boton.SetBounds(x, 7, ancho, UiTheme.AltoBoton);
+                boton.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+                boton.BorderRadius = UiTheme.RadioBoton;
+                x += ancho + separacion;
+            }
+            pnlAccionesCrud.AutoScroll = false;
+        }
+
+        private void AjustarEncabezadoLista()
+        {
+            int ancho = pnlHeaderLista.ClientSize.Width;
+            if (ancho <= 0)
+                return;
+
+            int anchoBuscar = Math.Min(300, Math.Max(190, ancho / 3));
+            txtBuscarLista.SetBounds(Math.Max(150, ancho - anchoBuscar - 8), 4, anchoBuscar, 34);
+            lblTituloLista.AutoSize = false;
+            lblTituloLista.AutoEllipsis = true;
+            lblTituloLista.TextAlign = ContentAlignment.MiddleLeft;
+            lblTituloLista.SetBounds(16, 3, Math.Max(120, txtBuscarLista.Left - 28), 38);
+        }
+
+        private void AjustarDatosGenerales(int ancho)
+        {
+            int anchoPanel = pnlGaranteEncontrado.ClientSize.Width > 200
+                ? pnlGaranteEncontrado.ClientSize.Width
+                : Math.Max(200, ancho - 32);
+            int anchoBoton = 124;
+            btnVerGarante.SetBounds(Math.Max(8, anchoPanel - anchoBoton - 16), 28, anchoBoton, 36);
+            int anchoTexto = Math.Max(120, btnVerGarante.Left - 28);
+            lblGaranteTitulo.AutoSize = false;
+            lblGaranteTitulo.AutoEllipsis = true;
+            lblGaranteTitulo.TextAlign = ContentAlignment.MiddleLeft;
+            lblGaranteTitulo.SetBounds(16, 10, anchoTexto, 28);
+            lblGaranteNombre.AutoSize = false;
+            lblGaranteNombre.AutoEllipsis = true;
+            lblGaranteNombre.TextAlign = ContentAlignment.MiddleLeft;
+            lblGaranteNombre.SetBounds(16, 42, anchoTexto, 34);
+        }
+
+        private void AjustarDireccion(int ancho)
+        {
+            int alto = pnlSeccionDireccion.ClientSize.Height;
+            lblTituloSeccionDir.SetBounds(18, 4, Math.Max(160, ancho - 36), 30);
+            int anchoIzquierda = Math.Max(360, (ancho - 48) * 60 / 100);
+            int xDerecha = 18 + anchoIzquierda + 12;
+            int anchoDerecha = Math.Max(250, ancho - xDerecha - 18);
+            int altoTarjeta = Math.Max(176, alto - 42);
+
+            pnlDirInputsCard.SetBounds(18, 36, anchoIzquierda, altoTarjeta);
+            pnlDirResumenCard.SetBounds(xDerecha, 36, anchoDerecha, altoTarjeta);
+            pnlDirInputsCard.AutoScroll = false;
+            pnlDirResumenCard.AutoScroll = false;
+
+            btnDirGuardar.Visible = false;
+            btnDirLimpiar.Visible = false;
+
+            int anchoResumen = Math.Max(180, anchoDerecha - 36);
+            lblTituloDirRegistrada.AutoSize = false;
+            lblTituloDirRegistrada.AutoEllipsis = true;
+            lblTituloDirRegistrada.TextAlign = ContentAlignment.MiddleLeft;
+            lblTituloDirRegistrada.SetBounds(18, 8, anchoResumen, 32);
+
+            Label[] filas = { lblResDirProvincia, lblResDirMunicipio, lblResDirSector, lblResDirCalle, lblResDirReferencia };
+            for (int i = 0; i < filas.Length; i++)
+            {
+                filas[i].AutoSize = false;
+                filas[i].AutoEllipsis = true;
+                filas[i].TextAlign = ContentAlignment.MiddleLeft;
+                filas[i].SetBounds(18, 42 + i * 28, anchoResumen, 26);
+            }
+        }
+
+        private void AjustarTelefonos(int ancho)
+        {
+            lblTituloSeccionTel.SetBounds(16, 8, Math.Max(160, ancho - 32), 30);
+            int anchoBotones = Math.Min(180, Math.Max(140, ancho / 6));
+            int xBotones = ancho - 16 - anchoBotones;
+            int anchoFormulario = Math.Max(340, xBotones - 28);
+            int alto = pnlSeccionTelefonos.ClientSize.Height;
+
+            pnlTelFormCard.SetBounds(16, 42, anchoFormulario, 140);
+            foreach (Guna2Button boton in new[] { btnAgregarTelefono, btnModificarTelefono, btnQuitarTelefono })
+            {
+                string texto = UiTheme.LimpiarTextoBoton(boton.Text);
+                if (texto.Length > 0)
+                    boton.Text = texto;
+                boton.Width = Math.Max(anchoBotones, UiTheme.AnchoBoton(texto, anchoBotones, 220));
+                boton.Left = ancho - 16 - boton.Width;
+                boton.Height = 36;
+            }
+
+            btnAgregarTelefono.Top = 42;
+            btnModificarTelefono.Top = 84;
+            btnQuitarTelefono.Top = 126;
+            lblListaTelefonos.SetBounds(16, 188, Math.Max(160, ancho - 32), 26);
+            lblListaTelefonos.AutoSize = false;
+            lblListaTelefonos.TextAlign = ContentAlignment.MiddleLeft;
+            dgvTelefonos.SetBounds(16, 216, ancho - 32, Math.Max(60, alto - 224));
+        }
+
+        private void AjustarCrediticios(int ancho)
+        {
+            int alto = pnlSeccionCrediticios.ClientSize.Height;
+            lblTituloSeccionCred.SetBounds(16, 8, Math.Max(160, ancho - 32), 30);
+            int anchoIzquierda = Math.Max(300, (ancho - 50) * 56 / 100);
+            int xDerecha = 16 + anchoIzquierda + 12;
+            int anchoDerecha = Math.Max(220, ancho - xDerecha - 16);
+            int altoNota = 66;
+            int yNota = Math.Max(150, alto - 12 - altoNota);
+            int altoTarjetas = Math.Max(126, yNota - 42 - 8);
+
+            pnlCredFormCard.SetBounds(16, 42, anchoIzquierda, altoTarjetas);
+            pnlCredInfoCard.SetBounds(xDerecha, 42, anchoDerecha, altoTarjetas);
+            pnlCredNota.SetBounds(16, yNota, anchoIzquierda, altoNota);
+            lblCredNotaIcono.SetBounds(18, Math.Max(0, (altoNota - 38) / 2), 38, 38);
+            lblCredNota.AutoSize = false;
+            lblCredNota.AutoEllipsis = false;
+            lblCredNota.TextAlign = ContentAlignment.MiddleLeft;
+            lblCredNota.SetBounds(58, 8, Math.Max(160, pnlCredNota.Width - 76), altoNota - 16);
+
+            // Botones por pestaña ocultos: la barra global ejecuta Guardar/Limpiar.
+            btnCredGuardar.Visible = false;
+            btnCredLimpiar.Visible = false;
+
+            int anchoInfo = Math.Max(140, anchoDerecha - 40);
+            lblTituloInfoCliente.AutoSize = false;
+            lblTituloInfoCliente.AutoEllipsis = true;
+            lblTituloInfoCliente.TextAlign = ContentAlignment.MiddleLeft;
+            lblTituloInfoCliente.SetBounds(20, 10, anchoInfo, 32);
+            Label[] filas = { lblInfoLimite, lblInfoClasificacion, lblInfoEstado, lblInfoFechaCreacion, lblInfoUltimaMod };
+            for (int i = 0; i < filas.Length; i++)
+            {
+                filas[i].AutoSize = false;
+                filas[i].AutoEllipsis = true;
+                filas[i].TextAlign = ContentAlignment.MiddleLeft;
+                filas[i].SetBounds(20, 44 + i * 28, anchoInfo, 26);
+            }
+        }
+
+        private void AjustarMasInformacion(int ancho)
+        {
+            var tabs = new[] { btnSubTabGarante, btnSubTabFamiliares, btnSubTabLaboral, btnTabReferencias };
+            int disponible = Math.Max(360, pnlMasInfoSubTabs.ClientSize.Width - 52);
+            int anchoTab = disponible / tabs.Length;
+            for (int i = 0; i < tabs.Length; i++)
+                tabs[i].SetBounds(14 + i * (anchoTab + 8), 5, Math.Max(72, anchoTab), 34);
+
+            pnlSubGarante.Dock = DockStyle.Fill;
+            pnlSubFamiliares.Dock = DockStyle.Fill;
+            pnlSubLaboral.Dock = DockStyle.Fill;
+            pnlBottomDetalle.Dock = DockStyle.Fill;
+
+            int anchoHost = pnlMasInfoHost != null && pnlMasInfoHost.ClientSize.Width > 0
+                ? pnlMasInfoHost.ClientSize.Width
+                : ancho;
+
+            // Botones de acción del garante dentro de su fila de ancho completo.
+            Control accionesGarante = pnlSubGarante.Controls.Find("accionesGarante", true).FirstOrDefault();
+            if (accionesGarante != null)
+            {
+                string textoSel = UiTheme.LimpiarTextoBoton(btnSeleccionarGarante.Text);
+                string textoReg = UiTheme.LimpiarTextoBoton(btnRegistrarNuevaPersona.Text);
+                if (textoSel.Length > 0) btnSeleccionarGarante.Text = textoSel;
+                if (textoReg.Length > 0) btnRegistrarNuevaPersona.Text = textoReg;
+                int anchoSel = UiTheme.AnchoBoton(textoSel, 160, 240);
+                int anchoReg = UiTheme.AnchoBoton(textoReg, 190, 280);
+                btnSeleccionarGarante.SetBounds(4, 10, anchoSel, UiTheme.AltoBoton);
+                btnRegistrarNuevaPersona.SetBounds(4 + anchoSel + 8, 10, anchoReg, UiTheme.AltoBoton);
+            }
+
+            string textoAgregarFam = UiTheme.LimpiarTextoBoton(btnAgregarFamiliar.Text);
+            string textoQuitarFam = UiTheme.LimpiarTextoBoton(btnQuitarFamiliar.Text);
+            if (textoAgregarFam.Length > 0) btnAgregarFamiliar.Text = textoAgregarFam;
+            if (textoQuitarFam.Length > 0) btnQuitarFamiliar.Text = textoQuitarFam;
+            int anchoAgregarFam = UiTheme.AnchoBoton(textoAgregarFam, 150, 220);
+            int anchoQuitarFam = UiTheme.AnchoBoton(textoQuitarFam, 100, 160);
+            int xQuitar = Math.Max(100, anchoHost - 16 - anchoQuitarFam);
+            int xAgregar = Math.Max(12, xQuitar - 8 - anchoAgregarFam);
+            btnAgregarFamiliar.SetBounds(xAgregar, 8, anchoAgregarFam, 36);
+            btnQuitarFamiliar.SetBounds(xQuitar, 8, anchoQuitarFam, 36);
+            dgvFamiliares.SetBounds(16, 52, Math.Max(200, anchoHost - 32),
+                Math.Max(70, pnlSubFamiliares.ClientSize.Height - 64));
         }
 
         private void FrmClientes_Load(object sender, EventArgs e)
@@ -59,9 +751,15 @@ namespace GestionPrestamos
             CargarCatalogos();
             CargarListadoClientes();
             PrepararNuevoCliente();
+            // La pantalla inicia en Datos Generales; Más información conserva
+            // la sub-pestaña Garante seleccionada para cuando se abra.
+            _tabInferiorActual = "Referencias";
+            dgvDetalleSecundario.DataSource = _dtReferencias;
+            btnAgregarDetalle.Text = "+ Agregar Referencia";
+            btnAgregarDetalle.Enabled = true;
+            btnQuitarDetalle.Enabled = true;
             MostrarSeccionCentro("DatosGenerales");
             MostrarSubTabMasInfo("Garante");
-            CambiarTabInferior("Familiares");
             ActualizarResumenDireccion();
             ActualizarResumenCrediticio(null, null);
             ResetearColoresIniciales();
@@ -73,7 +771,7 @@ namespace GestionPrestamos
             ResaltarSubTab(btnSubDatosGenerales);
             ResaltarSubTabMasInfo(btnSubTabGarante);
             ResaltarBotonAccion(null);
-            ResaltarTabInferior(btnTabFamiliares);
+            ResaltarTabInferior(null);
             MarcarBotonMenuActivo(btnNavClientes);
         }
 
@@ -263,6 +961,7 @@ namespace GestionPrestamos
             dgvClientes.CellClick += DgvClientes_CellClick;
             dgvClientes.DataBindingComplete += DgvClientes_DataBindingComplete;
             dgvClientes.CellFormatting += DgvClientes_CellFormatting;
+            dgvClientes.CellPainting += DgvClientes_CellPainting;
 
             // ---- Grids en memoria: ocultar ids y títulos legibles ----
             foreach (var g in new[] { dgvTelefonos, dgvGaranteAsignado, dgvFamiliares, dgvDetalleSecundario })
@@ -287,8 +986,8 @@ namespace GestionPrestamos
 
         private void EstilizarGrid(DataGridView g, bool encabezadoVerde)
         {
-            Color fondoHeader = encabezadoVerde ? _colorVerdeActivo : Color.FromArgb(241, 245, 249);
-            Color textoHeader = encabezadoVerde ? Color.White : Color.FromArgb(51, 65, 85);
+            Color fondoHeader = UiTheme.Verde;
+            Color textoHeader = Color.White;
 
             g.EnableHeadersVisualStyles = false;
             g.BorderStyle = BorderStyle.None;
@@ -350,26 +1049,35 @@ namespace GestionPrestamos
             {
                 cols["Num"].HeaderText = "N°";
                 cols["Num"].AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-                cols["Num"].Width = Esc(48);
+                cols["Num"].Width = Esc(54);
                 cols["Num"].DisplayIndex = 0;
             }
             if (cols["NombreCompleto"] != null)
             {
                 cols["NombreCompleto"].HeaderText = "Nombre Completo";
+                cols["NombreCompleto"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
                 cols["NombreCompleto"].DisplayIndex = 1;
             }
             if (cols["Documento"] != null)
             {
                 cols["Documento"].AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-                cols["Documento"].Width = Esc(115);
+                cols["Documento"].Width = Esc(170);
                 cols["Documento"].DisplayIndex = 2;
             }
             if (cols["Estado"] != null)
             {
                 cols["Estado"].AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-                cols["Estado"].Width = Esc(80);
+                cols["Estado"].Width = Esc(92);
                 cols["Estado"].DisplayIndex = 3;
                 cols["Estado"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            }
+            if (cols["Acciones"] != null)
+            {
+                cols["Acciones"].AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+                cols["Acciones"].Width = Esc(96);
+                cols["Acciones"].DisplayIndex = cols.Count - 1;
+                cols["Acciones"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+                cols["Acciones"].ToolTipText = "Editar o ver detalles";
             }
         }
 
@@ -380,6 +1088,59 @@ namespace GestionPrestamos
             bool activo = Convert.ToString(e.Value) == "Activo";
             e.CellStyle.ForeColor = activo ? _colorVerdeActivo : Color.FromArgb(185, 28, 28);
             e.CellStyle.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+        }
+
+        private void DgvClientes_CellPainting(object sender, DataGridViewCellPaintingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+                return;
+
+            string columna = dgvClientes.Columns[e.ColumnIndex].Name;
+            if (columna != "Estado" && columna != "Acciones")
+                return;
+
+            e.Paint(e.CellBounds, DataGridViewPaintParts.Background | DataGridViewPaintParts.Border);
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+
+            if (columna == "Estado")
+            {
+                bool activo = Convert.ToString(e.Value) == "Activo";
+                Color fondo = activo ? Color.FromArgb(220, 252, 231) : Color.FromArgb(254, 226, 226);
+                Color texto = activo ? UiTheme.Verde : Color.FromArgb(185, 28, 28);
+                var area = new Rectangle(e.CellBounds.X + (e.CellBounds.Width - 64) / 2,
+                    e.CellBounds.Y + (e.CellBounds.Height - 24) / 2, 64, 24);
+                using (var ruta = CrearRutaRedondeada(area, 10))
+                using (var brocha = new SolidBrush(fondo))
+                    e.Graphics.FillPath(brocha, ruta);
+                TextRenderer.DrawText(e.Graphics, activo ? "Activo" : "Inactivo",
+                    new Font("Segoe UI", 8F, FontStyle.Bold), area, texto,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
+            }
+            else
+            {
+                using (var fuente = new Font("Segoe UI Symbol", 11F))
+                {
+                    var editar = new Rectangle(e.CellBounds.X + 12, e.CellBounds.Y, 32, e.CellBounds.Height);
+                    var ver = new Rectangle(e.CellBounds.Right - 44, e.CellBounds.Y, 32, e.CellBounds.Height);
+                    TextRenderer.DrawText(e.Graphics, "✎", fuente, editar, UiTheme.Verde,
+                        TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
+                    TextRenderer.DrawText(e.Graphics, "◉", fuente, ver, UiTheme.TextoSecundario,
+                        TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
+                }
+            }
+            e.Handled = true;
+        }
+
+        private static GraphicsPath CrearRutaRedondeada(Rectangle area, int radio)
+        {
+            int diametro = Math.Min(radio * 2, Math.Min(area.Width, area.Height));
+            var ruta = new GraphicsPath();
+            ruta.AddArc(area.X, area.Y, diametro, diametro, 180, 90);
+            ruta.AddArc(area.Right - diametro, area.Y, diametro, diametro, 270, 90);
+            ruta.AddArc(area.Right - diametro, area.Bottom - diametro, diametro, diametro, 0, 90);
+            ruta.AddArc(area.X, area.Bottom - diametro, diametro, diametro, 90, 90);
+            ruta.CloseFigure();
+            return ruta;
         }
 
         private void DgvTelefonos_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -417,27 +1178,37 @@ namespace GestionPrestamos
             {
                 bool esActivo = activo != null && t == activo;
                 t.FillColor = esActivo ? _colorVerdeActivo : _colorTabInactivo;
-                t.ForeColor = esActivo ? Color.White : _colorTextoTabInactivo;
+                t.ForeColor = esActivo ? Color.White : UiTheme.Texto;
+                t.BorderColor = esActivo ? _colorVerdeActivo : UiTheme.Borde;
+                t.BorderThickness = esActivo ? 0 : 1;
+                t.HoverState.FillColor = esActivo ? UiTheme.VerdeHover : UiTheme.VerdeClaro;
+                t.HoverState.ForeColor = esActivo ? Color.White : UiTheme.VerdeOscuro;
             }
         }
 
         private void ResaltarSubTabMasInfo(Guna2Button activo)
         {
-            foreach (var t in new[] { btnSubTabGarante, btnSubTabFamiliares, btnSubTabLaboral })
+            foreach (var t in new[] { btnSubTabGarante, btnSubTabFamiliares, btnSubTabLaboral, btnTabReferencias })
             {
                 bool esActivo = activo != null && t == activo;
                 t.FillColor = esActivo ? _colorVerdeActivo : _colorTabInactivo;
                 t.ForeColor = esActivo ? Color.White : _colorTextoTabInactivo;
+                t.BorderColor = esActivo ? _colorVerdeActivo : UiTheme.BordeVerde;
+                t.BorderThickness = esActivo ? 0 : 1;
+                t.HoverState.FillColor = esActivo ? UiTheme.VerdeHover : UiTheme.VerdeClaro;
+                t.HoverState.ForeColor = esActivo ? Color.White : UiTheme.VerdeOscuro;
             }
         }
 
         private void ResaltarTabInferior(Guna2Button activo)
         {
-            foreach (var t in new[] { btnTabFamiliares, btnTabLaboral, btnTabReferencias })
+            foreach (var t in new[] { btnTabFamiliares, btnTabLaboral })
             {
                 bool esActivo = activo != null && t == activo;
                 t.FillColor = esActivo ? _colorVerdeActivo : _colorTabInactivo;
                 t.ForeColor = esActivo ? Color.White : _colorTextoTabInactivo;
+                t.BorderColor = esActivo ? _colorVerdeActivo : UiTheme.BordeVerde;
+                t.BorderThickness = esActivo ? 0 : 1;
             }
         }
 
@@ -448,7 +1219,9 @@ namespace GestionPrestamos
             {
                 bool verde = b == btnGuardar || (activo != null && b == activo);
                 b.FillColor = verde ? _colorVerdeActivo : _colorBotonNeutro;
-                b.ForeColor = verde ? Color.White : _colorTextoBotonNeutro;
+                b.ForeColor = verde ? Color.White : UiTheme.Texto;
+                b.BorderColor = verde ? _colorVerdeActivo : UiTheme.Borde;
+                b.BorderThickness = verde ? 0 : 1;
             }
         }
 
@@ -640,11 +1413,10 @@ namespace GestionPrestamos
                     ORDER BY idCliente DESC", cn))
                 {
                     cmd.Parameters.AddWithValue("@filtro", filtro ?? string.Empty);
-                    var dt = new DataTable();
-                    new SqlDataAdapter(cmd).Fill(dt);
-                    dgvClientes.DataSource = dt;
-
-                    lblResumenLista.Text = $"Mostrando {dt.Rows.Count} registro(s)";
+                    _dtClientes.Clear();
+                    new SqlDataAdapter(cmd).Fill(_dtClientes);
+                    _paginaClientes = 1;
+                    MostrarPaginaClientes();
                 }
             }
             catch (Exception ex)
@@ -652,6 +1424,30 @@ namespace GestionPrestamos
                 MessageBox.Show("Error cargando clientes: " + ex.Message, "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void MostrarPaginaClientes()
+        {
+            int total = _dtClientes.Rows.Count;
+            int paginas = Math.Max(1, (int)Math.Ceiling(total / (double)RegistrosPorPaginaClientes));
+            _paginaClientes = Math.Max(1, Math.Min(_paginaClientes, paginas));
+
+            DataTable pagina = _dtClientes.Clone();
+            int inicio = (_paginaClientes - 1) * RegistrosPorPaginaClientes;
+            int fin = Math.Min(total, inicio + RegistrosPorPaginaClientes);
+            for (int i = inicio; i < fin; i++)
+                pagina.ImportRow(_dtClientes.Rows[i]);
+
+            dgvClientes.DataSource = pagina;
+            lblResumenLista.Text = total <= RegistrosPorPaginaClientes
+                ? $"Mostrando {total} registro(s)"
+                : $"Mostrando {pagina.Rows.Count} de {total} registro(s)";
+            if (lblPaginaClientes != null)
+                lblPaginaClientes.Text = paginas > 1 ? $"{_paginaClientes} / {paginas}" : "1";
+            if (btnPaginaAnteriorClientes != null)
+                btnPaginaAnteriorClientes.Enabled = _paginaClientes > 1;
+            if (btnPaginaSiguienteClientes != null)
+                btnPaginaSiguienteClientes.Enabled = _paginaClientes < paginas;
         }
 
         // =====================================================================
@@ -769,17 +1565,35 @@ namespace GestionPrestamos
 
         private void ActualizarResumenDireccion()
         {
-            string prov = cmbProvincia.SelectedItem?.ToString() ?? string.Empty;
-            string muni = cmbMunicipio.SelectedItem?.ToString() ?? string.Empty;
+            string prov = cmbProvincia.Text.Trim();
+            string muni = cmbMunicipio.Text.Trim();
             string sec = txtSector.Text.Trim();
             string calle = txtDireccion.Text.Trim();
             string refe = txtReferenciaDireccion.Text.Trim();
+            bool hayDireccion = new[] { prov, muni, sec, calle, refe }.Any(v => !string.IsNullOrWhiteSpace(v));
 
-            lblResDirProvincia.Text = $"Provincia:     {prov}";
-            lblResDirMunicipio.Text = $"Municipio:   {muni}";
-            lblResDirSector.Text = $"Sector:        {sec}";
-            lblResDirCalle.Text = $"Calle:          {calle}";
-            lblResDirReferencia.Text = $"Referencia:  {refe}";
+            if (!hayDireccion)
+            {
+                lblResDirProvincia.Text = "No hay una dirección registrada";
+                lblResDirProvincia.ForeColor = UiTheme.TextoSecundario;
+                lblResDirMunicipio.Text = string.Empty;
+                lblResDirSector.Text = string.Empty;
+                lblResDirCalle.Text = string.Empty;
+                lblResDirReferencia.Text = string.Empty;
+                return;
+            }
+
+            lblResDirProvincia.ForeColor = UiTheme.Texto;
+            lblResDirProvincia.Text = "Provincia: " + ValorResumen(prov);
+            lblResDirMunicipio.Text = "Municipio: " + ValorResumen(muni);
+            lblResDirSector.Text = "Sector o barrio: " + ValorResumen(sec);
+            lblResDirCalle.Text = "Calle y número: " + ValorResumen(calle);
+            lblResDirReferencia.Text = "Referencia: " + ValorResumen(refe);
+        }
+
+        private static string ValorResumen(string valor)
+        {
+            return string.IsNullOrWhiteSpace(valor) ? "—" : valor;
         }
 
         private void ActualizarResumenCrediticio(object fechaCreacion, object fechaModificacion)
@@ -809,6 +1623,8 @@ namespace GestionPrestamos
             bool hay = _idGaranteSeleccionado.HasValue && !string.IsNullOrWhiteSpace(txtNombreGarante.Text);
             pnlGaranteEncontrado.Visible = hay;
             lblGaranteNombre.Text = hay ? txtNombreGarante.Text : string.Empty;
+            UiFormulario.Refrescar(pnlSeccionDatosGenerales);
+            AjustarDatosGenerales(pnlCenterForm.ClientSize.Width);
         }
 
         // =====================================================================
@@ -1138,7 +1954,7 @@ namespace GestionPrestamos
             foreach (System.Data.DataRow r in _dtTelefonos.Rows)
             {
                 string p = r["Principal"]?.ToString() ?? string.Empty;
-                if (p == "Sí" || p == "Si" || p == "S�")
+                if (p == "Sí" || p == "Si" || p == "Sí")
                 {
                     hayPrincipal = true;
                     break;
@@ -1401,10 +2217,33 @@ namespace GestionPrestamos
             if (e.RowIndex < 0 || dgvClientes.CurrentRow == null) return;
             if (dgvClientes.CurrentRow.Cells["idCliente"].Value == null) return;
 
+            bool verDetalles = false;
+            if (e.ColumnIndex >= 0 && dgvClientes.Columns[e.ColumnIndex].Name == "Acciones")
+            {
+                Rectangle area = dgvClientes.GetCellDisplayRectangle(e.ColumnIndex, e.RowIndex, true);
+                Point mouse = dgvClientes.PointToClient(Cursor.Position);
+                verDetalles = mouse.X >= area.Left + area.Width / 2;
+            }
+
             _idClienteSeleccionado = Convert.ToInt32(dgvClientes.CurrentRow.Cells["idCliente"].Value);
             CargarClientePorId(_idClienteSeleccionado);
             btnModificar.Enabled = true;
             btnGuardar.Enabled = false; // un cliente existente se actualiza con Modificar
+
+            if (verDetalles)
+                MostrarDetallesClienteSeleccionado();
+        }
+
+        private void MostrarDetallesClienteSeleccionado()
+        {
+            string detalle =
+                "Nombre: " + (txtNombres.Text + " " + txtApellidos.Text).Trim() + Environment.NewLine +
+                "Documento: " + txtNumeroDocumento.Text + Environment.NewLine +
+                "Correo: " + ValorResumen(txtCorreo.Text.Trim()) + Environment.NewLine +
+                "Estado: " + (swEstadoCliente.Checked ? "Activo" : "Inactivo") + Environment.NewLine +
+                "Dirección: " + ValorResumen(ComponerDireccionCompleta()) + Environment.NewLine +
+                "Referencia: " + ValorResumen(txtReferenciaDireccion.Text.Trim());
+            MessageBox.Show(detalle, "Detalles del cliente", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void CargarClientePorId(int idCliente)
@@ -1583,6 +2422,16 @@ namespace GestionPrestamos
             pnlSeccionTelefonos.Visible = seccion == "Telefonos";
             pnlSeccionCrediticios.Visible = seccion == "Crediticios";
             pnlSeccionMasInfo.Visible = seccion == "MasInfo";
+
+            Control visible = seccion == "DatosGenerales" ? (Control)pnlSeccionDatosGenerales :
+                              seccion == "Direccion" ? (Control)pnlSeccionDireccion :
+                              seccion == "Telefonos" ? (Control)pnlSeccionTelefonos :
+                              seccion == "Crediticios" ? (Control)pnlSeccionCrediticios : pnlSeccionMasInfo;
+            visible.Dock = DockStyle.None;
+            visible.Dock = DockStyle.Fill;
+            visible.BringToFront();
+            pnlCenterForm.PerformLayout();
+            AjustarAlturaCuerpo();
         }
 
         private void MostrarSubTabMasInfo(string subTab)
@@ -1590,6 +2439,20 @@ namespace GestionPrestamos
             pnlSubGarante.Visible = subTab == "Garante";
             pnlSubFamiliares.Visible = subTab == "Familiares";
             pnlSubLaboral.Visible = subTab == "Laboral";
+            pnlBottomDetalle.Visible = subTab == "Referencias";
+
+            Control visible = subTab == "Garante" ? (Control)pnlSubGarante :
+                              subTab == "Familiares" ? (Control)pnlSubFamiliares :
+                              subTab == "Laboral" ? (Control)pnlSubLaboral : pnlBottomDetalle;
+            visible.BringToFront();
+            // La barra de sub-pestañas conserva el indice mayor en el dock para
+            // reservar su franja superior y no tapar el contenido.
+            if (pnlMasInfoHost != null)
+            {
+                pnlSeccionMasInfo.Controls.SetChildIndex(pnlMasInfoHost, 0);
+                pnlSeccionMasInfo.Controls.SetChildIndex(pnlMasInfoSubTabs, 1);
+            }
+            AjustarAlturaCuerpo();
         }
 
         private void CambiarTabInferior(string tab)
@@ -1602,13 +2465,19 @@ namespace GestionPrestamos
 
             if (tab == "Familiares")
             {
-                dgvDetalleSecundario.DataSource = _dtFamiliares;
-                btnAgregarDetalle.Text = "+ Agregar Familiar";
+                MostrarSeccionCentro("MasInfo");
+                ResaltarSubTab(btnSubMasInfo);
+                ResaltarSubTabMasInfo(btnSubTabFamiliares);
+                MostrarSubTabMasInfo("Familiares");
             }
             else if (tab == "Referencias")
             {
                 dgvDetalleSecundario.DataSource = _dtReferencias;
                 btnAgregarDetalle.Text = "+ Agregar Referencia";
+                MostrarSeccionCentro("MasInfo");
+                ResaltarSubTab(btnSubMasInfo);
+                ResaltarSubTabMasInfo(btnTabReferencias);
+                MostrarSubTabMasInfo("Referencias");
             }
             else
             {

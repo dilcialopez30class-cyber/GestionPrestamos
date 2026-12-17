@@ -1,0 +1,2 @@
+PASO=24_FormConsultaCarteraMora form=1038x720
+  Guna2TextBox txtFiltro bounds={X=24,Y=38,Width=650,Height=40} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}

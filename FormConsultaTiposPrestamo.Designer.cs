@@ -1,4 +1,4 @@
-﻿namespace GestionPrestamos
+namespace GestionPrestamos
 {
     partial class FormConsultaTiposPrestamos
     {
@@ -23,9 +23,9 @@
             this.btnSalir = new Guna.UI2.WinForms.Guna2Button();
             this.pnlFiltrosCard = new Guna.UI2.WinForms.Guna2Panel();
             this.label2 = new System.Windows.Forms.Label();
-            this.textNombre = new System.Windows.Forms.TextBox();
+            this.textNombre = new Guna.UI2.WinForms.Guna2TextBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.cmbEstado = new System.Windows.Forms.ComboBox();
+            this.cmbEstado = new Guna.UI2.WinForms.Guna2ComboBox();
             this.btnBuscar = new Guna.UI2.WinForms.Guna2Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
@@ -105,11 +105,17 @@
             //
             // textNombre
             //
-            this.textNombre.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.textNombre.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
+            this.textNombre.BorderRadius = 8;
+            this.textNombre.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.textNombre.DefaultText = "";
             this.textNombre.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.textNombre.Location = new System.Drawing.Point(18, 40);
+            this.textNombre.Location = new System.Drawing.Point(18, 36);
+            this.textNombre.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.textNombre.Name = "textNombre";
-            this.textNombre.Size = new System.Drawing.Size(470, 30);
+            this.textNombre.PlaceholderText = "";
+            this.textNombre.SelectedText = "";
+            this.textNombre.Size = new System.Drawing.Size(470, 40);
             this.textNombre.TabIndex = 5;
             //
             // label3
@@ -126,16 +132,22 @@
             //
             // cmbEstado
             //
+            this.cmbEstado.BackColor = System.Drawing.Color.Transparent;
+            this.cmbEstado.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
+            this.cmbEstado.BorderRadius = 8;
+            this.cmbEstado.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
             this.cmbEstado.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbEstado.FocusedColor = System.Drawing.Color.Empty;
             this.cmbEstado.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.cmbEstado.FormattingEnabled = true;
+            this.cmbEstado.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
+            this.cmbEstado.ItemHeight = 30;
             this.cmbEstado.Items.AddRange(new object[] {
             "Todos",
             "Activo",
             "Inactivo"});
-            this.cmbEstado.Location = new System.Drawing.Point(508, 40);
+            this.cmbEstado.Location = new System.Drawing.Point(508, 38);
             this.cmbEstado.Name = "cmbEstado";
-            this.cmbEstado.Size = new System.Drawing.Size(220, 31);
+            this.cmbEstado.Size = new System.Drawing.Size(220, 36);
             this.cmbEstado.TabIndex = 7;
             //
             // btnBuscar
@@ -224,8 +236,8 @@
             //
             // FormConsultaTiposPrestamos
             //
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.ClientSize = new System.Drawing.Size(1100, 700);
             this.Controls.Add(this.panel1);
@@ -254,8 +266,8 @@
         private Guna.UI2.WinForms.Guna2Button btnBuscar;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox textNombre;
-        private System.Windows.Forms.ComboBox cmbEstado;
+        private Guna.UI2.WinForms.Guna2TextBox textNombre;
+        private Guna.UI2.WinForms.Guna2ComboBox cmbEstado;
         private System.Windows.Forms.DataGridView dataGridView1;
     }
 }

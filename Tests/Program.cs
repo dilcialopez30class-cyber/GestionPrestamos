@@ -18,7 +18,7 @@ namespace GestionPrestamos.Tests
     /// contra la base de datos GestionPrestamos_Test (copia), nunca contra la
     /// base de datos de producción.
     /// </summary>
-    internal static class Program
+    internal static partial class Program
     {
         private static int _ok;
         private static int _fallos;
@@ -63,6 +63,7 @@ namespace GestionPrestamos.Tests
                 Test17_LoginUsuarioDelModulo();
                 Test18_AuditoriaUsuario();
                 Test19_Formularios();
+                EjecutarAuditoriaOperaciones();
             }
             catch (Exception ex)
             {
@@ -77,7 +78,9 @@ namespace GestionPrestamos.Tests
             try { File.WriteAllText(ruta, _log.ToString(), Encoding.UTF8); } catch { }
             Console.WriteLine();
             Console.WriteLine("Log guardado en: " + ruta);
-            return _fallos == 0 ? 0 : 1;
+            int codigoSalida = _fallos == 0 ? 0 : 1;
+            Environment.Exit(codigoSalida);
+            return codigoSalida;
         }
 
         // =============================================================
@@ -448,7 +451,7 @@ SELECT CAST(SCOPE_IDENTITY() AS INT);", cn, tx))
                 CheckIgual(45m, c1.CapitalPagado, "Pago parcial", "capital aplicado");
                 Check(Entero("SELECT COUNT(*) FROM PrestamosCuotas WHERE idPrestamo=@id", p => p.AddWithValue("@id", id)) == 3,
                     "Pago parcial", "no se eliminan cuotas");
-                CheckIgual(855m, balancePost, "Pago parcial", "balance posterior = capital pendiente");
+                CheckIgual(965m, balancePost, "Pago parcial", "pendiente total posterior (855 capital + 90 interés + 20 seguro)");
 
                 decimal sumaDet;
                 using (var cn = Abrir())
@@ -484,7 +487,7 @@ SELECT CAST(SCOPE_IDENTITY() AS INT);", cn, tx))
                 CheckIgual(0m, despues.Balance, "Pago total cuota", "balance 0");
                 var c2 = LeerCuota(id, 2);
                 Check(c2.Estado == "Pendiente", "Pago total cuota", "cuota 2 sigue Pendiente");
-                CheckIgual(600m, bp, "Pago total cuota", "capital pendiente de las 2 cuotas restantes");
+                CheckIgual(710m, bp, "Pago total cuota", "pendiente total restante (600 capital + 90 interés + 20 seguro)");
             }
             catch (Exception ex) { Fallo("Pago total cuota: " + ex.Message); }
         }
@@ -656,7 +659,7 @@ WHERE idPrestamo=@id AND estado <> 'Cancelada'", p => p.AddWithValue("@id", id))
                 decimal despuesCapital = Dec(@"SELECT ISNULL(SUM(capital),0) FROM PrestamosCuotas
 WHERE idPrestamo=@id AND estado <> 'Cancelada'", p => p.AddWithValue("@id", id));
                 CheckIgual(antesCapital - 300m, despuesCapital, "Abono reducir plazo", "capital activo reducido");
-                CheckIgual(antesCapital - 300m, bp, "Abono reducir plazo", "capital pendiente del préstamo");
+                CheckIgual(750m, bp, "Abono reducir plazo", "pendiente total posterior (600 capital + 120 interés + 30 seguro)");
 
                 decimal det = Dec("SELECT ISNULL(SUM(capitalAplicado),0) FROM RecibosIngresoDetalle WHERE idRecibo=@r",
                     p => p.AddWithValue("@r", idRecibo));
@@ -817,8 +820,8 @@ FROM PrestamosCuotas WHERE idPrestamo=@id AND estado <> 'Cancelada'", p => p.Add
                     "Renovación OK", "Renovaciones.idUsuario");
                 Check(Entero("SELECT COUNT(*) FROM RenovacionesDetalle WHERE idRenovacion=@r", p => p.AddWithValue("@r", res.IdRenovacion)) == 2,
                     "Renovación OK", "2 detalles de renovación");
-                CheckIgual(100m, Dec("SELECT ISNULL(SUM(descuento),0) FROM RenovacionesDetalle WHERE idRenovacion=@r", p => p.AddWithValue("@r", res.IdRenovacion)),
-                    "Renovación OK", "descuento repartido en detalles");
+                CheckIgual(325m, Dec("SELECT ISNULL(SUM(descuento),0) FROM RenovacionesDetalle WHERE idRenovacion=@r", p => p.AddWithValue("@r", res.IdRenovacion)),
+                    "Renovación OK", "100 descuento manual + 225 intereses condonados por base capital");
 
                 Check(Entero("SELECT COUNT(*) FROM RecibosIngreso WHERE idPrestamo=@id AND tipoPago='Renovación'",
                         p => p.AddWithValue("@id", p1)) == 1, "Renovación OK", "recibo de renovación del préstamo 1");

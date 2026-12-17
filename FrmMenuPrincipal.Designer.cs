@@ -1,4 +1,4 @@
-﻿namespace GestionPrestamos
+namespace GestionPrestamos
 {
     partial class FrmMenuPrincipal
     {
@@ -67,7 +67,7 @@
             //
             // flpMenu
             //
-            this.flpMenu.AutoScroll = true;
+            this.flpMenu.AutoScroll = false;
             this.flpMenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
             this.flpMenu.Dock = System.Windows.Forms.DockStyle.Fill;
             this.flpMenu.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
@@ -86,16 +86,16 @@
             this.pnlLogo.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlLogo.Location = new System.Drawing.Point(0, 0);
             this.pnlLogo.Name = "pnlLogo";
-            this.pnlLogo.Size = new System.Drawing.Size(320, 140);
+            this.pnlLogo.Size = new System.Drawing.Size(320, 128);
             this.pnlLogo.TabIndex = 1;
             //
             // lblLogo
             //
-            this.lblLogo.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
+            this.lblLogo.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.lblLogo.ForeColor = System.Drawing.Color.White;
-            this.lblLogo.Location = new System.Drawing.Point(22, 24);
+            this.lblLogo.Location = new System.Drawing.Point(22, 18);
             this.lblLogo.Name = "lblLogo";
-            this.lblLogo.Size = new System.Drawing.Size(276, 66);
+            this.lblLogo.Size = new System.Drawing.Size(276, 72);
             this.lblLogo.TabIndex = 0;
             this.lblLogo.Text = "GESTIÓN DE\r\nPRÉSTAMOS";
             //
@@ -103,7 +103,7 @@
             //
             this.lblSubLogo.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.lblSubLogo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(250)))), ((int)(((byte)(229)))));
-            this.lblSubLogo.Location = new System.Drawing.Point(24, 96);
+            this.lblSubLogo.Location = new System.Drawing.Point(24, 92);
             this.lblSubLogo.Name = "lblSubLogo";
             this.lblSubLogo.Size = new System.Drawing.Size(272, 26);
             this.lblSubLogo.TabIndex = 1;
@@ -208,8 +208,8 @@
             //
             // FrmMenuPrincipal
             //
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.ClientSize = new System.Drawing.Size(1500, 900);
             this.Controls.Add(this.pnlContenido);

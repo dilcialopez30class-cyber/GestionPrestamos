@@ -12,6 +12,30 @@ namespace GestionPrestamos
         {
             InitializeComponent();
             this.Load += FormConsultasCliente_Load;
+            dgvClientes.DataBindingComplete += (s, e) => ConfigurarColumnas();
+        }
+
+        private void ConfigurarColumnas()
+        {
+            // Reparto del ancho disponible: correo y dirección necesitan más
+            // espacio que el identificador o el estado.
+            var anchos = new System.Collections.Generic.Dictionary<string, int>
+            {
+                { "ID", 55 },
+                { "Documento", 110 },
+                { "Nombre", 100 },
+                { "Apellido", 100 },
+                { "Correo", 200 },
+                { "Direccion", 180 },
+                { "Estado", 80 }
+            };
+
+            foreach (DataGridViewColumn columna in dgvClientes.Columns)
+            {
+                int peso;
+                if (anchos.TryGetValue(columna.Name, out peso))
+                    columna.FillWeight = peso;
+            }
         }
 
         private void FormConsultasCliente_Load(object sender, EventArgs e)
@@ -29,7 +53,7 @@ namespace GestionPrestamos
 
                     string sql = @"
                         SELECT
-                            idCliente,
+                            idCliente AS ID,
                             numeroDocumento AS Documento,
                             nombre AS Nombre,
                             apellido AS Apellido,
@@ -129,9 +153,22 @@ namespace GestionPrestamos
 
         private void button3_Click(object sender, EventArgs e)
         {
+            foreach (Guna.UI2.WinForms.Guna2TextBox txt in EnumerarControles(this).OfType<Guna.UI2.WinForms.Guna2TextBox>())
+            {
+                txt.Clear();
+            }
+
             foreach (TextBox txt in EnumerarControles(this).OfType<TextBox>())
             {
                 txt.Clear();
+            }
+
+            foreach (Guna.UI2.WinForms.Guna2ComboBox cbo in EnumerarControles(this).OfType<Guna.UI2.WinForms.Guna2ComboBox>())
+            {
+                if (cbo.Items.Count > 0)
+                {
+                    cbo.SelectedIndex = 0;
+                }
             }
 
             foreach (ComboBox cbo in EnumerarControles(this).OfType<ComboBox>())

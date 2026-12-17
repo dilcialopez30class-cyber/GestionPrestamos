@@ -1,4 +1,4 @@
-﻿namespace GestionPrestamos
+namespace GestionPrestamos
 {
     partial class FrmBuscarCliente
     {
@@ -161,8 +161,8 @@
             // 
             // FrmBuscarCliente
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.ClientSize = new System.Drawing.Size(860, 560);
             this.Controls.Add(this.pnlContenido);

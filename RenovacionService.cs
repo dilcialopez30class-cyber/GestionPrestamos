@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Microsoft.Data.SqlClient;
 
@@ -10,6 +10,7 @@ namespace GestionPrestamos
         public int IdPrestamoNuevo;
         public decimal TotalSaldoBruto;
         public decimal Descuento;
+        public decimal CondonacionAutomatica;
         public decimal TotalCancelado;
         public decimal DesembolsoFinal;
     }
@@ -24,14 +25,22 @@ namespace GestionPrestamos
             IList<int> idsPrevios, decimal nuevoMonto, decimal descuento, string modalidad,
             DateTime fechaCorte, int idUsuario)
         {
+            if (cn == null) throw new ArgumentNullException("cn");
+            if (tx == null) throw new InvalidOperationException("La renovación requiere una transacción activa.");
             if (idsPrevios == null || idsPrevios.Count == 0)
                 throw new InvalidOperationException("Agregue al menos un préstamo anterior.");
             if (idsPrevios.Count > 3)
                 throw new InvalidOperationException("No se pueden renovar más de 3 préstamos a la vez.");
+            nuevoMonto = AmortizacionService.Redondear(nuevoMonto);
             if (nuevoMonto <= 0m)
                 throw new InvalidOperationException("El monto del nuevo préstamo debe ser mayor que cero.");
             if (descuento < 0m)
                 throw new InvalidOperationException("El descuento no puede ser negativo.");
+            if (fechaCorte.Date > DateTime.Today)
+                throw new InvalidOperationException("La fecha de corte no puede ser futura.");
+            // Los importes monetarios se manejan con 2 decimales para que el
+            // descuento repartido coincida exactamente con el total solicitado.
+            descuento = AmortizacionService.Redondear(descuento);
 
             var vistos = new HashSet<int>();
             foreach (int id in idsPrevios)
@@ -44,38 +53,56 @@ namespace GestionPrestamos
             foreach (int id in idsPrevios)
                 previos.Add(LeerPrevio(cn, tx, id, idCliente));
 
-            foreach (var p in previos)
-                AmortizacionService.GenerarMoraPendiente(cn, tx, p.IdPrestamo);
-
             string modal = string.IsNullOrWhiteSpace(modalidad) ? "Capital pendiente" : modalidad.Trim();
+            if (modal != "Capital pendiente" && modal != "Saldo a una fecha" && modal != "Saldo general")
+                throw new InvalidOperationException("La modalidad de saldo no es válida.");
+
+            foreach (var p in previos)
+            {
+                AmortizacionService.GenerarMoraPendiente(cn, tx, p.IdPrestamo, fechaCorte.Date);
+                // Al cerrar un saldo fijo se liquidan también sus cuotas aún no
+                // generadas; así el recibo y su detalle concilian por completo.
+                FinanzasService.MaterializarCuotasSaldoFijo(cn, tx, p.IdPrestamo);
+            }
 
             decimal bruto = 0m;
+            decimal condonacionAutomaticaTotal = 0m;
             foreach (var p in previos)
             {
                 p.Saldo = CalcularSaldo(cn, tx, p.IdPrestamo, modal, fechaCorte);
+                p.SaldoCompleto = FinanzasService.ObtenerPendienteTotal(cn, tx, p.IdPrestamo);
                 if (p.Saldo < 0m) p.Saldo = 0m;
+                p.CondonacionAutomatica = AmortizacionService.Redondear(
+                    Math.Max(0m, p.SaldoCompleto - p.Saldo));
+                condonacionAutomaticaTotal += p.CondonacionAutomatica;
                 bruto += p.Saldo;
             }
-            bruto = Math.Round(bruto, 2);
+            bruto = AmortizacionService.Redondear(bruto);
+            condonacionAutomaticaTotal = AmortizacionService.Redondear(condonacionAutomaticaTotal);
 
             if (descuento > bruto + FinanzasService.Tolerancia)
                 throw new InvalidOperationException(
                     "El descuento (" + descuento.ToString("N2") + ") no puede superar el total de saldos (" +
                     bruto.ToString("N2") + ").");
 
-            decimal neto = Math.Round(bruto - descuento, 2);
+            decimal neto = AmortizacionService.Redondear(bruto - descuento);
             if (neto < 0m) neto = 0m;
 
-            if (nuevoMonto < neto - FinanzasService.Tolerancia)
+            var baseP = previos[0];
+            decimal gastoNoFinanciado = baseP.GastoCierreFinanciado
+                ? 0m : AmortizacionService.Redondear(baseP.GastoCierre);
+            decimal montoMinimo = AmortizacionService.Redondear(bruto + gastoNoFinanciado);
+            if (nuevoMonto < montoMinimo - FinanzasService.Tolerancia)
                 throw new InvalidOperationException(
                     "El nuevo monto (" + nuevoMonto.ToString("N2") +
-                    ") debe ser igual o superior al total de saldos a cancelar (" + neto.ToString("N2") + ").");
+                    ") debe cubrir el saldo bruto seleccionado y el gasto no financiado (" +
+                    montoMinimo.ToString("N2") + ").");
 
-            decimal desembolso = Math.Round(nuevoMonto - neto, 2);
+            // El gasto no financiado se retiene del nuevo préstamo antes de
+            // calcular el efectivo que recibe el cliente.
+            decimal desembolso = AmortizacionService.Redondear(nuevoMonto - neto - gastoNoFinanciado);
             if (desembolso < 0m)
                 throw new InvalidOperationException("El desembolso final no puede ser negativo.");
-
-            var baseP = previos[0];
             int diasPeriodo = ObtenerDiasPlazo(cn, tx, baseP.IdTipoPlazo);
             string nombreAmort = ObtenerNombreAmortizacion(cn, tx, baseP.IdTipoAmortizacion);
             var tipoAmort = AmortizacionService.ObtenerTipo(nombreAmort);
@@ -105,7 +132,8 @@ namespace GestionPrestamos
                 FechaApertura = fechaApertura,
                 FechaPrimerPago = fechaPrimerPago,
                 IdUsuario = idUsuario,
-                DesembolsoOverride = desembolso
+                DesembolsoOverride = desembolso,
+                PrestamosQueSeCancelan = new List<int>(idsPrevios)
             };
 
             var parametros = new ParametrosAmortizacion
@@ -145,21 +173,35 @@ SELECT CAST(SCOPE_IDENTITY() AS INT);", cn, tx))
             }
 
             // Reparto del descuento entre los préstamos, proporcional a su saldo.
-            decimal descuentoAsignado = 0m;
+            // Se acota cada parte para que la última siempre pueda absorber el
+            // resto sin superar su saldo ni dejar diferencias por redondeo.
+            decimal descuentoPendiente = descuento;
+            decimal saldoPendiente = bruto;
             for (int idx = 0; idx < previos.Count; idx++)
             {
                 var p = previos[idx];
+                bool ultimo = idx == previos.Count - 1;
+                decimal saldoRestante = saldoPendiente - p.Saldo;
+                decimal minimo = Math.Max(0m, descuentoPendiente - saldoRestante);
+                decimal maximo = Math.Min(p.Saldo, descuentoPendiente);
+
                 decimal descuentoP;
-                if (idx == previos.Count - 1)
-                    descuentoP = Math.Round(descuento - descuentoAsignado, 2);
+                if (ultimo)
+                    descuentoP = maximo;
+                else if (saldoPendiente <= 0m)
+                    descuentoP = 0m;
                 else
-                    descuentoP = bruto <= 0m ? 0m : Math.Round(descuento * (p.Saldo / bruto), 2);
+                    descuentoP = Math.Round(descuentoPendiente * (p.Saldo / saldoPendiente),
+                        2, MidpointRounding.AwayFromZero);
 
-                if (descuentoP < 0m) descuentoP = 0m;
-                if (descuentoP > p.Saldo) descuentoP = p.Saldo;
-                descuentoAsignado += descuentoP;
+                if (descuentoP < minimo) descuentoP = minimo;
+                if (descuentoP > maximo) descuentoP = maximo;
 
-                ProcesarPrevio(cn, tx, p, modal, fechaCorte, descuentoP, idRenovacion, idUsuario);
+                descuentoPendiente -= descuentoP;
+                saldoPendiente -= p.Saldo;
+
+                ProcesarPrevio(cn, tx, p, modal, fechaCorte, descuentoP,
+                    p.CondonacionAutomatica, idRenovacion, idUsuario);
             }
 
             return new RenovacionResultado
@@ -168,6 +210,7 @@ SELECT CAST(SCOPE_IDENTITY() AS INT);", cn, tx))
                 IdPrestamoNuevo = idPrestamoNuevo,
                 TotalSaldoBruto = bruto,
                 Descuento = descuento,
+                CondonacionAutomatica = condonacionAutomaticaTotal,
                 TotalCancelado = neto,
                 DesembolsoFinal = desembolso
             };
@@ -195,6 +238,20 @@ SELECT CAST(SCOPE_IDENTITY() AS INT);", cn, tx))
             return saldo < 0m ? 0m : Math.Round(saldo, 2);
         }
 
+        public static decimal ObtenerGastoNoFinanciado(SqlConnection cn, int idPrestamo)
+        {
+            using (var cmd = new SqlCommand(@"
+SELECT CASE WHEN ISNULL(gastoCierreFinanciado,0)=1 THEN 0 ELSE ISNULL(gastoCierre,0) END
+FROM Prestamo WHERE idPrestamo=@id", cn))
+            {
+                cmd.Parameters.AddWithValue("@id", idPrestamo);
+                object valor = cmd.ExecuteScalar();
+                if (valor == null || valor == DBNull.Value)
+                    throw new InvalidOperationException("Préstamo no encontrado.");
+                return AmortizacionService.Redondear(Convert.ToDecimal(valor));
+            }
+        }
+
         private sealed class DatosPrevio
         {
             public int IdPrestamo;
@@ -215,6 +272,8 @@ SELECT CAST(SCOPE_IDENTITY() AS INT);", cn, tx))
             public decimal ValorMora;
             public string TipoSeguro;
             public decimal Saldo;
+            public decimal SaldoCompleto;
+            public decimal CondonacionAutomatica;
         }
 
         private static DatosPrevio LeerPrevio(SqlConnection cn, SqlTransaction tx, int idPrestamo, int idCliente)
@@ -223,7 +282,7 @@ SELECT CAST(SCOPE_IDENTITY() AS INT);", cn, tx))
 SELECT idPrestamo, idCliente, numeroPrestamo, idTipoPrestamo, idTipoPlazo, idTipoAmortizacion,
        plazo, tasaInteres, incluyeSabado, incluyeDomingo, montoSeguro, gastoCierre,
        gastoCierreFinanciado, seguroRepartido, tipoMora, valorMora, tipoSeguro, estado
-FROM Prestamo WHERE idPrestamo=@id", cn, tx))
+FROM Prestamo WITH (UPDLOCK, HOLDLOCK) WHERE idPrestamo=@id", cn, tx))
             {
                 cmd.Parameters.AddWithValue("@id", idPrestamo);
                 using (var rd = cmd.ExecuteReader())
@@ -290,27 +349,12 @@ FROM Prestamo WHERE idPrestamo=@id", cn, tx))
             string modalidad, DateTime fechaCorte)
         {
             if (modalidad == "Capital pendiente")
-            {
                 return FinanzasService.ObtenerCapitalPendiente(cn, tx, idPrestamo);
-            }
-
-            string filtroFecha = modalidad == "Saldo a una fecha" ? " AND fechaPago <= @corte" : "";
-            string sql = @"
-SELECT ISNULL(SUM(ROUND(
-       (ISNULL(capital,0)      - ISNULL(capitalPagado,0))
-     + (ISNULL(interes,0)      - ISNULL(interesPagado,0))
-     + (ISNULL(seguro,0)       - ISNULL(seguroPagado,0))
-     + (ISNULL(moraAcumulada,0)- ISNULL(moraPagada,0)), 2)), 0)
-FROM PrestamosCuotas
-WHERE idPrestamo=@id AND estado NOT IN ('Pagada','Cancelada')" + filtroFecha;
-
-            using (var cmd = new SqlCommand(sql, cn, tx))
-            {
-                cmd.Parameters.AddWithValue("@id", idPrestamo);
-                if (modalidad == "Saldo a una fecha") cmd.Parameters.AddWithValue("@corte", fechaCorte.Date);
-                object o = cmd.ExecuteScalar();
-                return o == null || o == DBNull.Value ? 0m : Convert.ToDecimal(o);
-            }
+            if (modalidad == "Saldo a una fecha")
+                return FinanzasService.ObtenerPendienteHastaFecha(cn, tx, idPrestamo, fechaCorte);
+            if (modalidad == "Saldo general")
+                return FinanzasService.ObtenerPendienteTotal(cn, tx, idPrestamo);
+            throw new InvalidOperationException("La modalidad de saldo no es válida.");
         }
 
         private sealed class DetRenov
@@ -320,10 +364,12 @@ WHERE idPrestamo=@id AND estado NOT IN ('Pagada','Cancelada')" + filtroFecha;
             public decimal Interes;
             public decimal Seguro;
             public decimal Capital;
+            public decimal GastoCierre;
         }
 
         private static void ProcesarPrevio(SqlConnection cn, SqlTransaction tx, DatosPrevio p,
-            string modalidad, DateTime fechaCorte, decimal descuento, int idRenovacion, int idUsuario)
+            string modalidad, DateTime fechaCorte, decimal descuento, decimal condonacionAutomatica,
+            int idRenovacion, int idUsuario)
         {
             var detalles = new List<DetRenov>();
 
@@ -332,7 +378,7 @@ WHERE idPrestamo=@id AND estado NOT IN ('Pagada','Cancelada')" + filtroFecha;
             if (modalidad == "Capital pendiente")
             {
                 sql = @"
-SELECT idCuota, 0 AS mora, 0 AS interes, 0 AS seguro,
+SELECT idCuota, 0 AS mora, 0 AS interes, 0 AS seguro, 0 AS gastoCierre,
        (ISNULL(capital,0)-ISNULL(capitalPagado,0)) AS capital
 FROM PrestamosCuotas
 WHERE idPrestamo=@id AND estado NOT IN ('Pagada','Cancelada')
@@ -346,6 +392,7 @@ SELECT idCuota,
        (ISNULL(moraAcumulada,0)-ISNULL(moraPagada,0)) AS mora,
        (ISNULL(interes,0)-ISNULL(interesPagado,0)) AS interes,
        (ISNULL(seguro,0)-ISNULL(seguroPagado,0)) AS seguro,
+       (ISNULL(gastoCierre,0)-ISNULL(gastoCierrePagado,0)) AS gastoCierre,
        (ISNULL(capital,0)-ISNULL(capitalPagado,0)) AS capital
 FROM PrestamosCuotas
 WHERE idPrestamo=@id AND estado NOT IN ('Pagada','Cancelada')" + filtroFecha + @"
@@ -366,9 +413,10 @@ ORDER BY numeroCuota";
                             Mora = Convert.ToDecimal(rd["mora"]),
                             Interes = Convert.ToDecimal(rd["interes"]),
                             Seguro = Convert.ToDecimal(rd["seguro"]),
-                            Capital = Convert.ToDecimal(rd["capital"])
+                            Capital = Convert.ToDecimal(rd["capital"]),
+                            GastoCierre = Convert.ToDecimal(rd["gastoCierre"])
                         };
-                        if (d.Mora > 0m || d.Interes > 0m || d.Seguro > 0m || d.Capital > 0m)
+                        if (d.Mora > 0m || d.Interes > 0m || d.Seguro > 0m || d.Capital > 0m || d.GastoCierre > 0m)
                             detalles.Add(d);
                     }
                 }
@@ -377,15 +425,20 @@ ORDER BY numeroCuota";
             if (descuento > 0m)
                 AplicarDescuento(detalles, descuento);
 
-            decimal totalMora = 0m, totalInteres = 0m, totalSeguro = 0m, totalCapital = 0m;
+            decimal totalMora = 0m, totalInteres = 0m, totalSeguro = 0m, totalCapital = 0m, totalGasto = 0m;
             foreach (var d in detalles)
             {
                 totalMora += d.Mora;
                 totalInteres += d.Interes;
                 totalSeguro += d.Seguro;
                 totalCapital += d.Capital;
+                totalGasto += d.GastoCierre;
             }
-            decimal neto = Math.Round(totalMora + totalInteres + totalSeguro + totalCapital, 2);
+            decimal neto = AmortizacionService.Redondear(
+                totalMora + totalInteres + totalSeguro + totalCapital + totalGasto);
+            decimal esperado = AmortizacionService.Redondear(p.Saldo - descuento);
+            if (neto != esperado)
+                throw new InvalidOperationException("El detalle de renovación no coincide con el saldo seleccionado.");
 
             // Cerrar TODAS las cuotas no pagadas: así no quedan saldos pendientes
             // en un préstamo cerrado. Se conserva la fila (historial), no se borra.
@@ -398,15 +451,15 @@ WHERE idPrestamo=@id AND estado NOT IN ('Pagada','Cancelada')", cn, tx))
             }
 
             int idRecibo = FinanzasService.CrearRecibo(cn, tx, p.IdPrestamo, DateTime.Now, "Renovación",
-                neto, totalMora, totalInteres, totalSeguro, totalCapital, 0m, idUsuario);
+                neto, totalMora, totalInteres, totalSeguro, totalCapital, 0m, idUsuario, totalGasto);
 
             foreach (var d in detalles)
             {
-                if (d.Mora == 0m && d.Interes == 0m && d.Seguro == 0m && d.Capital == 0m) continue;
+                if (d.Mora == 0m && d.Interes == 0m && d.Seguro == 0m && d.Capital == 0m && d.GastoCierre == 0m) continue;
                 using (var cmdDet = new SqlCommand(@"
 INSERT INTO RecibosIngresoDetalle
-(idRecibo, idCuota, moraAplicada, interesAplicado, seguroAplicado, capitalAplicado)
-VALUES (@idRecibo, @idCuota, @mora, @interes, @seguro, @capital)", cn, tx))
+(idRecibo, idCuota, moraAplicada, interesAplicado, seguroAplicado, capitalAplicado, gastoCierreAplicado)
+VALUES (@idRecibo, @idCuota, @mora, @interes, @seguro, @capital, @gasto)", cn, tx))
                 {
                     cmdDet.Parameters.AddWithValue("@idRecibo", idRecibo);
                     cmdDet.Parameters.AddWithValue("@idCuota", d.IdCuota);
@@ -414,6 +467,7 @@ VALUES (@idRecibo, @idCuota, @mora, @interes, @seguro, @capital)", cn, tx))
                     cmdDet.Parameters.AddWithValue("@interes", d.Interes);
                     cmdDet.Parameters.AddWithValue("@seguro", d.Seguro);
                     cmdDet.Parameters.AddWithValue("@capital", d.Capital);
+                    cmdDet.Parameters.AddWithValue("@gasto", d.GastoCierre);
                     cmdDet.ExecuteNonQuery();
                 }
             }
@@ -427,7 +481,8 @@ VALUES (@idRenovacion, @idPrevio, @base, @monto, @descuento, @idRecibo)", cn, tx
                 cmdDet.Parameters.AddWithValue("@idPrevio", p.IdPrestamo);
                 cmdDet.Parameters.AddWithValue("@base", modalidad);
                 cmdDet.Parameters.AddWithValue("@monto", neto);
-                cmdDet.Parameters.AddWithValue("@descuento", descuento);
+                cmdDet.Parameters.AddWithValue("@descuento",
+                    AmortizacionService.Redondear(descuento + condonacionAutomatica));
                 cmdDet.Parameters.AddWithValue("@idRecibo", idRecibo);
                 cmdDet.ExecuteNonQuery();
             }
@@ -453,6 +508,7 @@ WHERE idPrestamo=@id", cn, tx))
                 decimal q = Math.Min(resto, d.Capital); d.Capital -= q; resto -= q;
                 if (resto > 0m) { q = Math.Min(resto, d.Interes); d.Interes -= q; resto -= q; }
                 if (resto > 0m) { q = Math.Min(resto, d.Seguro); d.Seguro -= q; resto -= q; }
+                if (resto > 0m) { q = Math.Min(resto, d.GastoCierre); d.GastoCierre -= q; resto -= q; }
                 if (resto > 0m) { q = Math.Min(resto, d.Mora); d.Mora -= q; resto -= q; }
 
                 detalles[i] = d;

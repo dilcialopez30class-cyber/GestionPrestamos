@@ -15,23 +15,23 @@ namespace GestionPrestamos
 
         private void InitializeComponent()
         {
-            this.pnlTop = new System.Windows.Forms.Panel();
+            this.pnlTop = new Guna.UI2.WinForms.Guna2Panel();
             this.lblTitulo = new System.Windows.Forms.Label();
-            this.grpPrestamo = new System.Windows.Forms.GroupBox();
+            this.grpPrestamo = new GestionPrestamos.UiCardPanel();
             this.lblPrestamo = new System.Windows.Forms.Label();
-            this.txtPrestamo = new System.Windows.Forms.TextBox();
-            this.btnBuscarPrestamo = new System.Windows.Forms.Button();
+            this.txtPrestamo = new Guna.UI2.WinForms.Guna2TextBox();
+            this.btnBuscarPrestamo = new Guna.UI2.WinForms.Guna2Button();
             this.lblClienteInfo = new System.Windows.Forms.Label();
-            this.grpPago = new System.Windows.Forms.GroupBox();
+            this.grpPago = new GestionPrestamos.UiCardPanel();
             this.lblTipoPago = new System.Windows.Forms.Label();
-            this.cboTipoPago = new System.Windows.Forms.ComboBox();
+            this.cboTipoPago = new Guna.UI2.WinForms.Guna2ComboBox();
             this.lblModoAbono = new System.Windows.Forms.Label();
-            this.cboModoAbono = new System.Windows.Forms.ComboBox();
+            this.cboModoAbono = new Guna.UI2.WinForms.Guna2ComboBox();
             this.lblMonto = new System.Windows.Forms.Label();
-            this.txtMonto = new System.Windows.Forms.TextBox();
+            this.txtMonto = new Guna.UI2.WinForms.Guna2TextBox();
             this.lblFecha = new System.Windows.Forms.Label();
-            this.dtpFecha = new System.Windows.Forms.DateTimePicker();
-            this.btnAplicar = new System.Windows.Forms.Button();
+            this.dtpFecha = new Guna.UI2.WinForms.Guna2DateTimePicker();
+            this.btnAplicar = new Guna.UI2.WinForms.Guna2Button();
             this.dgvCuotas = new System.Windows.Forms.DataGridView();
             this.pnlTop.SuspendLayout();
             this.grpPrestamo.SuspendLayout();
@@ -85,7 +85,6 @@ namespace GestionPrestamos
             this.btnBuscarPrestamo.Size = new System.Drawing.Size(120, 26);
             this.btnBuscarPrestamo.TabIndex = 2;
             this.btnBuscarPrestamo.Text = "Buscar...";
-            this.btnBuscarPrestamo.UseVisualStyleBackColor = true;
             // lblClienteInfo
             this.lblClienteInfo.AutoSize = true;
             this.lblClienteInfo.Location = new System.Drawing.Point(470, 30);
@@ -170,14 +169,12 @@ namespace GestionPrestamos
             this.dtpFecha.TabIndex = 7;
             // btnAplicar
             this.btnAplicar.BackColor = System.Drawing.Color.FromArgb(14, 120, 85);
-            this.btnAplicar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAplicar.ForeColor = System.Drawing.Color.White;
             this.btnAplicar.Location = new System.Drawing.Point(850, 30);
             this.btnAplicar.Name = "btnAplicar";
             this.btnAplicar.Size = new System.Drawing.Size(100, 30);
             this.btnAplicar.TabIndex = 8;
             this.btnAplicar.Text = "Aplicar";
-            this.btnAplicar.UseVisualStyleBackColor = false;
             // dgvCuotas
             this.dgvCuotas.AllowUserToAddRows = false;
             this.dgvCuotas.AllowUserToDeleteRows = false;
@@ -193,8 +190,8 @@ namespace GestionPrestamos
             this.dgvCuotas.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             // FormRecibosIngreso
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(984, 561);
             this.Controls.Add(this.pnlTop);
             this.Controls.Add(this.grpPrestamo);
@@ -213,23 +210,23 @@ namespace GestionPrestamos
             this.ResumeLayout(false);
         }
 
-        private System.Windows.Forms.Panel pnlTop;
+        private Guna.UI2.WinForms.Guna2Panel pnlTop;
         private System.Windows.Forms.Label lblTitulo;
-        private System.Windows.Forms.GroupBox grpPrestamo;
+        private GestionPrestamos.UiCardPanel grpPrestamo;
         private System.Windows.Forms.Label lblPrestamo;
-        private System.Windows.Forms.TextBox txtPrestamo;
-        private System.Windows.Forms.Button btnBuscarPrestamo;
+        private Guna.UI2.WinForms.Guna2TextBox txtPrestamo;
+        private Guna.UI2.WinForms.Guna2Button btnBuscarPrestamo;
         private System.Windows.Forms.Label lblClienteInfo;
-        private System.Windows.Forms.GroupBox grpPago;
+        private GestionPrestamos.UiCardPanel grpPago;
         private System.Windows.Forms.Label lblTipoPago;
-        private System.Windows.Forms.ComboBox cboTipoPago;
+        private Guna.UI2.WinForms.Guna2ComboBox cboTipoPago;
         private System.Windows.Forms.Label lblModoAbono;
-        private System.Windows.Forms.ComboBox cboModoAbono;
+        private Guna.UI2.WinForms.Guna2ComboBox cboModoAbono;
         private System.Windows.Forms.Label lblMonto;
-        private System.Windows.Forms.TextBox txtMonto;
+        private Guna.UI2.WinForms.Guna2TextBox txtMonto;
         private System.Windows.Forms.Label lblFecha;
-        private System.Windows.Forms.DateTimePicker dtpFecha;
-        private System.Windows.Forms.Button btnAplicar;
+        private Guna.UI2.WinForms.Guna2DateTimePicker dtpFecha;
+        private Guna.UI2.WinForms.Guna2Button btnAplicar;
         private System.Windows.Forms.DataGridView dgvCuotas;
     }
 }

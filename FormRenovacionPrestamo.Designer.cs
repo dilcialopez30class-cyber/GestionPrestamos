@@ -15,29 +15,29 @@ namespace GestionPrestamos
 
         private void InitializeComponent()
         {
-            this.pnlTop = new System.Windows.Forms.Panel();
+            this.pnlTop = new Guna.UI2.WinForms.Guna2Panel();
             this.lblTitulo = new System.Windows.Forms.Label();
-            this.grpCliente = new System.Windows.Forms.GroupBox();
+            this.grpCliente = new GestionPrestamos.UiCardPanel();
             this.lblCliente = new System.Windows.Forms.Label();
-            this.txtCliente = new System.Windows.Forms.TextBox();
-            this.btnBuscarCliente = new System.Windows.Forms.Button();
-            this.grpPrevios = new System.Windows.Forms.GroupBox();
+            this.txtCliente = new Guna.UI2.WinForms.Guna2TextBox();
+            this.btnBuscarCliente = new Guna.UI2.WinForms.Guna2Button();
+            this.grpPrevios = new GestionPrestamos.UiCardPanel();
             this.dgvPrevios = new System.Windows.Forms.DataGridView();
-            this.btnAgregarPrestamo = new System.Windows.Forms.Button();
+            this.btnAgregarPrestamo = new Guna.UI2.WinForms.Guna2Button();
             this.lblModalidad = new System.Windows.Forms.Label();
-            this.cboModalidad = new System.Windows.Forms.ComboBox();
+            this.cboModalidad = new Guna.UI2.WinForms.Guna2ComboBox();
             this.lblFechaCorte = new System.Windows.Forms.Label();
-            this.dtpFechaCorte = new System.Windows.Forms.DateTimePicker();
+            this.dtpFechaCorte = new Guna.UI2.WinForms.Guna2DateTimePicker();
             this.lblTotalSaldos = new System.Windows.Forms.Label();
-            this.txtTotalSaldos = new System.Windows.Forms.TextBox();
+            this.txtTotalSaldos = new Guna.UI2.WinForms.Guna2TextBox();
             this.lblNuevoMonto = new System.Windows.Forms.Label();
-            this.txtNuevoMonto = new System.Windows.Forms.TextBox();
+            this.txtNuevoMonto = new Guna.UI2.WinForms.Guna2TextBox();
             this.lblDesembolsoFinal = new System.Windows.Forms.Label();
-            this.txtDesembolsoFinal = new System.Windows.Forms.TextBox();
+            this.txtDesembolsoFinal = new Guna.UI2.WinForms.Guna2TextBox();
             this.lblDescuento = new System.Windows.Forms.Label();
-            this.txtDescuento = new System.Windows.Forms.TextBox();
-            this.btnCalcular = new System.Windows.Forms.Button();
-            this.btnGuardarRenovacion = new System.Windows.Forms.Button();
+            this.txtDescuento = new Guna.UI2.WinForms.Guna2TextBox();
+            this.btnCalcular = new Guna.UI2.WinForms.Guna2Button();
+            this.btnGuardarRenovacion = new Guna.UI2.WinForms.Guna2Button();
             this.pnlTop.SuspendLayout();
             this.grpCliente.SuspendLayout();
             this.grpPrevios.SuspendLayout();
@@ -89,7 +89,6 @@ namespace GestionPrestamos
             this.btnBuscarCliente.Size = new System.Drawing.Size(120, 26);
             this.btnBuscarCliente.TabIndex = 2;
             this.btnBuscarCliente.Text = "Buscar cliente";
-            this.btnBuscarCliente.UseVisualStyleBackColor = true;
             // grpPrevios
             this.grpPrevios.Controls.Add(this.dgvPrevios);
             this.grpPrevios.Controls.Add(this.btnAgregarPrestamo);
@@ -117,7 +116,6 @@ namespace GestionPrestamos
             this.btnAgregarPrestamo.Size = new System.Drawing.Size(120, 30);
             this.btnAgregarPrestamo.TabIndex = 1;
             this.btnAgregarPrestamo.Text = "Agregar préstamo";
-            this.btnAgregarPrestamo.UseVisualStyleBackColor = true;
             // lblModalidad
             this.lblModalidad.AutoSize = true;
             this.lblModalidad.Location = new System.Drawing.Point(12, 385);
@@ -206,20 +204,17 @@ namespace GestionPrestamos
             this.btnCalcular.Size = new System.Drawing.Size(110, 30);
             this.btnCalcular.TabIndex = 15;
             this.btnCalcular.Text = "Calcular";
-            this.btnCalcular.UseVisualStyleBackColor = true;
             // btnGuardarRenovacion
             this.btnGuardarRenovacion.BackColor = System.Drawing.Color.FromArgb(14, 120, 85);
-            this.btnGuardarRenovacion.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnGuardarRenovacion.ForeColor = System.Drawing.Color.White;
             this.btnGuardarRenovacion.Location = new System.Drawing.Point(780, 415);
             this.btnGuardarRenovacion.Name = "btnGuardarRenovacion";
             this.btnGuardarRenovacion.Size = new System.Drawing.Size(180, 30);
             this.btnGuardarRenovacion.TabIndex = 16;
             this.btnGuardarRenovacion.Text = "Guardar renovación";
-            this.btnGuardarRenovacion.UseVisualStyleBackColor = false;
             // FormRenovacionPrestamo
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(984, 481);
             this.Controls.Add(this.pnlTop);
             this.Controls.Add(this.grpCliente);
@@ -251,28 +246,28 @@ namespace GestionPrestamos
             this.PerformLayout();
         }
 
-        private System.Windows.Forms.Panel pnlTop;
+        private Guna.UI2.WinForms.Guna2Panel pnlTop;
         private System.Windows.Forms.Label lblTitulo;
-        private System.Windows.Forms.GroupBox grpCliente;
+        private GestionPrestamos.UiCardPanel grpCliente;
         private System.Windows.Forms.Label lblCliente;
-        private System.Windows.Forms.TextBox txtCliente;
-        private System.Windows.Forms.Button btnBuscarCliente;
-        private System.Windows.Forms.GroupBox grpPrevios;
+        private Guna.UI2.WinForms.Guna2TextBox txtCliente;
+        private Guna.UI2.WinForms.Guna2Button btnBuscarCliente;
+        private GestionPrestamos.UiCardPanel grpPrevios;
         private System.Windows.Forms.DataGridView dgvPrevios;
-        private System.Windows.Forms.Button btnAgregarPrestamo;
+        private Guna.UI2.WinForms.Guna2Button btnAgregarPrestamo;
         private System.Windows.Forms.Label lblModalidad;
-        private System.Windows.Forms.ComboBox cboModalidad;
+        private Guna.UI2.WinForms.Guna2ComboBox cboModalidad;
         private System.Windows.Forms.Label lblFechaCorte;
-        private System.Windows.Forms.DateTimePicker dtpFechaCorte;
+        private Guna.UI2.WinForms.Guna2DateTimePicker dtpFechaCorte;
         private System.Windows.Forms.Label lblTotalSaldos;
-        private System.Windows.Forms.TextBox txtTotalSaldos;
+        private Guna.UI2.WinForms.Guna2TextBox txtTotalSaldos;
         private System.Windows.Forms.Label lblNuevoMonto;
-        private System.Windows.Forms.TextBox txtNuevoMonto;
+        private Guna.UI2.WinForms.Guna2TextBox txtNuevoMonto;
         private System.Windows.Forms.Label lblDescuento;
-        private System.Windows.Forms.TextBox txtDescuento;
+        private Guna.UI2.WinForms.Guna2TextBox txtDescuento;
         private System.Windows.Forms.Label lblDesembolsoFinal;
-        private System.Windows.Forms.TextBox txtDesembolsoFinal;
-        private System.Windows.Forms.Button btnCalcular;
-        private System.Windows.Forms.Button btnGuardarRenovacion;
+        private Guna.UI2.WinForms.Guna2TextBox txtDesembolsoFinal;
+        private Guna.UI2.WinForms.Guna2Button btnCalcular;
+        private Guna.UI2.WinForms.Guna2Button btnGuardarRenovacion;
     }
 }

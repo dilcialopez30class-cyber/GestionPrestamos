@@ -1,0 +1,52 @@
+PASO=01 form=1038x720
+Panel pnlWorkspace bounds={X=0,Y=0,Width=1038,Height=720} fill=- back=Color [White] dock=Fill min={Width=0, Height=0}
+  Panel pnlMainBody bounds={X=10,Y=134,Width=1018,Height=586} fill=- back=Color [White] dock=Fill min={Width=0, Height=0}
+    Guna2Panel pnlLeftLista bounds={X=0,Y=596,Width=1001,Height=220} fill=Color [A=255, R=255, G=255, B=255] back=Color [Transparent] dock=Top min={Width=0, Height=0}
+        Guna2TextBox txtBuscarLista bounds={X=652,Y=8,Width=333,Height=40} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}
+    Guna2Panel pnlCenterForm bounds={X=0,Y=0,Width=1001,Height=586} fill=Color [A=255, R=255, G=255, B=255] back=Color [Transparent] dock=Top min={Width=0, Height=0}
+      Panel pnlSeccionDatosGenerales bounds={X=0,Y=48,Width=1001,Height=486} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+              Guna2ComboBox cmbTipoDocumento bounds={X=0,Y=0,Width=482,Height=36} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                Guna2TextBox txtNumeroDocumento bounds={X=0,Y=0,Width=482,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                Guna2TextBox txtDocGarante bounds={X=0,Y=0,Width=435,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+              Guna2TextBox txtNombres bounds={X=0,Y=0,Width=482,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+            Guna2Panel pnlGaranteEncontrado bounds={X=640,Y=160,Width=420,Height=86} fill=Color [A=255, R=220, G=252, B=231] back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+              Guna2TextBox txtApellidos bounds={X=0,Y=0,Width=482,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+              Guna2ComboBox cmbNacionalidad bounds={X=0,Y=0,Width=482,Height=36} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                Guna2TextBox txtLimiteCreditoDG bounds={X=50,Y=0,Width=433,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                Label lblPrefijoRDDG bounds={X=0,Y=0,Width=50,Height=35} fill=- back=Color [Transparent] dock=Left min={Width=0, Height=0}
+              Guna2DateTimePicker dtpFechaNacimiento bounds={X=0,Y=0,Width=482,Height=35} fill=- back=Color [White] dock=Fill min={Width=0, Height=0}
+              Guna2ComboBox cmbClasificacionDG bounds={X=0,Y=0,Width=483,Height=36} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+              Guna2ComboBox cmbEstadoCivil bounds={X=0,Y=0,Width=482,Height=36} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+              Guna2TextBox txtCorreo bounds={X=0,Y=0,Width=482,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+      Panel pnlSeccionDireccion bounds={X=0,Y=55,Width=1119,Height=601} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2Panel pnlDirInputsCard bounds={X=18,Y=50,Width=531,Height=481} fill=Color [A=255, R=255, G=255, B=255] back=Color [Transparent] dock=None min={Width=0, Height=0}
+                Guna2ComboBox cmbProvincia bounds={X=0,Y=0,Width=505,Height=36} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                Guna2ComboBox cmbMunicipio bounds={X=0,Y=0,Width=505,Height=36} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                Guna2TextBox txtSector bounds={X=0,Y=0,Width=505,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                Guna2TextBox txtDireccion bounds={X=0,Y=0,Width=505,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                Guna2TextBox txtReferenciaDireccion bounds={X=0,Y=0,Width=505,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+      Panel pnlSeccionTelefonos bounds={X=0,Y=55,Width=1119,Height=601} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2Panel pnlTelFormCard bounds={X=18,Y=50,Width=749,Height=150} fill=Color [A=255, R=255, G=255, B=255] back=Color [Transparent] dock=None min={Width=0, Height=0}
+                Guna2ComboBox cmbTipoTelefono bounds={X=0,Y=0,Width=356,Height=36} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                Guna2TextBox txtNumeroTelefono bounds={X=0,Y=0,Width=357,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+      Panel pnlSeccionCrediticios bounds={X=0,Y=55,Width=1119,Height=601} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2Panel pnlCredFormCard bounds={X=18,Y=50,Width=493,Height=441} fill=Color [A=255, R=255, G=255, B=255] back=Color [Transparent] dock=None min={Width=0, Height=0}
+                  Guna2TextBox txtLimiteCredito bounds={X=50,Y=0,Width=417,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                  Label lblPrefijoRD bounds={X=0,Y=0,Width=50,Height=35} fill=- back=Color [Transparent] dock=Left min={Width=0, Height=0}
+                Guna2ComboBox cmbClasificacion bounds={X=0,Y=0,Width=467,Height=36} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+      Panel pnlSeccionMasInfo bounds={X=0,Y=55,Width=1119,Height=601} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Panel pnlSubGarante bounds={X=0,Y=44,Width=1119,Height=557} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                Guna2ComboBox cmbTipoDocGarante bounds={X=0,Y=0,Width=541,Height=36} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                  Guna2TextBox txtDocumentoGarante bounds={X=0,Y=0,Width=412,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                Guna2TextBox txtNombreGarante bounds={X=0,Y=0,Width=541,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                Guna2TextBox txtTelefonoGarante bounds={X=0,Y=0,Width=542,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                Guna2TextBox txtEmpresa bounds={X=0,Y=0,Width=541,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                Guna2TextBox txtCargoOcupacion bounds={X=0,Y=0,Width=542,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                Guna2TextBox txtTiempoLaborando bounds={X=0,Y=0,Width=541,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                Guna2TextBox txtSueldo bounds={X=0,Y=0,Width=542,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                Guna2TextBox txtTelefonoEmpresa bounds={X=0,Y=0,Width=541,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+                Guna2TextBox txtDireccionEmpresa bounds={X=0,Y=0,Width=542,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Panel pnlMasInfoSubTabs bounds={X=0,Y=0,Width=1119,Height=44} fill=- back=Color [Transparent] dock=Top min={Width=0, Height=0}
+      Panel pnlAccionesCrud bounds={X=0,Y=534,Width=1001,Height=52} fill=- back=Color [Transparent] dock=Bottom min={Width=0, Height=0}
+      Panel pnlSubTabs bounds={X=0,Y=0,Width=1001,Height=48} fill=- back=Color [Transparent] dock=Top min={Width=0, Height=0}
+    Guna2TextBox txtBuscarGlobal bounds={X=518,Y=24,Width=360,Height=42} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}

@@ -3,29 +3,29 @@ namespace GestionPrestamos
     partial class FormAmortizacion
     {
         private System.ComponentModel.IContainer components = null;
-        private System.Windows.Forms.Panel pnlTop;
+        private Guna.UI2.WinForms.Guna2Panel pnlTop;
         private System.Windows.Forms.Label lblTitulo;
-        private System.Windows.Forms.Panel pnlParametros;
+        private Guna.UI2.WinForms.Guna2Panel pnlParametros;
         private System.Windows.Forms.Label lblMonto;
-        private System.Windows.Forms.NumericUpDown numMonto;
+        private Guna.UI2.WinForms.Guna2NumericUpDown numMonto;
         private System.Windows.Forms.Label lblTasa;
-        private System.Windows.Forms.NumericUpDown numTasa;
+        private Guna.UI2.WinForms.Guna2NumericUpDown numTasa;
         private System.Windows.Forms.Label lblPlazo;
-        private System.Windows.Forms.NumericUpDown numPlazo;
+        private Guna.UI2.WinForms.Guna2NumericUpDown numPlazo;
         private System.Windows.Forms.Label lblTipoPlazo;
-        private System.Windows.Forms.ComboBox cboTipoPlazo;
+        private Guna.UI2.WinForms.Guna2ComboBox cboTipoPlazo;
         private System.Windows.Forms.Label lblTipoAmortizacion;
-        private System.Windows.Forms.ComboBox cboTipoAmortizacion;
+        private Guna.UI2.WinForms.Guna2ComboBox cboTipoAmortizacion;
         private System.Windows.Forms.Label lblApertura;
-        private System.Windows.Forms.DateTimePicker dtpApertura;
+        private Guna.UI2.WinForms.Guna2DateTimePicker dtpApertura;
         private System.Windows.Forms.Label lblSeguro;
-        private System.Windows.Forms.NumericUpDown numSeguro;
+        private Guna.UI2.WinForms.Guna2NumericUpDown numSeguro;
         private System.Windows.Forms.Label lblGastoCierre;
-        private System.Windows.Forms.NumericUpDown numGastoCierre;
-        private System.Windows.Forms.CheckBox chkSabado;
-        private System.Windows.Forms.CheckBox chkDomingo;
-        private System.Windows.Forms.CheckBox chkSeguroRepartido;
-        private System.Windows.Forms.CheckBox chkGastoFinanciado;
+        private Guna.UI2.WinForms.Guna2NumericUpDown numGastoCierre;
+        private Guna.UI2.WinForms.Guna2CheckBox chkSabado;
+        private Guna.UI2.WinForms.Guna2CheckBox chkDomingo;
+        private Guna.UI2.WinForms.Guna2CheckBox chkSeguroRepartido;
+        private Guna.UI2.WinForms.Guna2CheckBox chkGastoFinanciado;
         private Guna.UI2.WinForms.Guna2Button btnCalcular;
         private Guna.UI2.WinForms.Guna2Button btnLimpiar;
         private System.Windows.Forms.DataGridView dgvCuotas;
@@ -45,29 +45,29 @@ namespace GestionPrestamos
 
         private void InitializeComponent()
         {
-            this.pnlTop = new System.Windows.Forms.Panel();
+            this.pnlTop = new Guna.UI2.WinForms.Guna2Panel();
             this.lblTitulo = new System.Windows.Forms.Label();
-            this.pnlParametros = new System.Windows.Forms.Panel();
+            this.pnlParametros = new Guna.UI2.WinForms.Guna2Panel();
             this.lblMonto = new System.Windows.Forms.Label();
-            this.numMonto = new System.Windows.Forms.NumericUpDown();
+            this.numMonto = new Guna.UI2.WinForms.Guna2NumericUpDown();
             this.lblTasa = new System.Windows.Forms.Label();
-            this.numTasa = new System.Windows.Forms.NumericUpDown();
+            this.numTasa = new Guna.UI2.WinForms.Guna2NumericUpDown();
             this.lblPlazo = new System.Windows.Forms.Label();
-            this.numPlazo = new System.Windows.Forms.NumericUpDown();
+            this.numPlazo = new Guna.UI2.WinForms.Guna2NumericUpDown();
             this.lblTipoPlazo = new System.Windows.Forms.Label();
-            this.cboTipoPlazo = new System.Windows.Forms.ComboBox();
+            this.cboTipoPlazo = new Guna.UI2.WinForms.Guna2ComboBox();
             this.lblTipoAmortizacion = new System.Windows.Forms.Label();
-            this.cboTipoAmortizacion = new System.Windows.Forms.ComboBox();
+            this.cboTipoAmortizacion = new Guna.UI2.WinForms.Guna2ComboBox();
             this.lblApertura = new System.Windows.Forms.Label();
-            this.dtpApertura = new System.Windows.Forms.DateTimePicker();
+            this.dtpApertura = new Guna.UI2.WinForms.Guna2DateTimePicker();
             this.lblSeguro = new System.Windows.Forms.Label();
-            this.numSeguro = new System.Windows.Forms.NumericUpDown();
+            this.numSeguro = new Guna.UI2.WinForms.Guna2NumericUpDown();
             this.lblGastoCierre = new System.Windows.Forms.Label();
-            this.numGastoCierre = new System.Windows.Forms.NumericUpDown();
-            this.chkSabado = new System.Windows.Forms.CheckBox();
-            this.chkDomingo = new System.Windows.Forms.CheckBox();
-            this.chkSeguroRepartido = new System.Windows.Forms.CheckBox();
-            this.chkGastoFinanciado = new System.Windows.Forms.CheckBox();
+            this.numGastoCierre = new Guna.UI2.WinForms.Guna2NumericUpDown();
+            this.chkSabado = new Guna.UI2.WinForms.Guna2CheckBox();
+            this.chkDomingo = new Guna.UI2.WinForms.Guna2CheckBox();
+            this.chkSeguroRepartido = new Guna.UI2.WinForms.Guna2CheckBox();
+            this.chkGastoFinanciado = new Guna.UI2.WinForms.Guna2CheckBox();
             this.btnCalcular = new Guna.UI2.WinForms.Guna2Button();
             this.btnLimpiar = new Guna.UI2.WinForms.Guna2Button();
             this.dgvCuotas = new System.Windows.Forms.DataGridView();
@@ -306,7 +306,6 @@ namespace GestionPrestamos
             this.chkSabado.Size = new System.Drawing.Size(129, 24);
             this.chkSabado.TabIndex = 16;
             this.chkSabado.Text = "Incluye sábado";
-            this.chkSabado.UseVisualStyleBackColor = true;
             //
             // chkDomingo
             //
@@ -317,7 +316,6 @@ namespace GestionPrestamos
             this.chkDomingo.Size = new System.Drawing.Size(139, 24);
             this.chkDomingo.TabIndex = 17;
             this.chkDomingo.Text = "Incluye domingo";
-            this.chkDomingo.UseVisualStyleBackColor = true;
             //
             // chkSeguroRepartido
             //
@@ -328,7 +326,6 @@ namespace GestionPrestamos
             this.chkSeguroRepartido.Size = new System.Drawing.Size(177, 24);
             this.chkSeguroRepartido.TabIndex = 18;
             this.chkSeguroRepartido.Text = "Seguro repartido";
-            this.chkSeguroRepartido.UseVisualStyleBackColor = true;
             //
             // chkGastoFinanciado
             //
@@ -339,7 +336,6 @@ namespace GestionPrestamos
             this.chkGastoFinanciado.Size = new System.Drawing.Size(191, 24);
             this.chkGastoFinanciado.TabIndex = 19;
             this.chkGastoFinanciado.Text = "Gasto cierre financiado";
-            this.chkGastoFinanciado.UseVisualStyleBackColor = true;
             //
             // btnCalcular
             //
@@ -402,8 +398,8 @@ namespace GestionPrestamos
             //
             // FormAmortizacion
             //
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.ClientSize = new System.Drawing.Size(1100, 700);
             this.Controls.Add(this.dgvCuotas);

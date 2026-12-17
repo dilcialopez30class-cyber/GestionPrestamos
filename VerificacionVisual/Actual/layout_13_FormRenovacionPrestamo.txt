@@ -1,0 +1,8 @@
+PASO=13_FormRenovacionPrestamo form=1038x720
+        Guna2ComboBox cboModalidad bounds={X=0,Y=0,Width=328,Height=36} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2DateTimePicker dtpFechaCorte bounds={X=0,Y=0,Width=328,Height=35} fill=- back=Color [White] dock=Fill min={Width=0, Height=0}
+        Guna2TextBox txtTotalSaldos bounds={X=0,Y=0,Width=330,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2TextBox txtNuevoMonto bounds={X=0,Y=0,Width=328,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2TextBox txtDescuento bounds={X=0,Y=0,Width=328,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2TextBox txtDesembolsoFinal bounds={X=0,Y=0,Width=330,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2TextBox txtCliente bounds={X=0,Y=0,Width=498,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}

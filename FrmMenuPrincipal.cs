@@ -15,12 +15,15 @@ namespace GestionPrestamos
     /// </summary>
     public partial class FrmMenuPrincipal : Form
     {
-        private static readonly Color VerdeOscuro = Color.FromArgb(17, 110, 79);
-        private static readonly Color VerdeCategoria = Color.FromArgb(14, 92, 66);
-        private static readonly Color VerdeActivo = Color.FromArgb(22, 128, 86);
+        private static readonly Color VerdeOscuro = UiTheme.VerdeOscuro;
+        private static readonly Color VerdeCategoria = UiTheme.Verde;
+        private static readonly Color VerdeActivo = UiTheme.VerdeHover;
         private static readonly Color TextoMenu = Color.FromArgb(236, 253, 245);
 
         private readonly List<Guna2Button> _botonesModulo = new List<Guna2Button>();
+        private readonly Dictionary<Guna2Button, FlowLayoutPanel> _categoriasMenu =
+            new Dictionary<Guna2Button, FlowLayoutPanel>();
+        private FlowLayoutPanel _categoriaExpandida;
         private readonly Guna2Panel pnlBienvenida;
         private Guna2Button _btnInicio;
         private Form _formularioActual;
@@ -42,6 +45,10 @@ namespace GestionPrestamos
             InitializeComponent();
             pnlBienvenida = CrearPanelBienvenida();
             ConstruirMenu();
+            flpMenu.SizeChanged += (s, e) => AjustarMenuEstatico();
+            pnlHeader.SizeChanged += (s, e) => AjustarEncabezado();
+            AjustarMenuEstatico();
+            AjustarEncabezado();
         }
 
         public FrmMenuPrincipal(string usuario, string rol) : this()
@@ -70,7 +77,10 @@ namespace GestionPrestamos
         {
             flpMenu.SuspendLayout();
             flpMenu.Controls.Clear();
+            flpMenu.AutoScroll = false;
             _botonesModulo.Clear();
+            _categoriasMenu.Clear();
+            _categoriaExpandida = null;
 
             _btnInicio = CrearBotonMenu("🏠", "INICIO", true);
             _btnInicio.Margin = new Padding(0, 4, 0, 10);
@@ -152,6 +162,7 @@ namespace GestionPrestamos
             var header = new Guna2Button
             {
                 Text = textoBase + "   ›",
+                Tag = textoBase,
                 Width = 282,
                 Height = 44,
                 BorderRadius = 8,
@@ -163,13 +174,10 @@ namespace GestionPrestamos
                 Margin = new Padding(0, 5, 0, 2),
                 HoverState = { FillColor = VerdeActivo }
             };
-            header.Click += (s, e) =>
-            {
-                subPanel.Visible = !subPanel.Visible;
-                header.Text = textoBase + (subPanel.Visible ? "   ⌄" : "   ›");
-            };
+            header.Click += (s, e) => AlternarCategoria(header, subPanel);
 
             flpMenu.Controls.Add(header);
+            _categoriasMenu.Add(header, subPanel);
 
             foreach (var opcion in opciones)
             {
@@ -181,6 +189,98 @@ namespace GestionPrestamos
             }
 
             flpMenu.Controls.Add(subPanel);
+        }
+
+        private void AlternarCategoria(Guna2Button encabezado, FlowLayoutPanel categoria)
+        {
+            _categoriaExpandida = ReferenceEquals(_categoriaExpandida, categoria) ? null : categoria;
+
+            foreach (KeyValuePair<Guna2Button, FlowLayoutPanel> item in _categoriasMenu)
+            {
+                bool expandida = ReferenceEquals(item.Value, _categoriaExpandida);
+                item.Value.Visible = expandida;
+                item.Key.Text = Convert.ToString(item.Key.Tag) + (expandida ? "   ⌄" : "   ›");
+            }
+
+            AjustarMenuEstatico();
+        }
+
+        private void AjustarMenuEstatico()
+        {
+            if (flpMenu == null || flpMenu.IsDisposed)
+                return;
+
+            flpMenu.SuspendLayout();
+            try
+            {
+                flpMenu.AutoScroll = false;
+                bool compacto = flpMenu.ClientSize.Height < 620;
+                int ancho = Math.Max(190, flpMenu.ClientSize.Width - flpMenu.Padding.Horizontal - 4);
+                int altoBoton = compacto ? 34 : 40;
+
+                foreach (Control control in flpMenu.Controls)
+                {
+                    Guna2Button boton = control as Guna2Button;
+                    if (boton != null)
+                    {
+                        boton.Width = ancho;
+                        boton.Height = altoBoton;
+                    }
+                }
+
+                foreach (KeyValuePair<Guna2Button, FlowLayoutPanel> item in _categoriasMenu)
+                {
+                    item.Value.Width = Math.Max(178, ancho - 12);
+                    item.Value.Margin = new Padding(12, 1, 0, compacto ? 3 : 6);
+                    foreach (Guna2Button boton in item.Value.Controls.OfType<Guna2Button>())
+                    {
+                        boton.Width = item.Value.Width;
+                        boton.Height = compacto ? 28 : 34;
+                        boton.Font = new Font("Segoe UI", compacto ? 8.25F : 9F, boton.Font.Style);
+                    }
+                }
+
+                if (_btnInicio != null)
+                    _btnInicio.Margin = new Padding(0, 3, 0, compacto ? 4 : 8);
+
+                // Calcula el alto disponible para la única categoría abierta. Así
+                // el menú nunca necesita una barra de desplazamiento.
+                if (_categoriaExpandida != null && _categoriaExpandida.Visible)
+                {
+                    int ocupado = flpMenu.Padding.Vertical;
+                    foreach (Control control in flpMenu.Controls)
+                    {
+                        if (control.Visible && !ReferenceEquals(control, _categoriaExpandida))
+                            ocupado += control.Height + control.Margin.Vertical;
+                    }
+
+                    Guna2Button[] opciones = _categoriaExpandida.Controls.OfType<Guna2Button>().ToArray();
+                    if (opciones.Length > 0)
+                    {
+                        int disponible = flpMenu.ClientSize.Height - ocupado - _categoriaExpandida.Margin.Vertical;
+                        int altoOpcion = disponible / opciones.Length - opciones[0].Margin.Vertical;
+                        altoOpcion = Math.Max(22, Math.Min(compacto ? 30 : 36, altoOpcion));
+                        foreach (Guna2Button boton in opciones)
+                            boton.Height = altoOpcion;
+                    }
+                }
+            }
+            finally
+            {
+                flpMenu.ResumeLayout(true);
+            }
+        }
+
+        private void AjustarEncabezado()
+        {
+            if (pnlHeader == null || lblModuloTitulo == null)
+                return;
+
+            int ancho = Math.Max(180, pnlHeader.ClientSize.Width - lblFechaHeader.Width - 64);
+            lblModuloTitulo.Width = ancho;
+            lblSistemaHeader.Width = ancho;
+            lblModuloTitulo.AutoEllipsis = true;
+            lblSistemaHeader.AutoEllipsis = true;
         }
 
         private static Guna2Button CrearBotonMenu(string icono, string texto, bool destacado)
@@ -313,6 +413,11 @@ namespace GestionPrestamos
                 formulario.TopLevel = false;
                 formulario.FormBorderStyle = FormBorderStyle.None;
                 formulario.WindowState = FormWindowState.Normal;
+                // Los formularios se disenaron como ventanas independientes con
+                // un tamano minimo mayor que el panel central del menu. Al
+                // incrustarlos, ese minimo desbordaba y recortaba el lado derecho.
+                formulario.MinimumSize = Size.Empty;
+                formulario.MaximumSize = Size.Empty;
                 formulario.Dock = DockStyle.Fill;
                 formulario.Visible = false;
 
@@ -320,11 +425,20 @@ namespace GestionPrestamos
                 formulario.FormClosed += FormularioHijo_FormClosed;
                 formulario.Show();
 
+                // Los formularios incrustados no son ventanas de nivel superior, por
+                // lo que Application.OpenForms no los incluye en el estilo automatico.
+                // Se aplica aqui el mismo tema y diseno adaptable que a las ventanas.
+                UiTheme.Aplicar(formulario);
+
                 // FrmClientes tiene su propio menú lateral antiguo: se oculta
                 // para que solo se utilice el menú lateral del contenedor.
                 var navInterno = formulario.Controls.Find("pnlNavSidebar", true).FirstOrDefault();
                 if (navInterno != null)
+                {
                     navInterno.Visible = false;
+                    navInterno.Dock = DockStyle.None;
+                    navInterno.Size = Size.Empty;
+                }
 
                 lblModuloTitulo.Text = nombreModulo;
 

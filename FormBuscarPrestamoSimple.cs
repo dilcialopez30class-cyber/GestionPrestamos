@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Windows.Forms;
 using Microsoft.Data.SqlClient;
@@ -23,6 +23,25 @@ namespace GestionPrestamos
             btnBuscar.Click += (s, e) => Buscar();
             btnSeleccionar.Click += (s, e) => Seleccionar();
             dgv.CellDoubleClick += (s, e) => { if (e.RowIndex >= 0) Seleccionar(); };
+            dgv.DataBindingComplete += (s, e) => ConfigurarColumnas();
+        }
+
+        private void ConfigurarColumnas()
+        {
+            var titulos = new System.Collections.Generic.Dictionary<string, string>
+            {
+                { "idPrestamo", "ID" },
+                { "numeroPrestamo", "Préstamo" },
+                { "Cliente", "Cliente" },
+                { "CapitalPendiente", "Capital pendiente" }
+            };
+
+            foreach (DataGridViewColumn columna in dgv.Columns)
+            {
+                string titulo;
+                if (titulos.TryGetValue(columna.Name, out titulo))
+                    columna.HeaderText = titulo;
+            }
         }
 
         private void Buscar()

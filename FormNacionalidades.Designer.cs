@@ -1,4 +1,4 @@
-﻿namespace GestionPrestamos
+namespace GestionPrestamos
 {
     partial class FrmNacionalidades
     {
@@ -181,7 +181,7 @@
             this.btnNuevo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.btnNuevo.Location = new System.Drawing.Point(20, 176);
             this.btnNuevo.Name = "btnNuevo";
-            this.btnNuevo.Size = new System.Drawing.Size(160, 44);
+            this.btnNuevo.Size = new System.Drawing.Size(155, 44);
             this.btnNuevo.TabIndex = 1;
             this.btnNuevo.Text = "+  Nuevo";
             // 
@@ -192,9 +192,9 @@
             this.btnGuardar.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
             this.btnGuardar.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnGuardar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.btnGuardar.Location = new System.Drawing.Point(192, 176);
+            this.btnGuardar.Location = new System.Drawing.Point(188, 176);
             this.btnGuardar.Name = "btnGuardar";
-            this.btnGuardar.Size = new System.Drawing.Size(160, 44);
+            this.btnGuardar.Size = new System.Drawing.Size(155, 44);
             this.btnGuardar.TabIndex = 2;
             this.btnGuardar.Text = "💾  Guardar";
             // 
@@ -205,9 +205,9 @@
             this.btnModificar.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
             this.btnModificar.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnModificar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.btnModificar.Location = new System.Drawing.Point(364, 176);
+            this.btnModificar.Location = new System.Drawing.Point(356, 176);
             this.btnModificar.Name = "btnModificar";
-            this.btnModificar.Size = new System.Drawing.Size(160, 44);
+            this.btnModificar.Size = new System.Drawing.Size(155, 44);
             this.btnModificar.TabIndex = 3;
             this.btnModificar.Text = "✎  Modificar";
             // 
@@ -220,9 +220,9 @@
             this.btnEliminar.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(250)))), ((int)(((byte)(229)))));
             this.btnEliminar.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnEliminar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
-            this.btnEliminar.Location = new System.Drawing.Point(536, 176);
+            this.btnEliminar.Location = new System.Drawing.Point(524, 176);
             this.btnEliminar.Name = "btnEliminar";
-            this.btnEliminar.Size = new System.Drawing.Size(160, 44);
+            this.btnEliminar.Size = new System.Drawing.Size(155, 44);
             this.btnEliminar.TabIndex = 4;
             this.btnEliminar.Text = "🗑  Eliminar";
             // 
@@ -235,9 +235,9 @@
             this.btnLimpiar.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(250)))), ((int)(((byte)(229)))));
             this.btnLimpiar.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnLimpiar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
-            this.btnLimpiar.Location = new System.Drawing.Point(708, 176);
+            this.btnLimpiar.Location = new System.Drawing.Point(692, 176);
             this.btnLimpiar.Name = "btnLimpiar";
-            this.btnLimpiar.Size = new System.Drawing.Size(160, 44);
+            this.btnLimpiar.Size = new System.Drawing.Size(155, 44);
             this.btnLimpiar.TabIndex = 5;
             this.btnLimpiar.Text = "⌫  Limpiar";
             // 
@@ -250,9 +250,9 @@
             this.btnCerrar.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(250)))), ((int)(((byte)(229)))));
             this.btnCerrar.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnCerrar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
-            this.btnCerrar.Location = new System.Drawing.Point(880, 176);
+            this.btnCerrar.Location = new System.Drawing.Point(860, 176);
             this.btnCerrar.Name = "btnCerrar";
-            this.btnCerrar.Size = new System.Drawing.Size(160, 44);
+            this.btnCerrar.Size = new System.Drawing.Size(155, 44);
             this.btnCerrar.TabIndex = 6;
             this.btnCerrar.Text = "✕  Cerrar";
             // 
@@ -313,8 +313,8 @@
             // 
             // FrmNacionalidades
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.ClientSize = new System.Drawing.Size(1100, 720);
             this.Controls.Add(this.pnlContenido);

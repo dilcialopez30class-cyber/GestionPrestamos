@@ -1,0 +1,2 @@
+PASO=25_FormConsultaRecibos form=1038x720
+  Guna2TextBox txtFiltro bounds={X=18,Y=36,Width=774,Height=40} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}

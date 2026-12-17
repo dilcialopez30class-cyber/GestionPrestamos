@@ -1,4 +1,4 @@
-﻿namespace GestionPrestamos
+namespace GestionPrestamos
 {
     partial class FrmUsuarios
     {
@@ -89,7 +89,7 @@
             this.pnlDatos.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.pnlDatos.Location = new System.Drawing.Point(20, 20);
             this.pnlDatos.Name = "pnlDatos";
-            this.pnlDatos.Size = new System.Drawing.Size(480, 310);
+            this.pnlDatos.Size = new System.Drawing.Size(440, 310);
             this.pnlDatos.TabIndex = 0;
             // 
             // lblNombres
@@ -115,7 +115,7 @@
             this.txtNombres.Name = "txtNombres";
             this.txtNombres.PlaceholderText = "Nombres del usuario";
             this.txtNombres.SelectedText = "";
-            this.txtNombres.Size = new System.Drawing.Size(300, 44);
+            this.txtNombres.Size = new System.Drawing.Size(260, 44);
             this.txtNombres.TabIndex = 1;
             // 
             // lblApellidos
@@ -141,7 +141,7 @@
             this.txtApellidos.Name = "txtApellidos";
             this.txtApellidos.PlaceholderText = "Apellidos del usuario";
             this.txtApellidos.SelectedText = "";
-            this.txtApellidos.Size = new System.Drawing.Size(300, 44);
+            this.txtApellidos.Size = new System.Drawing.Size(260, 44);
             this.txtApellidos.TabIndex = 3;
             // 
             // lblNombreUsuario
@@ -167,7 +167,7 @@
             this.txtNombreUsuario.Name = "txtNombreUsuario";
             this.txtNombreUsuario.PlaceholderText = "Nombre para iniciar sesión";
             this.txtNombreUsuario.SelectedText = "";
-            this.txtNombreUsuario.Size = new System.Drawing.Size(300, 44);
+            this.txtNombreUsuario.Size = new System.Drawing.Size(260, 44);
             this.txtNombreUsuario.TabIndex = 5;
             // 
             // lblRol
@@ -194,7 +194,7 @@
             this.cmbRol.ItemHeight = 30;
             this.cmbRol.Location = new System.Drawing.Point(140, 188);
             this.cmbRol.Name = "cmbRol";
-            this.cmbRol.Size = new System.Drawing.Size(300, 36);
+            this.cmbRol.Size = new System.Drawing.Size(260, 36);
             this.cmbRol.TabIndex = 7;
             // 
             // lblEstado
@@ -221,7 +221,7 @@
             this.cmbEstado.ItemHeight = 30;
             this.cmbEstado.Location = new System.Drawing.Point(140, 244);
             this.cmbEstado.Name = "cmbEstado";
-            this.cmbEstado.Size = new System.Drawing.Size(300, 36);
+            this.cmbEstado.Size = new System.Drawing.Size(260, 36);
             this.cmbEstado.TabIndex = 9;
             // 
             // lblEstadoIcono
@@ -229,7 +229,7 @@
             this.lblEstadoIcono.AutoSize = true;
             this.lblEstadoIcono.Font = new System.Drawing.Font("Segoe UI Symbol", 12F, System.Drawing.FontStyle.Bold);
             this.lblEstadoIcono.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
-            this.lblEstadoIcono.Location = new System.Drawing.Point(452, 248);
+            this.lblEstadoIcono.Location = new System.Drawing.Point(404, 248);
             this.lblEstadoIcono.Name = "lblEstadoIcono";
             this.lblEstadoIcono.Size = new System.Drawing.Size(34, 32);
             this.lblEstadoIcono.TabIndex = 10;
@@ -248,9 +248,9 @@
             this.pnlPassword.Controls.Add(this.txtConfirmar);
             this.pnlPassword.Controls.Add(this.lblNotaPassword);
             this.pnlPassword.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.pnlPassword.Location = new System.Drawing.Point(516, 20);
+            this.pnlPassword.Location = new System.Drawing.Point(470, 20);
             this.pnlPassword.Name = "pnlPassword";
-            this.pnlPassword.Size = new System.Drawing.Size(360, 310);
+            this.pnlPassword.Size = new System.Drawing.Size(350, 310);
             this.pnlPassword.TabIndex = 1;
             // 
             // lblTituloPassword
@@ -287,7 +287,7 @@
             this.txtContrasena.Name = "txtContrasena";
             this.txtContrasena.PlaceholderText = "";
             this.txtContrasena.SelectedText = "";
-            this.txtContrasena.Size = new System.Drawing.Size(320, 44);
+            this.txtContrasena.Size = new System.Drawing.Size(310, 44);
             this.txtContrasena.TabIndex = 2;
             this.txtContrasena.UseSystemPasswordChar = true;
             // 
@@ -314,13 +314,14 @@
             this.txtConfirmar.Name = "txtConfirmar";
             this.txtConfirmar.PlaceholderText = "";
             this.txtConfirmar.SelectedText = "";
-            this.txtConfirmar.Size = new System.Drawing.Size(320, 44);
+            this.txtConfirmar.Size = new System.Drawing.Size(310, 44);
             this.txtConfirmar.TabIndex = 4;
             this.txtConfirmar.UseSystemPasswordChar = true;
             // 
             // lblNotaPassword
             // 
             this.lblNotaPassword.AutoSize = true;
+            this.lblNotaPassword.MaximumSize = new System.Drawing.Size(310, 0);
             this.lblNotaPassword.Font = new System.Drawing.Font("Segoe UI", 8.5F);
             this.lblNotaPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
             this.lblNotaPassword.Location = new System.Drawing.Point(20, 246);
@@ -460,8 +461,8 @@
             // 
             // FrmUsuarios
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.ClientSize = new System.Drawing.Size(1100, 720);
             this.Controls.Add(this.pnlContenido);

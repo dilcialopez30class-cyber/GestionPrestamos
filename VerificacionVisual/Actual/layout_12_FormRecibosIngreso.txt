@@ -1,0 +1,6 @@
+PASO=12_FormRecibosIngreso form=1038x720
+        Guna2ComboBox cboTipoPago bounds={X=0,Y=0,Width=244,Height=36} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2ComboBox cboModoAbono bounds={X=0,Y=0,Width=244,Height=36} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2TextBox txtMonto bounds={X=0,Y=0,Width=244,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2DateTimePicker dtpFecha bounds={X=0,Y=0,Width=244,Height=35} fill=- back=Color [White] dock=Fill min={Width=0, Height=0}
+        Guna2TextBox txtPrestamo bounds={X=0,Y=0,Width=328,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}

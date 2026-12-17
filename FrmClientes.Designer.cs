@@ -19,6 +19,7 @@
         {
             this.pnlWorkspace = new System.Windows.Forms.Panel();
             this.pnlMainBody = new System.Windows.Forms.Panel();
+            this.pnlSeparadorLista = new System.Windows.Forms.Panel();
             this.pnlCenterForm = new Guna.UI2.WinForms.Guna2Panel();
             this.pnlSeccionDatosGenerales = new System.Windows.Forms.Panel();
             this.lblTipoDoc = new System.Windows.Forms.Label();
@@ -233,6 +234,7 @@
             // 
             // pnlWorkspace
             // 
+            this.pnlWorkspace.AutoScroll = false;
             this.pnlWorkspace.Controls.Add(this.pnlMainBody);
             this.pnlWorkspace.Controls.Add(this.pnlTopHeader);
             this.pnlWorkspace.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -243,8 +245,11 @@
             // 
             // pnlMainBody
             // 
-            this.pnlMainBody.Controls.Add(this.pnlCenterForm);
+            this.pnlMainBody.AutoScroll = true;
+            this.pnlMainBody.BackColor = System.Drawing.Color.White;
             this.pnlMainBody.Controls.Add(this.pnlLeftLista);
+            this.pnlMainBody.Controls.Add(this.pnlSeparadorLista);
+            this.pnlMainBody.Controls.Add(this.pnlCenterForm);
             this.pnlMainBody.Controls.Add(this.pnlBottomDetalle);
             this.pnlMainBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlMainBody.Location = new System.Drawing.Point(0, 92);
@@ -255,8 +260,8 @@
             // pnlCenterForm
             // 
             this.pnlCenterForm.BackColor = System.Drawing.Color.Transparent;
-            this.pnlCenterForm.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.pnlCenterForm.BorderRadius = 10;
+            this.pnlCenterForm.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(216)))), ((int)(((byte)(226)))), ((int)(((byte)(236)))));
+            this.pnlCenterForm.BorderRadius = 12;
             this.pnlCenterForm.BorderThickness = 1;
             this.pnlCenterForm.Controls.Add(this.pnlSeccionDatosGenerales);
             this.pnlCenterForm.Controls.Add(this.pnlSeccionDireccion);
@@ -265,11 +270,11 @@
             this.pnlCenterForm.Controls.Add(this.pnlSeccionMasInfo);
             this.pnlCenterForm.Controls.Add(this.pnlAccionesCrud);
             this.pnlCenterForm.Controls.Add(this.pnlSubTabs);
-            this.pnlCenterForm.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlCenterForm.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlCenterForm.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.pnlCenterForm.Location = new System.Drawing.Point(304, 0);
+            this.pnlCenterForm.Location = new System.Drawing.Point(0, 0);
             this.pnlCenterForm.Name = "pnlCenterForm";
-            this.pnlCenterForm.Size = new System.Drawing.Size(1119, 716);
+            this.pnlCenterForm.Size = new System.Drawing.Size(1423, 716);
             this.pnlCenterForm.TabIndex = 0;
             // 
             // pnlSeccionDatosGenerales
@@ -2176,18 +2181,17 @@
             // pnlLeftLista
             // 
             this.pnlLeftLista.BackColor = System.Drawing.Color.Transparent;
-            this.pnlLeftLista.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.pnlLeftLista.BorderRadius = 10;
+            this.pnlLeftLista.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(216)))), ((int)(((byte)(226)))), ((int)(((byte)(236)))));
+            this.pnlLeftLista.BorderRadius = 12;
             this.pnlLeftLista.BorderThickness = 1;
             this.pnlLeftLista.Controls.Add(this.dgvClientes);
             this.pnlLeftLista.Controls.Add(this.lblResumenLista);
-            this.pnlLeftLista.Controls.Add(this.txtBuscarLista);
             this.pnlLeftLista.Controls.Add(this.pnlHeaderLista);
-            this.pnlLeftLista.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnlLeftLista.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlLeftLista.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.pnlLeftLista.Location = new System.Drawing.Point(0, 0);
+            this.pnlLeftLista.Location = new System.Drawing.Point(0, 726);
             this.pnlLeftLista.Name = "pnlLeftLista";
-            this.pnlLeftLista.Size = new System.Drawing.Size(304, 716);
+            this.pnlLeftLista.Size = new System.Drawing.Size(1423, 320);
             this.pnlLeftLista.TabIndex = 1;
             // 
             // dgvClientes
@@ -2198,67 +2202,77 @@
             this.dgvClientes.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvClientes.ColumnHeadersHeight = 36;
             this.dgvClientes.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvClientes.Location = new System.Drawing.Point(0, 90);
+            this.dgvClientes.Location = new System.Drawing.Point(0, 56);
             this.dgvClientes.MultiSelect = false;
             this.dgvClientes.Name = "dgvClientes";
             this.dgvClientes.ReadOnly = true;
             this.dgvClientes.RowHeadersVisible = false;
             this.dgvClientes.RowHeadersWidth = 62;
             this.dgvClientes.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvClientes.Size = new System.Drawing.Size(304, 591);
+            this.dgvClientes.Size = new System.Drawing.Size(1423, 234);
             this.dgvClientes.TabIndex = 0;
             this.dgvClientes.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvClientes_CellContentClick);
             // 
             // lblResumenLista
             // 
             this.lblResumenLista.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.lblResumenLista.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblResumenLista.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblResumenLista.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.lblResumenLista.Location = new System.Drawing.Point(0, 681);
+            this.lblResumenLista.Location = new System.Drawing.Point(0, 290);
             this.lblResumenLista.Name = "lblResumenLista";
-            this.lblResumenLista.Padding = new System.Windows.Forms.Padding(9, 0, 9, 0);
-            this.lblResumenLista.Size = new System.Drawing.Size(304, 35);
+            this.lblResumenLista.Padding = new System.Windows.Forms.Padding(12, 0, 12, 0);
+            this.lblResumenLista.Size = new System.Drawing.Size(1423, 30);
             this.lblResumenLista.TabIndex = 1;
             this.lblResumenLista.Text = "Mostrando 0 registros";
             this.lblResumenLista.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // txtBuscarLista
             // 
+            this.txtBuscarLista.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.txtBuscarLista.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.txtBuscarLista.BorderRadius = 6;
+            this.txtBuscarLista.BorderRadius = 8;
             this.txtBuscarLista.Cursor = System.Windows.Forms.Cursors.IBeam;
             this.txtBuscarLista.DefaultText = "";
-            this.txtBuscarLista.Dock = System.Windows.Forms.DockStyle.Top;
             this.txtBuscarLista.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtBuscarLista.Location = new System.Drawing.Point(0, 48);
+            this.txtBuscarLista.Location = new System.Drawing.Point(1047, 8);
             this.txtBuscarLista.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.txtBuscarLista.Name = "txtBuscarLista";
             this.txtBuscarLista.PlaceholderText = "Buscar cliente...";
             this.txtBuscarLista.SelectedText = "";
-            this.txtBuscarLista.Size = new System.Drawing.Size(304, 42);
+            this.txtBuscarLista.Size = new System.Drawing.Size(360, 40);
             this.txtBuscarLista.TabIndex = 2;
             // 
             // pnlHeaderLista
             // 
             this.pnlHeaderLista.BackColor = System.Drawing.Color.Transparent;
             this.pnlHeaderLista.Controls.Add(this.lblTituloLista);
+            this.pnlHeaderLista.Controls.Add(this.txtBuscarLista);
             this.pnlHeaderLista.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlHeaderLista.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
+            this.pnlHeaderLista.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.pnlHeaderLista.Location = new System.Drawing.Point(0, 0);
             this.pnlHeaderLista.Name = "pnlHeaderLista";
-            this.pnlHeaderLista.Size = new System.Drawing.Size(304, 48);
+            this.pnlHeaderLista.Size = new System.Drawing.Size(1423, 56);
             this.pnlHeaderLista.TabIndex = 3;
             // 
             // lblTituloLista
             // 
             this.lblTituloLista.AutoSize = true;
-            this.lblTituloLista.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.lblTituloLista.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.lblTituloLista.Location = new System.Drawing.Point(14, 11);
+            this.lblTituloLista.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblTituloLista.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(94)))), ((int)(((byte)(66)))));
+            this.lblTituloLista.Location = new System.Drawing.Point(16, 14);
             this.lblTituloLista.Name = "lblTituloLista";
-            this.lblTituloLista.Size = new System.Drawing.Size(185, 25);
+            this.lblTituloLista.Size = new System.Drawing.Size(195, 28);
             this.lblTituloLista.TabIndex = 0;
             this.lblTituloLista.Text = "👥  Lista de Clientes";
+            // 
+            // pnlSeparadorLista
+            // 
+            this.pnlSeparadorLista.BackColor = System.Drawing.Color.White;
+            this.pnlSeparadorLista.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlSeparadorLista.Location = new System.Drawing.Point(0, 716);
+            this.pnlSeparadorLista.Name = "pnlSeparadorLista";
+            this.pnlSeparadorLista.Size = new System.Drawing.Size(1423, 10);
+            this.pnlSeparadorLista.TabIndex = 2;
             // 
             // pnlBottomDetalle
             // 
@@ -2272,12 +2286,13 @@
             this.pnlBottomDetalle.Controls.Add(this.btnAgregarDetalle);
             this.pnlBottomDetalle.Controls.Add(this.btnQuitarDetalle);
             this.pnlBottomDetalle.Controls.Add(this.dgvDetalleSecundario);
-            this.pnlBottomDetalle.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlBottomDetalle.Dock = System.Windows.Forms.DockStyle.None;
             this.pnlBottomDetalle.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.pnlBottomDetalle.Location = new System.Drawing.Point(0, 716);
+            this.pnlBottomDetalle.Location = new System.Drawing.Point(0, 0);
             this.pnlBottomDetalle.Name = "pnlBottomDetalle";
-            this.pnlBottomDetalle.Size = new System.Drawing.Size(1423, 242);
+            this.pnlBottomDetalle.Size = new System.Drawing.Size(0, 0);
             this.pnlBottomDetalle.TabIndex = 2;
+            this.pnlBottomDetalle.Visible = false;
             // 
             // btnTabFamiliares
             // 
@@ -2375,7 +2390,7 @@
             this.pnlTopHeader.Controls.Add(this.txtBuscarGlobal);
             this.pnlTopHeader.Controls.Add(this.btnActualizar);
             this.pnlTopHeader.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlTopHeader.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.pnlTopHeader.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(120)))), ((int)(((byte)(85)))));
             this.pnlTopHeader.Location = new System.Drawing.Point(0, 0);
             this.pnlTopHeader.Name = "pnlTopHeader";
             this.pnlTopHeader.Size = new System.Drawing.Size(1423, 92);
@@ -2385,7 +2400,7 @@
             // 
             this.lblTituloHeader.AutoSize = true;
             this.lblTituloHeader.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
-            this.lblTituloHeader.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblTituloHeader.ForeColor = System.Drawing.Color.White;
             this.lblTituloHeader.Location = new System.Drawing.Point(20, 12);
             this.lblTituloHeader.Name = "lblTituloHeader";
             this.lblTituloHeader.Size = new System.Drawing.Size(399, 41);
@@ -2396,7 +2411,7 @@
             // 
             this.lblSubtituloHeader.AutoSize = true;
             this.lblSubtituloHeader.Font = new System.Drawing.Font("Segoe UI", 8.8F);
-            this.lblSubtituloHeader.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblSubtituloHeader.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(221)))), ((int)(((byte)(239)))), ((int)(((byte)(232)))));
             this.lblSubtituloHeader.Location = new System.Drawing.Point(22, 52);
             this.lblSubtituloHeader.Name = "lblSubtituloHeader";
             this.lblSubtituloHeader.Size = new System.Drawing.Size(505, 25);
@@ -2709,14 +2724,14 @@
             // 
             // FrmClientes
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.ClientSize = new System.Drawing.Size(1665, 1050);
             this.Controls.Add(this.pnlWorkspace);
             this.Controls.Add(this.pnlNavSidebar);
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.MinimumSize = new System.Drawing.Size(1280, 800);
+            this.MinimumSize = new System.Drawing.Size(1024, 680);
             this.Name = "FrmClientes";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Mantenimiento de Clientes";
@@ -2795,6 +2810,7 @@
         private System.Windows.Forms.Label lblUsuarioRol;
         private Guna.UI2.WinForms.Guna2Button btnCerrarSesion;
         private System.Windows.Forms.Panel pnlMainBody;
+        private System.Windows.Forms.Panel pnlSeparadorLista;
         private Guna.UI2.WinForms.Guna2Panel pnlTopHeader;
         private System.Windows.Forms.Label lblTituloHeader;
         private System.Windows.Forms.Label lblSubtituloHeader;

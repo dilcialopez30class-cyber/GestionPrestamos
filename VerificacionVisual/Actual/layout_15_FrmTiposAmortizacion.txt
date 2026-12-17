@@ -1,0 +1,5 @@
+PASO=15_FrmTiposAmortizacion form=1038x720
+    Guna2TextBox txtCodigo bounds={X=220,Y=20,Width=360,Height=44} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}
+    Guna2TextBox txtNombre bounds={X=220,Y=76,Width=360,Height=44} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}
+    Guna2TextBox txtDescripcion bounds={X=220,Y=132,Width=360,Height=44} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}
+    Guna2ComboBox cmbEstado bounds={X=750,Y=22,Width=230,Height=36} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}

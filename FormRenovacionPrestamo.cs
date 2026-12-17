@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Windows.Forms;
 using Microsoft.Data.SqlClient;
@@ -17,11 +17,13 @@ namespace GestionPrestamos
         public FormRenovacionPrestamo()
         {
             InitializeComponent();
+            ConfigurarDiseno();
             _dtPrevios = new DataTable();
             _dtPrevios.Columns.Add("idPrestamo", typeof(int));
             _dtPrevios.Columns.Add("numeroPrestamo", typeof(string));
             _dtPrevios.Columns.Add("saldoSeleccionado", typeof(decimal));
             dgvPrevios.DataSource = _dtPrevios;
+            ConfigurarColumnasPrevios();
 
             this.Load += (s, e) =>
             {
@@ -33,6 +35,96 @@ namespace GestionPrestamos
             btnAgregarPrestamo.Click += BtnAgregarPrestamo_Click;
             btnCalcular.Click += BtnCalcular_Click;
             btnGuardarRenovacion.Click += BtnGuardarRenovacion_Click;
+        }
+
+        private void ConfigurarDiseno()
+        {
+            pnlTop.Dock = DockStyle.Top;
+            pnlTop.Height = 68;
+            pnlTop.BorderRadius = 14;
+            grpCliente.Dock = DockStyle.Top;
+            grpCliente.Height = 108;
+            grpPrevios.Dock = DockStyle.Fill;
+
+            UiFormulario.Organizar(grpCliente,
+                new[]
+                {
+                    new Control[] { lblCliente, txtCliente },
+                    new Control[] { btnBuscarCliente }
+                });
+
+            var accionesPrevios = new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = 52,
+                BackColor = System.Drawing.Color.White,
+                Padding = new System.Windows.Forms.Padding(8)
+            };
+            btnAgregarPrestamo.Dock = DockStyle.Right;
+            btnAgregarPrestamo.Width = 180;
+            btnAgregarPrestamo.Height = 38;
+            accionesPrevios.Controls.Add(btnAgregarPrestamo);
+            dgvPrevios.Dock = DockStyle.Fill;
+            grpPrevios.Controls.Add(accionesPrevios);
+            grpPrevios.Controls.SetChildIndex(dgvPrevios, 0);
+            grpPrevios.Controls.SetChildIndex(accionesPrevios, 1);
+
+            var grpCalculo = new UiCardPanel
+            {
+                Text = "Cálculo de la renovación",
+                Dock = DockStyle.Bottom,
+                Height = 216,
+                BackColor = System.Drawing.Color.White,
+                ForeColor = UiTheme.VerdeOscuro,
+                Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold)
+            };
+            Controls.Add(grpCalculo);
+
+            UiFormulario.Organizar(grpCalculo,
+                new[]
+                {
+                    new Control[] { lblModalidad, cboModalidad },
+                    new Control[] { lblFechaCorte, dtpFechaCorte },
+                    new Control[] { lblTotalSaldos, txtTotalSaldos }
+                },
+                new[]
+                {
+                    new Control[] { lblNuevoMonto, txtNuevoMonto },
+                    new Control[] { lblDescuento, txtDescuento },
+                    new Control[] { lblDesembolsoFinal, txtDesembolsoFinal }
+                },
+                new[]
+                {
+                    new Control[0],
+                    new Control[] { btnCalcular },
+                    new Control[] { btnGuardarRenovacion }
+                });
+
+            Controls.SetChildIndex(grpPrevios, 0);
+            Controls.SetChildIndex(grpCalculo, 1);
+            Controls.SetChildIndex(grpCliente, 2);
+            Controls.SetChildIndex(pnlTop, 3);
+        }
+
+        private void ConfigurarColumnasPrevios()
+        {
+            dgvPrevios.AutoGenerateColumns = true;
+            if (dgvPrevios.Columns.Contains("idPrestamo"))
+            {
+                dgvPrevios.Columns["idPrestamo"].HeaderText = "ID";
+                dgvPrevios.Columns["idPrestamo"].FillWeight = 25F;
+            }
+            if (dgvPrevios.Columns.Contains("numeroPrestamo"))
+            {
+                dgvPrevios.Columns["numeroPrestamo"].HeaderText = "N° Préstamo";
+                dgvPrevios.Columns["numeroPrestamo"].FillWeight = 50F;
+            }
+            if (dgvPrevios.Columns.Contains("saldoSeleccionado"))
+            {
+                dgvPrevios.Columns["saldoSeleccionado"].HeaderText = "Saldo seleccionado";
+                dgvPrevios.Columns["saldoSeleccionado"].FillWeight = 60F;
+                dgvPrevios.Columns["saldoSeleccionado"].DefaultCellStyle.Format = "N2";
+            }
         }
 
         private void BtnBuscarCliente_Click(object sender, EventArgs e)
@@ -145,28 +237,35 @@ namespace GestionPrestamos
             try
             {
                 decimal totalSaldos = 0m;
+                decimal gastoNoFinanciado = 0m;
                 using (var cn = new SqlConnection(_cs))
                 {
                     cn.Open();
+                    bool primero = true;
                     foreach (DataRow r in _dtPrevios.Rows)
                     {
                         int idp = Convert.ToInt32(r["idPrestamo"]);
                         decimal saldo = RenovacionService.CalcularSaldoPrevio(cn, idp, _idCliente, modalidad, fechaCorte);
                         r["saldoSeleccionado"] = saldo;
                         totalSaldos += saldo;
+                        if (primero)
+                        {
+                            gastoNoFinanciado = RenovacionService.ObtenerGastoNoFinanciado(cn, idp);
+                            primero = false;
+                        }
                     }
                 }
 
-                totalSaldos = Math.Round(totalSaldos, 2);
-                decimal neto = Math.Round(totalSaldos - descuento, 2);
+                totalSaldos = AmortizacionService.Redondear(totalSaldos);
+                decimal neto = AmortizacionService.Redondear(totalSaldos - descuento);
                 if (neto < 0m) neto = 0m;
 
                 txtTotalSaldos.Text = totalSaldos.ToString("N2");
-                decimal desembolso = Math.Round(nuevoMonto - neto, 2);
+                decimal desembolso = AmortizacionService.Redondear(nuevoMonto - neto - gastoNoFinanciado);
                 txtDesembolsoFinal.Text = desembolso.ToString("N2");
 
-                if (nuevoMonto < neto)
-                    MessageBox.Show("El monto nuevo es menor que el saldo neto a cancelar. Ajuste el monto o el descuento.",
+                if (nuevoMonto < totalSaldos + gastoNoFinanciado)
+                    MessageBox.Show("El monto nuevo debe cubrir el saldo bruto seleccionado y el gasto no financiado. Ajuste el monto o el descuento.",
                         "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 else
                     MessageBox.Show("Saldos calculados. Desembolso final: " + desembolso.ToString("N2"),

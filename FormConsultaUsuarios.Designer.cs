@@ -21,8 +21,8 @@ namespace GestionPrestamos
             this.lblTitulo = new System.Windows.Forms.Label();
             this.pnlFiltrosCard = new Guna.UI2.WinForms.Guna2Panel();
             this.lblFiltro = new System.Windows.Forms.Label();
-            this.txtFiltro = new System.Windows.Forms.TextBox();
-            this.btnBuscar = new System.Windows.Forms.Button();
+            this.txtFiltro = new Guna.UI2.WinForms.Guna2TextBox();
+            this.btnBuscar = new Guna.UI2.WinForms.Guna2Button();
             this.dgv = new System.Windows.Forms.DataGridView();
             this.pnlTop.SuspendLayout();
             this.pnlFiltrosCard.SuspendLayout();
@@ -83,11 +83,17 @@ namespace GestionPrestamos
             //
             this.txtFiltro.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtFiltro.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtFiltro.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
+            this.txtFiltro.BorderRadius = 8;
+            this.txtFiltro.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txtFiltro.DefaultText = "";
             this.txtFiltro.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtFiltro.Location = new System.Drawing.Point(18, 42);
+            this.txtFiltro.Location = new System.Drawing.Point(18, 36);
+            this.txtFiltro.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.txtFiltro.Name = "txtFiltro";
-            this.txtFiltro.Size = new System.Drawing.Size(836, 30);
+            this.txtFiltro.PlaceholderText = "";
+            this.txtFiltro.SelectedText = "";
+            this.txtFiltro.Size = new System.Drawing.Size(836, 40);
             this.txtFiltro.TabIndex = 1;
             //
             // btnBuscar
@@ -95,8 +101,6 @@ namespace GestionPrestamos
             this.btnBuscar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnBuscar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
             this.btnBuscar.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnBuscar.FlatAppearance.BorderSize = 0;
-            this.btnBuscar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBuscar.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnBuscar.ForeColor = System.Drawing.Color.White;
             this.btnBuscar.Location = new System.Drawing.Point(886, 34);
@@ -104,7 +108,6 @@ namespace GestionPrestamos
             this.btnBuscar.Size = new System.Drawing.Size(160, 44);
             this.btnBuscar.TabIndex = 2;
             this.btnBuscar.Text = "Buscar";
-            this.btnBuscar.UseVisualStyleBackColor = false;
             //
             // dgv
             //
@@ -143,8 +146,8 @@ namespace GestionPrestamos
             //
             // FormConsultaUsuarios
             //
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.ClientSize = new System.Drawing.Size(1100, 700);
             this.Controls.Add(this.dgv);
@@ -169,8 +172,8 @@ namespace GestionPrestamos
         private System.Windows.Forms.Label lblTitulo;
         private Guna.UI2.WinForms.Guna2Panel pnlFiltrosCard;
         private System.Windows.Forms.Label lblFiltro;
-        private System.Windows.Forms.TextBox txtFiltro;
-        private System.Windows.Forms.Button btnBuscar;
+        private Guna.UI2.WinForms.Guna2TextBox txtFiltro;
+        private Guna.UI2.WinForms.Guna2Button btnBuscar;
         private System.Windows.Forms.DataGridView dgv;
     }
 }

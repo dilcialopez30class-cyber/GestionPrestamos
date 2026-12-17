@@ -21,13 +21,13 @@ namespace GestionPrestamos
             this.lblTitulo = new System.Windows.Forms.Label();
             this.pnlFiltrosCard = new Guna.UI2.WinForms.Guna2Panel();
             this.lblFiltro = new System.Windows.Forms.Label();
-            this.txtFiltro = new System.Windows.Forms.TextBox();
-            this.btnBuscar = new System.Windows.Forms.Button();
-            this.btnImprimir80 = new System.Windows.Forms.Button();
-            this.btnImprimirA4 = new System.Windows.Forms.Button();
-            this.btnPdf = new System.Windows.Forms.Button();
-            this.btnCorreo = new System.Windows.Forms.Button();
-            this.btnCompartir = new System.Windows.Forms.Button();
+            this.txtFiltro = new Guna.UI2.WinForms.Guna2TextBox();
+            this.btnBuscar = new Guna.UI2.WinForms.Guna2Button();
+            this.btnImprimir80 = new Guna.UI2.WinForms.Guna2Button();
+            this.btnImprimirA4 = new Guna.UI2.WinForms.Guna2Button();
+            this.btnPdf = new Guna.UI2.WinForms.Guna2Button();
+            this.btnCorreo = new Guna.UI2.WinForms.Guna2Button();
+            this.btnCompartir = new Guna.UI2.WinForms.Guna2Button();
             this.dgv = new System.Windows.Forms.DataGridView();
             this.pnlTop.SuspendLayout();
             this.pnlFiltrosCard.SuspendLayout();
@@ -88,11 +88,17 @@ namespace GestionPrestamos
             //
             this.txtFiltro.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtFiltro.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtFiltro.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
+            this.txtFiltro.BorderRadius = 8;
+            this.txtFiltro.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txtFiltro.DefaultText = "";
             this.txtFiltro.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtFiltro.Location = new System.Drawing.Point(18, 42);
+            this.txtFiltro.Location = new System.Drawing.Point(18, 36);
+            this.txtFiltro.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.txtFiltro.Name = "txtFiltro";
-            this.txtFiltro.Size = new System.Drawing.Size(836, 30);
+            this.txtFiltro.PlaceholderText = "";
+            this.txtFiltro.SelectedText = "";
+            this.txtFiltro.Size = new System.Drawing.Size(836, 40);
             this.txtFiltro.TabIndex = 1;
             //
             // btnBuscar
@@ -100,8 +106,6 @@ namespace GestionPrestamos
             this.btnBuscar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnBuscar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
             this.btnBuscar.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnBuscar.FlatAppearance.BorderSize = 0;
-            this.btnBuscar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBuscar.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnBuscar.ForeColor = System.Drawing.Color.White;
             this.btnBuscar.Location = new System.Drawing.Point(886, 34);
@@ -109,7 +113,6 @@ namespace GestionPrestamos
             this.btnBuscar.Size = new System.Drawing.Size(160, 44);
             this.btnBuscar.TabIndex = 2;
             this.btnBuscar.Text = "Buscar";
-            this.btnBuscar.UseVisualStyleBackColor = false;
             //
             // dgv
             //
@@ -151,8 +154,6 @@ namespace GestionPrestamos
             this.btnImprimir80.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnImprimir80.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
             this.btnImprimir80.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnImprimir80.FlatAppearance.BorderSize = 0;
-            this.btnImprimir80.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnImprimir80.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnImprimir80.ForeColor = System.Drawing.Color.White;
             this.btnImprimir80.Location = new System.Drawing.Point(18, 626);
@@ -160,15 +161,12 @@ namespace GestionPrestamos
             this.btnImprimir80.Size = new System.Drawing.Size(180, 40);
             this.btnImprimir80.TabIndex = 4;
             this.btnImprimir80.Text = "Imprimir 80 mm";
-            this.btnImprimir80.UseVisualStyleBackColor = false;
             //
             // btnImprimirA4
             //
             this.btnImprimirA4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnImprimirA4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
             this.btnImprimirA4.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnImprimirA4.FlatAppearance.BorderSize = 0;
-            this.btnImprimirA4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnImprimirA4.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnImprimirA4.ForeColor = System.Drawing.Color.White;
             this.btnImprimirA4.Location = new System.Drawing.Point(210, 626);
@@ -176,15 +174,12 @@ namespace GestionPrestamos
             this.btnImprimirA4.Size = new System.Drawing.Size(180, 40);
             this.btnImprimirA4.TabIndex = 5;
             this.btnImprimirA4.Text = "Imprimir A4";
-            this.btnImprimirA4.UseVisualStyleBackColor = false;
             //
             // btnPdf
             //
             this.btnPdf.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnPdf.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
             this.btnPdf.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnPdf.FlatAppearance.BorderSize = 0;
-            this.btnPdf.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPdf.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnPdf.ForeColor = System.Drawing.Color.White;
             this.btnPdf.Location = new System.Drawing.Point(402, 626);
@@ -192,15 +187,12 @@ namespace GestionPrestamos
             this.btnPdf.Size = new System.Drawing.Size(180, 40);
             this.btnPdf.TabIndex = 6;
             this.btnPdf.Text = "Guardar PDF";
-            this.btnPdf.UseVisualStyleBackColor = false;
             //
             // btnCorreo
             //
             this.btnCorreo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnCorreo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
             this.btnCorreo.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnCorreo.FlatAppearance.BorderSize = 0;
-            this.btnCorreo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCorreo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnCorreo.ForeColor = System.Drawing.Color.White;
             this.btnCorreo.Location = new System.Drawing.Point(594, 626);
@@ -208,15 +200,12 @@ namespace GestionPrestamos
             this.btnCorreo.Size = new System.Drawing.Size(180, 40);
             this.btnCorreo.TabIndex = 7;
             this.btnCorreo.Text = "Enviar por correo";
-            this.btnCorreo.UseVisualStyleBackColor = false;
             //
             // btnCompartir
             //
             this.btnCompartir.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnCompartir.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
             this.btnCompartir.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnCompartir.FlatAppearance.BorderSize = 0;
-            this.btnCompartir.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCompartir.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnCompartir.ForeColor = System.Drawing.Color.White;
             this.btnCompartir.Location = new System.Drawing.Point(786, 626);
@@ -224,12 +213,11 @@ namespace GestionPrestamos
             this.btnCompartir.Size = new System.Drawing.Size(296, 40);
             this.btnCompartir.TabIndex = 8;
             this.btnCompartir.Text = "Compartir / guardar copia";
-            this.btnCompartir.UseVisualStyleBackColor = false;
             //
             // FormConsultaRecibos
             //
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.ClientSize = new System.Drawing.Size(1100, 700);
             this.Controls.Add(this.dgv);
@@ -259,13 +247,13 @@ namespace GestionPrestamos
         private System.Windows.Forms.Label lblTitulo;
         private Guna.UI2.WinForms.Guna2Panel pnlFiltrosCard;
         private System.Windows.Forms.Label lblFiltro;
-        private System.Windows.Forms.TextBox txtFiltro;
-        private System.Windows.Forms.Button btnBuscar;
-        private System.Windows.Forms.Button btnImprimir80;
-        private System.Windows.Forms.Button btnImprimirA4;
-        private System.Windows.Forms.Button btnPdf;
-        private System.Windows.Forms.Button btnCorreo;
-        private System.Windows.Forms.Button btnCompartir;
+        private Guna.UI2.WinForms.Guna2TextBox txtFiltro;
+        private Guna.UI2.WinForms.Guna2Button btnBuscar;
+        private Guna.UI2.WinForms.Guna2Button btnImprimir80;
+        private Guna.UI2.WinForms.Guna2Button btnImprimirA4;
+        private Guna.UI2.WinForms.Guna2Button btnPdf;
+        private Guna.UI2.WinForms.Guna2Button btnCorreo;
+        private Guna.UI2.WinForms.Guna2Button btnCompartir;
         private System.Windows.Forms.DataGridView dgv;
     }
 }

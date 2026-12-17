@@ -1,4 +1,4 @@
-﻿namespace GestionPrestamos
+namespace GestionPrestamos
 {
     partial class FormConsultasCliente
     {
@@ -20,8 +20,8 @@
             this.lblTitulo = new System.Windows.Forms.Label();
             this.btnBuscar = new Guna.UI2.WinForms.Guna2Button();
             this.btnLimpiar = new Guna.UI2.WinForms.Guna2Button();
-            this.textNombre = new System.Windows.Forms.TextBox();
-            this.textDocumento = new System.Windows.Forms.TextBox();
+            this.textNombre = new Guna.UI2.WinForms.Guna2TextBox();
+            this.textDocumento = new Guna.UI2.WinForms.Guna2TextBox();
             this.btnVolver = new Guna.UI2.WinForms.Guna2Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.dgvClientes = new System.Windows.Forms.DataGridView();
@@ -106,11 +106,17 @@
             //
             // textNombre
             //
-            this.textNombre.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.textNombre.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
+            this.textNombre.BorderRadius = 8;
+            this.textNombre.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.textNombre.DefaultText = "";
             this.textNombre.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.textNombre.Location = new System.Drawing.Point(18, 40);
+            this.textNombre.Location = new System.Drawing.Point(18, 36);
+            this.textNombre.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.textNombre.Name = "textNombre";
-            this.textNombre.Size = new System.Drawing.Size(310, 30);
+            this.textNombre.PlaceholderText = "";
+            this.textNombre.SelectedText = "";
+            this.textNombre.Size = new System.Drawing.Size(310, 40);
             this.textNombre.TabIndex = 1;
             //
             // label2
@@ -127,11 +133,17 @@
             //
             // textDocumento
             //
-            this.textDocumento.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.textDocumento.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
+            this.textDocumento.BorderRadius = 8;
+            this.textDocumento.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.textDocumento.DefaultText = "";
             this.textDocumento.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.textDocumento.Location = new System.Drawing.Point(348, 40);
+            this.textDocumento.Location = new System.Drawing.Point(348, 36);
+            this.textDocumento.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.textDocumento.Name = "textDocumento";
-            this.textDocumento.Size = new System.Drawing.Size(270, 30);
+            this.textDocumento.PlaceholderText = "";
+            this.textDocumento.SelectedText = "";
+            this.textDocumento.Size = new System.Drawing.Size(270, 40);
             this.textDocumento.TabIndex = 3;
             //
             // btnBuscar
@@ -223,8 +235,8 @@
             //
             // FormConsultasCliente
             //
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.ClientSize = new System.Drawing.Size(1100, 700);
             this.Controls.Add(this.panel1);
@@ -247,8 +259,8 @@
         private System.Windows.Forms.Label lblTitulo;
         private Guna.UI2.WinForms.Guna2Button btnBuscar;
         private Guna.UI2.WinForms.Guna2Button btnLimpiar;
-        private System.Windows.Forms.TextBox textNombre;
-        private System.Windows.Forms.TextBox textDocumento;
+        private Guna.UI2.WinForms.Guna2TextBox textNombre;
+        private Guna.UI2.WinForms.Guna2TextBox textDocumento;
         private Guna.UI2.WinForms.Guna2Button btnVolver;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel panel2;

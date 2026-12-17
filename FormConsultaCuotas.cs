@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Windows.Forms;
 using Microsoft.Data.SqlClient;
@@ -37,11 +37,33 @@ namespace GestionPrestamos
                 { "estado", "Estado" }
             };
 
+            // Reparto del ancho disponible: las columnas de texto largo reciben
+            // más peso para que los valores no aparezcan recortados.
+            var anchos = new System.Collections.Generic.Dictionary<string, int>
+            {
+                { "IdCuota", 45 },
+                { "Prestamo", 145 },
+                { "NoCuota", 60 },
+                { "FechaPago", 90 },
+                { "capital", 90 },
+                { "interes", 80 },
+                { "seguro", 80 },
+                { "moraAcumulada", 70 },
+                { "valorCuota", 95 },
+                { "capitalPagado", 85 },
+                { "balance", 85 },
+                { "estado", 90 }
+            };
+
             foreach (DataGridViewColumn columna in dgv.Columns)
             {
                 string titulo;
                 if (titulos.TryGetValue(columna.Name, out titulo))
                     columna.HeaderText = titulo;
+
+                int peso;
+                if (anchos.TryGetValue(columna.Name, out peso))
+                    columna.FillWeight = peso;
             }
         }
 

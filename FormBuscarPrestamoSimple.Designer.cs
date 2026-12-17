@@ -16,10 +16,10 @@ namespace GestionPrestamos
         private void InitializeComponent()
         {
             this.lblFiltro = new System.Windows.Forms.Label();
-            this.txtFiltro = new System.Windows.Forms.TextBox();
-            this.btnBuscar = new System.Windows.Forms.Button();
+            this.txtFiltro = new Guna.UI2.WinForms.Guna2TextBox();
+            this.btnBuscar = new Guna.UI2.WinForms.Guna2Button();
             this.dgv = new System.Windows.Forms.DataGridView();
-            this.btnSeleccionar = new System.Windows.Forms.Button();
+            this.btnSeleccionar = new Guna.UI2.WinForms.Guna2Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgv)).BeginInit();
             this.SuspendLayout();
             this.lblFiltro.AutoSize = true;
@@ -30,7 +30,6 @@ namespace GestionPrestamos
             this.btnBuscar.Location = new System.Drawing.Point(340, 11);
             this.btnBuscar.Size = new System.Drawing.Size(80, 25);
             this.btnBuscar.Text = "Buscar";
-            this.btnBuscar.UseVisualStyleBackColor = true;
             this.dgv.AllowUserToAddRows = false;
             this.dgv.AllowUserToDeleteRows = false;
             this.dgv.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
@@ -43,9 +42,8 @@ namespace GestionPrestamos
             this.btnSeleccionar.Location = new System.Drawing.Point(572, 375);
             this.btnSeleccionar.Size = new System.Drawing.Size(100, 30);
             this.btnSeleccionar.Text = "Seleccionar";
-            this.btnSeleccionar.UseVisualStyleBackColor = true;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(684, 421);
             this.Controls.Add(this.lblFiltro);
             this.Controls.Add(this.txtFiltro);
@@ -61,9 +59,9 @@ namespace GestionPrestamos
         }
 
         private System.Windows.Forms.Label lblFiltro;
-        private System.Windows.Forms.TextBox txtFiltro;
-        private System.Windows.Forms.Button btnBuscar;
+        private Guna.UI2.WinForms.Guna2TextBox txtFiltro;
+        private Guna.UI2.WinForms.Guna2Button btnBuscar;
         private System.Windows.Forms.DataGridView dgv;
-        private System.Windows.Forms.Button btnSeleccionar;
+        private Guna.UI2.WinForms.Guna2Button btnSeleccionar;
     }
 }

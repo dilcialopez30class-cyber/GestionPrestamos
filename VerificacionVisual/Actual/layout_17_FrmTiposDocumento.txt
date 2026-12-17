@@ -1,0 +1,7 @@
+PASO=17_FrmTiposDocumento form=1038x720
+    Guna2TextBox txtCodigo bounds={X=262,Y=22,Width=360,Height=44} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}
+    Guna2TextBox txtNombre bounds={X=262,Y=76,Width=360,Height=44} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}
+    Guna2TextBox txtLongitudMinima bounds={X=262,Y=132,Width=360,Height=44} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}
+    Guna2TextBox txtLongitudMaxima bounds={X=262,Y=188,Width=360,Height=44} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}
+    Guna2TextBox txtMascara bounds={X=262,Y=244,Width=360,Height=44} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}
+    Guna2ComboBox cmbEstado bounds={X=750,Y=18,Width=230,Height=36} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}

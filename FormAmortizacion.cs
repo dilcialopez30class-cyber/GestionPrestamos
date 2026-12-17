@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Drawing;
 using System.Globalization;
@@ -15,10 +15,56 @@ namespace GestionPrestamos
         public FormAmortizacion()
         {
             InitializeComponent();
+            ConfigurarDiseno();
             this.Load += FormAmortizacion_Load;
             btnCalcular.Click += (s, e) => Calcular();
             btnLimpiar.Click += (s, e) => Limpiar();
             ConfigurarGrid();
+        }
+
+        private void ConfigurarDiseno()
+        {
+            pnlTop.Height = 68;
+            pnlTop.BorderRadius = 14;
+            pnlParametros.Height = 306;
+            pnlParametros.BorderRadius = 12;
+            pnlParametros.BorderThickness = 1;
+            pnlParametros.BorderColor = UiTheme.Borde;
+            pnlParametros.FillColor = UiTheme.Blanco;
+            pnlResumen.Height = 52;
+
+            UiFormulario.Organizar(pnlParametros,
+                new[]
+                {
+                    new Control[] { lblMonto, numMonto },
+                    new Control[] { lblTasa, numTasa },
+                    new Control[] { lblPlazo, numPlazo }
+                },
+                new[]
+                {
+                    new Control[] { lblTipoPlazo, cboTipoPlazo },
+                    new Control[] { lblTipoAmortizacion, cboTipoAmortizacion },
+                    new Control[] { lblApertura, dtpApertura }
+                },
+                new[]
+                {
+                    new Control[] { lblSeguro, numSeguro },
+                    new Control[] { lblGastoCierre, numGastoCierre },
+                    new Control[] { chkSabado },
+                    new Control[] { chkDomingo }
+                },
+                new[]
+                {
+                    new Control[] { chkSeguroRepartido },
+                    new Control[] { chkGastoFinanciado },
+                    new Control[] { btnCalcular },
+                    new Control[] { btnLimpiar }
+                });
+
+            Controls.SetChildIndex(dgvCuotas, 0);
+            Controls.SetChildIndex(pnlResumen, 1);
+            Controls.SetChildIndex(pnlParametros, 2);
+            Controls.SetChildIndex(pnlTop, 3);
         }
 
         private void FormAmortizacion_Load(object sender, EventArgs e)

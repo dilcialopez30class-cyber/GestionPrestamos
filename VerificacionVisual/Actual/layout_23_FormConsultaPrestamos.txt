@@ -1,0 +1,3 @@
+PASO=23_FormConsultaPrestamos form=1038x720
+    Guna2TextBox txtCliente bounds={X=18,Y=36,Width=470,Height=40} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}
+    Guna2ComboBox cmbEstado bounds={X=508,Y=38,Width=220,Height=36} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}

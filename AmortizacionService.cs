@@ -25,6 +25,7 @@ namespace GestionPrestamos
         public decimal ValorCuota { get; set; }
         public decimal CapitalPagado { get; set; }
         public decimal Balance { get; set; }
+        public int CuotasRestantes { get; set; }
         public string Estado { get; set; } = "Pendiente";
     }
 
@@ -73,6 +74,7 @@ namespace GestionPrestamos
             public decimal CapitalPend;
             public decimal InteresPend;
             public decimal SeguroPend;
+            public decimal GastoCierrePend;
         }
 
         /// <summary>
@@ -87,13 +89,20 @@ namespace GestionPrestamos
         /// </summary>
         public static void GenerarMoraPendiente(SqlConnection cn, SqlTransaction tx, int idPrestamo)
         {
+            GenerarMoraPendiente(cn, tx, idPrestamo, DateTime.Today);
+        }
+
+        public static void GenerarMoraPendiente(SqlConnection cn, SqlTransaction tx, int idPrestamo,
+            DateTime fechaCalculo)
+        {
+            if (tx == null) throw new InvalidOperationException("La generación de mora requiere una transacción activa.");
             string tipoMora = null;
             decimal valorMora = 0m;
             int diasPeriodo = 30;
 
             using (var cmdP = new SqlCommand(@"
 SELECT p.tipoMora, ISNULL(p.valorMora,0) AS valorMora, ISNULL(t.dias,30) AS dias
-FROM Prestamo p
+FROM Prestamo p WITH (UPDLOCK, HOLDLOCK)
 LEFT JOIN TiposPlazo t ON t.idTipoPLAZO = p.idTipoPlazo
 WHERE p.idPrestamo=@id", cn, tx))
             {
@@ -110,7 +119,7 @@ WHERE p.idPrestamo=@id", cn, tx))
             if (string.IsNullOrEmpty(tipoMora) || valorMora <= 0m) return;
             if (diasPeriodo <= 0) diasPeriodo = 30;
 
-            DateTime hoy = DateTime.Today;
+            DateTime hoy = fechaCalculo.Date;
             var lista = new List<MoraCuota>();
 
             using (var cmdSel = new SqlCommand(@"
@@ -118,8 +127,9 @@ SELECT idCuota, fechaPago, ISNULL(moraPeriodos,0) AS moraPeriodos,
        ISNULL(moraAcumulada,0) AS moraAcumulada,
        (ISNULL(capital,0) - ISNULL(capitalPagado,0)) AS capPend,
        (ISNULL(interes,0) - ISNULL(interesPagado,0)) AS intPend,
-       (ISNULL(seguro,0)  - ISNULL(seguroPagado,0))  AS segPend
-FROM PrestamosCuotas
+       (ISNULL(seguro,0)  - ISNULL(seguroPagado,0))  AS segPend,
+       (ISNULL(gastoCierre,0) - ISNULL(gastoCierrePagado,0)) AS gastoPend
+FROM PrestamosCuotas WITH (UPDLOCK, HOLDLOCK)
 WHERE idPrestamo=@id
   AND estado NOT IN ('Pagada','Cancelada')
   AND fechaPago < @hoy", cn, tx))
@@ -138,7 +148,8 @@ WHERE idPrestamo=@id
                             MoraAcumulada = Convert.ToDecimal(rd["moraAcumulada"]),
                             CapitalPend = Convert.ToDecimal(rd["capPend"]),
                             InteresPend = Convert.ToDecimal(rd["intPend"]),
-                            SeguroPend = Convert.ToDecimal(rd["segPend"])
+                            SeguroPend = Convert.ToDecimal(rd["segPend"]),
+                            GastoCierrePend = Convert.ToDecimal(rd["gastoPend"])
                         });
                     }
                 }
@@ -163,7 +174,7 @@ WHERE idPrestamo=@id
                 decimal baseMora;
                 if (tipoMora == "porcentaje" || tipoMora == "%")
                 {
-                    decimal pendiente = c.CapitalPend + c.InteresPend + c.SeguroPend;
+                    decimal pendiente = c.CapitalPend + c.InteresPend + c.SeguroPend + c.GastoCierrePend;
                     if (pendiente < 0m) pendiente = 0m;
                     baseMora = Redondear(pendiente * (valorMora / 100m));
                 }
@@ -217,6 +228,12 @@ WHERE idCuota=@idc", cn, tx))
             if (p.Plazo <= 0) throw new ArgumentException("El plazo debe ser mayor que cero.");
             if (p.DiasPeriodo <= 0) throw new ArgumentException("El tipo de plazo no tiene días definidos.");
             if (p.TasaMensual < 0) throw new ArgumentException("La tasa no puede ser negativa.");
+            if (p.MontoSeguro < 0) throw new ArgumentException("El seguro no puede ser negativo.");
+            if (p.GastoCierre < 0) throw new ArgumentException("El gasto de cierre no puede ser negativo.");
+            if (!p.GastoCierreFinanciado && p.GastoCierre > p.Monto)
+                throw new ArgumentException("El gasto de cierre no financiado no puede superar el monto del préstamo.");
+            if (p.FechaPrimerPago.Date < p.FechaApertura.Date)
+                throw new ArgumentException("La fecha del primer pago no puede ser anterior a la apertura.");
 
             int n = p.Plazo;
             decimal monto = Redondear(p.Monto);
@@ -230,13 +247,10 @@ WHERE idCuota=@idc", cn, tx))
 
             decimal cuotaFija = p.Tipo == TipoAmortizacion.SaldoInsoluto ? CuotaFija(monto, r, n) : 0m;
 
-            // Saldo fijo: al abrir solo se genera la primera cuota
-            int cantidad = p.Tipo == TipoAmortizacion.SaldoFijo ? 1 : n;
-
             var resultado = new ResultadoAmortizacion();
             decimal balance = monto;
 
-            for (int i = 0; i < cantidad; i++)
+            for (int i = 0; i < n; i++)
             {
                 bool ultima = i == n - 1;
                 decimal interes;
@@ -253,12 +267,12 @@ WHERE idCuota=@idc", cn, tx))
                     case TipoAmortizacion.SaldoInsoluto:
                         // interés sobre el capital pendiente, cuota total constante
                         interes = Redondear(balance * r);
-                        capital = ultima ? balance : Math.Min(Math.Max(cuotaFija - interes, 0m), balance);
+                        capital = ultima ? balance : Redondear(Math.Min(Math.Max(cuotaFija - interes, 0m), balance));
                         break;
 
-                    default: // SaldoFijo
+                    default: // SaldoFijo: capital fijo, interés sobre saldo
                         interes = Redondear(balance * r);
-                        capital = Math.Min(Redondear(monto / n), balance);
+                        capital = ultima ? balance : Math.Min(Redondear(monto / n), balance);
                         break;
                 }
 
@@ -276,6 +290,7 @@ WHERE idCuota=@idc", cn, tx))
                     ValorCuota = capital + interes + seguros[i] + gastos[i],
                     CapitalPagado = 0m,
                     Balance = balance,
+                    CuotasRestantes = n - i - 1,
                     Estado = "Pendiente"
                 });
             }
@@ -287,8 +302,8 @@ WHERE idCuota=@idc", cn, tx))
             resultado.ValorCuota = resultado.Cuotas[0].ValorCuota;
             resultado.FechaPrimerPago = resultado.Cuotas[0].FechaPago;
 
-            // Con saldo absoluto e insoluto el balance final debe ser exactamente cero
-            if (p.Tipo != TipoAmortizacion.SaldoFijo && resultado.Cuotas[resultado.Cuotas.Count - 1].Balance != 0m)
+            // El balance final debe ser exactamente cero en todos los tipos
+            if (resultado.Cuotas[resultado.Cuotas.Count - 1].Balance != 0m)
                 throw new InvalidOperationException("El balance final de la amortización no quedó en cero.");
 
             return resultado;
@@ -332,7 +347,7 @@ WHERE idCuota=@idc", cn, tx))
 
                     case TipoAmortizacion.SaldoInsoluto:
                         interes = Redondear(saldo * r);
-                        cap = ultima ? saldo : Math.Min(Math.Max(cuotaFija - interes, 0m), saldo);
+                        cap = ultima ? saldo : Redondear(Math.Min(Math.Max(cuotaFija - interes, 0m), saldo));
                         break;
 
                     default: // SaldoFijo: capital fijo, interés sobre saldo
@@ -356,7 +371,8 @@ WHERE idCuota=@idc", cn, tx))
                     MoraAcumulada = 0m,
                     ValorCuota = Redondear(cap + interes + seguros[i] + gastos[i]),
                     CapitalPagado = 0m,
-                    Balance = Redondear(cap + interes + seguros[i]),
+                    Balance = Redondear(cap + interes + seguros[i] + gastos[i]),
+                    CuotasRestantes = n - i - 1,
                     Estado = "Pendiente"
                 });
             }
@@ -374,7 +390,7 @@ WHERE idCuota=@idc", cn, tx))
         }
 
         // Reparte un total en n partes de 2 decimales; la última absorbe la diferencia
-        private static decimal[] Repartir(decimal total, int n)
+        public static decimal[] Repartir(decimal total, int n)
         {
             var partes = new decimal[n];
             decimal baseParte = Redondear(total / n);
@@ -410,6 +426,16 @@ WHERE idCuota=@idc", cn, tx))
                 }
             }
             return fechas;
+        }
+
+        public static DateTime CalcularFechaSiguientePago(DateTime fechaAnterior, int diasPeriodo,
+            bool incluyeSabado, bool incluyeDomingo)
+        {
+            if (diasPeriodo <= 1)
+                return SiguienteDiaHabil(fechaAnterior.Date.AddDays(1), incluyeSabado, incluyeDomingo);
+            if (diasPeriodo == 30)
+                return fechaAnterior.Date.AddMonths(1);
+            return fechaAnterior.Date.AddDays(diasPeriodo);
         }
 
         private static DateTime SiguienteDiaHabil(DateTime fecha, bool sabado, bool domingo)

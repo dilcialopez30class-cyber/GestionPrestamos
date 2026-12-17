@@ -1,0 +1,128 @@
+PASO=0 ventana={Width=1278, Height=670} modulo=FrmClientes
+pnlWorkspace Bounds={X=0,Y=0,Width=1278,Height=670} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1278,Height=670}
+pnlTopHeader Bounds={X=0,Y=0,Width=1278,Height=92} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1278,Height=92}
+pnlMainBody Bounds={X=0,Y=92,Width=1278,Height=578} Visible=True VScroll=True HScroll=False Display={X=0,Y=0,Width=1261,Height=1046}
+pnlCenterForm Bounds={X=0,Y=0,Width=1261,Height=716} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=716}
+pnlSubTabs Bounds={X=0,Y=0,Width=1261,Height=55} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=55}
+pnlSeccionDatosGenerales Bounds={X=0,Y=55,Width=1261,Height=601} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionDireccion Bounds={X=0,Y=55,Width=1119,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1119,Height=601}
+pnlSeccionTelefonos Bounds={X=0,Y=55,Width=1119,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1119,Height=601}
+pnlSeccionCrediticios Bounds={X=0,Y=55,Width=1119,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1119,Height=601}
+pnlSeccionMasInfo Bounds={X=0,Y=55,Width=1119,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1119,Height=601}
+pnlLeftLista Bounds={X=0,Y=726,Width=1261,Height=320} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=320}
+dgvClientes Bounds={X=0,Y=56,Width=1261,Height=234} Visible=True
+pnlBottomDetalle Bounds={X=0,Y=0,Width=0,Height=0} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=0,Height=0}
+txtBuscarGlobal Bounds={X=749,Y=22,Width=360,Height=45} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=360,Height=45}
+txtBuscarLista Bounds={X=885,Y=8,Width=360,Height=40} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=360,Height=40}
+PASO=1 ventana={Width=1278, Height=670} modulo=FrmClientes
+pnlWorkspace Bounds={X=0,Y=0,Width=1278,Height=670} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1278,Height=670}
+pnlTopHeader Bounds={X=0,Y=0,Width=1278,Height=92} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1278,Height=92}
+pnlMainBody Bounds={X=0,Y=92,Width=1278,Height=578} Visible=True VScroll=True HScroll=False Display={X=0,Y=0,Width=1261,Height=1046}
+pnlCenterForm Bounds={X=0,Y=0,Width=1261,Height=716} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=716}
+pnlSubTabs Bounds={X=0,Y=0,Width=1261,Height=55} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=55}
+pnlSeccionDatosGenerales Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionDireccion Bounds={X=0,Y=55,Width=1261,Height=601} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionTelefonos Bounds={X=0,Y=55,Width=1119,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1119,Height=601}
+pnlSeccionCrediticios Bounds={X=0,Y=55,Width=1119,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1119,Height=601}
+pnlSeccionMasInfo Bounds={X=0,Y=55,Width=1119,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1119,Height=601}
+pnlLeftLista Bounds={X=0,Y=726,Width=1261,Height=320} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=320}
+dgvClientes Bounds={X=0,Y=56,Width=1261,Height=234} Visible=True
+pnlBottomDetalle Bounds={X=0,Y=0,Width=0,Height=0} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=0,Height=0}
+txtBuscarGlobal Bounds={X=749,Y=22,Width=360,Height=45} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=360,Height=45}
+txtBuscarLista Bounds={X=885,Y=8,Width=360,Height=40} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=360,Height=40}
+PASO=2 ventana={Width=1278, Height=670} modulo=FrmClientes
+pnlWorkspace Bounds={X=0,Y=0,Width=1278,Height=670} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1278,Height=670}
+pnlTopHeader Bounds={X=0,Y=0,Width=1278,Height=92} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1278,Height=92}
+pnlMainBody Bounds={X=0,Y=92,Width=1278,Height=578} Visible=True VScroll=True HScroll=False Display={X=0,Y=0,Width=1261,Height=1046}
+pnlCenterForm Bounds={X=0,Y=0,Width=1261,Height=716} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=716}
+pnlSubTabs Bounds={X=0,Y=0,Width=1261,Height=55} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=55}
+pnlSeccionDatosGenerales Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionDireccion Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionTelefonos Bounds={X=0,Y=55,Width=1261,Height=601} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionCrediticios Bounds={X=0,Y=55,Width=1119,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1119,Height=601}
+pnlSeccionMasInfo Bounds={X=0,Y=55,Width=1119,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1119,Height=601}
+pnlLeftLista Bounds={X=0,Y=726,Width=1261,Height=320} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=320}
+dgvClientes Bounds={X=0,Y=56,Width=1261,Height=234} Visible=True
+pnlBottomDetalle Bounds={X=0,Y=0,Width=0,Height=0} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=0,Height=0}
+txtBuscarGlobal Bounds={X=749,Y=22,Width=360,Height=45} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=360,Height=45}
+txtBuscarLista Bounds={X=885,Y=8,Width=360,Height=40} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=360,Height=40}
+PASO=3 ventana={Width=1278, Height=670} modulo=FrmClientes
+pnlWorkspace Bounds={X=0,Y=0,Width=1278,Height=670} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1278,Height=670}
+pnlTopHeader Bounds={X=0,Y=0,Width=1278,Height=92} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1278,Height=92}
+pnlMainBody Bounds={X=0,Y=92,Width=1278,Height=578} Visible=True VScroll=True HScroll=False Display={X=0,Y=0,Width=1261,Height=1046}
+pnlCenterForm Bounds={X=0,Y=0,Width=1261,Height=716} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=716}
+pnlSubTabs Bounds={X=0,Y=0,Width=1261,Height=55} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=55}
+pnlSeccionDatosGenerales Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionDireccion Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionTelefonos Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionCrediticios Bounds={X=0,Y=55,Width=1261,Height=601} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionMasInfo Bounds={X=0,Y=55,Width=1119,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1119,Height=601}
+pnlLeftLista Bounds={X=0,Y=726,Width=1261,Height=320} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=320}
+dgvClientes Bounds={X=0,Y=56,Width=1261,Height=234} Visible=True
+pnlBottomDetalle Bounds={X=0,Y=0,Width=0,Height=0} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=0,Height=0}
+txtBuscarGlobal Bounds={X=749,Y=22,Width=360,Height=45} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=360,Height=45}
+txtBuscarLista Bounds={X=885,Y=8,Width=360,Height=40} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=360,Height=40}
+PASO=4 ventana={Width=1278, Height=670} modulo=FrmClientes
+pnlWorkspace Bounds={X=0,Y=0,Width=1278,Height=670} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1278,Height=670}
+pnlTopHeader Bounds={X=0,Y=0,Width=1278,Height=92} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1278,Height=92}
+pnlMainBody Bounds={X=0,Y=92,Width=1278,Height=578} Visible=True VScroll=True HScroll=False Display={X=0,Y=0,Width=1261,Height=1046}
+pnlCenterForm Bounds={X=0,Y=0,Width=1261,Height=716} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=716}
+pnlSubTabs Bounds={X=0,Y=0,Width=1261,Height=55} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=55}
+pnlSeccionDatosGenerales Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionDireccion Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionTelefonos Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionCrediticios Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionMasInfo Bounds={X=0,Y=55,Width=1261,Height=601} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlLeftLista Bounds={X=0,Y=726,Width=1261,Height=320} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=320}
+dgvClientes Bounds={X=0,Y=56,Width=1261,Height=234} Visible=True
+pnlBottomDetalle Bounds={X=0,Y=0,Width=0,Height=0} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=0,Height=0}
+txtBuscarGlobal Bounds={X=749,Y=22,Width=360,Height=45} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=360,Height=45}
+txtBuscarLista Bounds={X=885,Y=8,Width=360,Height=40} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=360,Height=40}
+PASO=5 ventana={Width=1278, Height=670} modulo=FrmClientes
+pnlWorkspace Bounds={X=0,Y=0,Width=1278,Height=670} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1278,Height=670}
+pnlTopHeader Bounds={X=0,Y=0,Width=1278,Height=92} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1278,Height=92}
+pnlMainBody Bounds={X=0,Y=92,Width=1278,Height=578} Visible=True VScroll=True HScroll=False Display={X=0,Y=0,Width=1261,Height=1046}
+pnlCenterForm Bounds={X=0,Y=0,Width=1261,Height=716} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=716}
+pnlSubTabs Bounds={X=0,Y=0,Width=1261,Height=55} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=55}
+pnlSeccionDatosGenerales Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionDireccion Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionTelefonos Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionCrediticios Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionMasInfo Bounds={X=0,Y=55,Width=1261,Height=601} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlLeftLista Bounds={X=0,Y=726,Width=1261,Height=320} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=320}
+dgvClientes Bounds={X=0,Y=56,Width=1261,Height=234} Visible=True
+pnlBottomDetalle Bounds={X=0,Y=0,Width=0,Height=0} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=0,Height=0}
+txtBuscarGlobal Bounds={X=749,Y=22,Width=360,Height=45} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=360,Height=45}
+txtBuscarLista Bounds={X=885,Y=8,Width=360,Height=40} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=360,Height=40}
+PASO=6 ventana={Width=1278, Height=670} modulo=FrmClientes
+pnlWorkspace Bounds={X=0,Y=0,Width=1278,Height=670} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1278,Height=670}
+pnlTopHeader Bounds={X=0,Y=0,Width=1278,Height=92} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1278,Height=92}
+pnlMainBody Bounds={X=0,Y=92,Width=1278,Height=578} Visible=True VScroll=True HScroll=False Display={X=0,Y=0,Width=1261,Height=1046}
+pnlCenterForm Bounds={X=0,Y=0,Width=1261,Height=716} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=716}
+pnlSubTabs Bounds={X=0,Y=0,Width=1261,Height=55} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=55}
+pnlSeccionDatosGenerales Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionDireccion Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionTelefonos Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionCrediticios Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionMasInfo Bounds={X=0,Y=55,Width=1261,Height=601} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlLeftLista Bounds={X=0,Y=726,Width=1261,Height=320} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=320}
+dgvClientes Bounds={X=0,Y=56,Width=1261,Height=234} Visible=True
+pnlBottomDetalle Bounds={X=0,Y=0,Width=0,Height=0} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=0,Height=0}
+txtBuscarGlobal Bounds={X=749,Y=22,Width=360,Height=45} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=360,Height=45}
+txtBuscarLista Bounds={X=885,Y=8,Width=360,Height=40} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=360,Height=40}
+PASO=7 ventana={Width=1278, Height=670} modulo=FrmClientes
+pnlWorkspace Bounds={X=0,Y=0,Width=1278,Height=670} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1278,Height=670}
+pnlTopHeader Bounds={X=0,Y=0,Width=1278,Height=92} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1278,Height=92}
+pnlMainBody Bounds={X=0,Y=92,Width=1278,Height=578} Visible=True VScroll=True HScroll=False Display={X=0,Y=-468,Width=1261,Height=1046}
+pnlCenterForm Bounds={X=0,Y=-468,Width=1261,Height=716} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=716}
+pnlSubTabs Bounds={X=0,Y=0,Width=1261,Height=55} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=55}
+pnlSeccionDatosGenerales Bounds={X=0,Y=55,Width=1261,Height=601} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionDireccion Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionTelefonos Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionCrediticios Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlSeccionMasInfo Bounds={X=0,Y=55,Width=1261,Height=601} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=601}
+pnlLeftLista Bounds={X=0,Y=258,Width=1261,Height=320} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=1261,Height=320}
+dgvClientes Bounds={X=0,Y=56,Width=1261,Height=234} Visible=True
+pnlBottomDetalle Bounds={X=0,Y=0,Width=0,Height=0} Visible=False VScroll=False HScroll=False Display={X=0,Y=0,Width=0,Height=0}
+txtBuscarGlobal Bounds={X=749,Y=22,Width=360,Height=45} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=360,Height=45}
+txtBuscarLista Bounds={X=885,Y=8,Width=360,Height=40} Visible=True VScroll=False HScroll=False Display={X=0,Y=0,Width=360,Height=40}

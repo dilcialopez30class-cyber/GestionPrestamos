@@ -1,0 +1,3 @@
+PASO=20_FormConsultasCliente form=1038x720
+    Guna2TextBox textNombre bounds={X=18,Y=36,Width=310,Height=40} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}
+    Guna2TextBox textDocumento bounds={X=348,Y=36,Width=270,Height=40} fill=- back=Color [Transparent] dock=None min={Width=0, Height=0}

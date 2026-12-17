@@ -1,0 +1,9 @@
+PASO=11_FormAmortizacion form=1038x720
+        Guna2NumericUpDown numMonto bounds={X=0,Y=0,Width=233,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2NumericUpDown numTasa bounds={X=0,Y=0,Width=233,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2NumericUpDown numPlazo bounds={X=0,Y=0,Width=233,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2ComboBox cboTipoPlazo bounds={X=0,Y=0,Width=233,Height=36} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2ComboBox cboTipoAmortizacion bounds={X=0,Y=0,Width=233,Height=36} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2DateTimePicker dtpApertura bounds={X=0,Y=0,Width=233,Height=35} fill=- back=Color [White] dock=Fill min={Width=0, Height=0}
+        Guna2NumericUpDown numSeguro bounds={X=0,Y=0,Width=233,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2NumericUpDown numGastoCierre bounds={X=0,Y=0,Width=233,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}

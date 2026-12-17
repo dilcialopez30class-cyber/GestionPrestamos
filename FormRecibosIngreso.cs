@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Windows.Forms;
 using Microsoft.Data.SqlClient;
@@ -17,6 +17,7 @@ namespace GestionPrestamos
         public FormRecibosIngreso()
         {
             InitializeComponent();
+            ConfigurarDiseno();
             this.Load += (s, e) =>
             {
                 cboTipoPago.SelectedIndex = 0;
@@ -25,6 +26,47 @@ namespace GestionPrestamos
             };
             btnBuscarPrestamo.Click += BtnBuscarPrestamo_Click;
             btnAplicar.Click += BtnAplicar_Click;
+        }
+
+        private void ConfigurarDiseno()
+        {
+            pnlTop.Dock = DockStyle.Top;
+            pnlTop.Height = 68;
+            pnlTop.BorderRadius = 14;
+            grpPrestamo.Dock = DockStyle.Top;
+            grpPrestamo.Height = 108;
+            grpPago.Dock = DockStyle.Top;
+            grpPago.Height = 160;
+            dgvCuotas.Dock = DockStyle.Fill;
+
+            UiFormulario.Organizar(grpPrestamo,
+                new[]
+                {
+                    new Control[] { lblPrestamo, txtPrestamo },
+                    new Control[] { lblClienteInfo },
+                    new Control[] { btnBuscarPrestamo }
+                });
+
+            UiFormulario.Organizar(grpPago,
+                new[]
+                {
+                    new Control[] { lblTipoPago, cboTipoPago },
+                    new Control[] { lblModoAbono, cboModoAbono },
+                    new Control[] { lblMonto, txtMonto },
+                    new Control[] { lblFecha, dtpFecha }
+                },
+                new[]
+                {
+                    new Control[0],
+                    new Control[0],
+                    new Control[0],
+                    new Control[] { btnAplicar }
+                });
+
+            Controls.SetChildIndex(dgvCuotas, 0);
+            Controls.SetChildIndex(grpPago, 1);
+            Controls.SetChildIndex(grpPrestamo, 2);
+            Controls.SetChildIndex(pnlTop, 3);
         }
 
         private void BtnBuscarPrestamo_Click(object sender, EventArgs e)
@@ -52,18 +94,20 @@ namespace GestionPrestamos
                     cn.Open();
                     // Solo lectura: la mora NUNCA se genera al abrir o consultar.
                     using (var da = new SqlDataAdapter(@"
-SELECT idCuota, numeroCuota, fechaPago, capital, interes, seguro, moraAcumulada, valorCuota,
-       capitalPagado, interesPagado, seguroPagado, moraPagada,
+SELECT idCuota, numeroCuota, fechaPago, capital, interes, seguro, gastoCierre, moraAcumulada, valorCuota,
+       capitalPagado, interesPagado, seguroPagado, moraPagada, gastoCierrePagado,
        ROUND((ISNULL(capital,0)-ISNULL(capitalPagado,0))
            + (ISNULL(interes,0)-ISNULL(interesPagado,0))
            + (ISNULL(seguro,0)-ISNULL(seguroPagado,0))
-           + (ISNULL(moraAcumulada,0)-ISNULL(moraPagada,0)), 2) AS balance,
+           + (ISNULL(gastoCierre,0)-ISNULL(gastoCierrePagado,0))
+            + (ISNULL(moraAcumulada,0)-ISNULL(moraPagada,0)), 2) AS balance,
        CASE
            WHEN estado = 'Cancelada' THEN 'Cancelada'
            WHEN (ISNULL(capital,0)-ISNULL(capitalPagado,0))
               + (ISNULL(interes,0)-ISNULL(interesPagado,0))
               + (ISNULL(seguro,0)-ISNULL(seguroPagado,0))
-              + (ISNULL(moraAcumulada,0)-ISNULL(moraPagada,0)) <= 0.005 THEN 'Pagada'
+              + (ISNULL(gastoCierre,0)-ISNULL(gastoCierrePagado,0))
+               + (ISNULL(moraAcumulada,0)-ISNULL(moraPagada,0)) <= 0.005 THEN 'Pagada'
            WHEN fechaPago < CAST(GETDATE() AS DATE) THEN 'Vencida'
            WHEN ISNULL(capitalPagado,0)+ISNULL(interesPagado,0)+ISNULL(seguroPagado,0)+ISNULL(moraPagada,0) > 0 THEN 'Parcial'
            ELSE 'Pendiente'

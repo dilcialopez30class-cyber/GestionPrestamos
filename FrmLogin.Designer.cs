@@ -51,10 +51,10 @@
             this.pnlTarjetaLogin.Controls.Add(this.pnlAcceso);
             this.pnlTarjetaLogin.Controls.Add(this.pnlMarca);
             this.pnlTarjetaLogin.FillColor = System.Drawing.Color.White;
-            this.pnlTarjetaLogin.Location = new System.Drawing.Point(165, 123);
+            this.pnlTarjetaLogin.Location = new System.Drawing.Point(80, 50);
             this.pnlTarjetaLogin.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.pnlTarjetaLogin.Name = "pnlTarjetaLogin";
-            this.pnlTarjetaLogin.Size = new System.Drawing.Size(1470, 862);
+            this.pnlTarjetaLogin.Size = new System.Drawing.Size(940, 600);
             this.pnlTarjetaLogin.TabIndex = 0;
             // 
             // pnlAcceso
@@ -72,21 +72,21 @@
             this.pnlAcceso.Controls.Add(this.lblTituloLogin);
             this.pnlAcceso.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlAcceso.FillColor = System.Drawing.Color.White;
-            this.pnlAcceso.Location = new System.Drawing.Point(630, 0);
+            this.pnlAcceso.Location = new System.Drawing.Point(360, 0);
             this.pnlAcceso.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.pnlAcceso.Name = "pnlAcceso";
-            this.pnlAcceso.Padding = new System.Windows.Forms.Padding(84, 74, 84, 74);
-            this.pnlAcceso.Size = new System.Drawing.Size(840, 862);
+            this.pnlAcceso.Padding = new System.Windows.Forms.Padding(70, 46, 70, 46);
+            this.pnlAcceso.Size = new System.Drawing.Size(580, 600);
             this.pnlAcceso.TabIndex = 1;
             // 
             // lblEstadoLogin
             // 
             this.lblEstadoLogin.Font = new System.Drawing.Font("Segoe UI", 8.5F);
             this.lblEstadoLogin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(28)))), ((int)(((byte)(28)))));
-            this.lblEstadoLogin.Location = new System.Drawing.Point(87, 695);
+            this.lblEstadoLogin.Location = new System.Drawing.Point(70, 456);
             this.lblEstadoLogin.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblEstadoLogin.Name = "lblEstadoLogin";
-            this.lblEstadoLogin.Size = new System.Drawing.Size(660, 49);
+            this.lblEstadoLogin.Size = new System.Drawing.Size(440, 40);
             this.lblEstadoLogin.TabIndex = 9;
             // 
             // btnSalir
@@ -97,10 +97,10 @@
             this.btnSalir.FillColor = System.Drawing.Color.White;
             this.btnSalir.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnSalir.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.btnSalir.Location = new System.Drawing.Point(87, 612);
+            this.btnSalir.Location = new System.Drawing.Point(70, 404);
             this.btnSalir.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnSalir.Name = "btnSalir";
-            this.btnSalir.Size = new System.Drawing.Size(660, 62);
+            this.btnSalir.Size = new System.Drawing.Size(440, 40);
             this.btnSalir.TabIndex = 8;
             this.btnSalir.Text = "Salir";
             this.btnSalir.Click += new System.EventHandler(this.btnSalir_Click);
@@ -111,10 +111,10 @@
             this.btnIniciarSesion.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
             this.btnIniciarSesion.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnIniciarSesion.ForeColor = System.Drawing.Color.White;
-            this.btnIniciarSesion.Location = new System.Drawing.Point(87, 526);
+            this.btnIniciarSesion.Location = new System.Drawing.Point(70, 348);
             this.btnIniciarSesion.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnIniciarSesion.Name = "btnIniciarSesion";
-            this.btnIniciarSesion.Size = new System.Drawing.Size(660, 68);
+            this.btnIniciarSesion.Size = new System.Drawing.Size(440, 44);
             this.btnIniciarSesion.TabIndex = 7;
             this.btnIniciarSesion.Text = "Iniciar Sesión";
             this.btnIniciarSesion.Click += new System.EventHandler(this.btnIniciarSesion_Click);
@@ -128,10 +128,10 @@
             this.chkMostrarContrasena.CheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
             this.chkMostrarContrasena.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.chkMostrarContrasena.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(85)))), ((int)(((byte)(105)))));
-            this.chkMostrarContrasena.Location = new System.Drawing.Point(87, 452);
+            this.chkMostrarContrasena.Location = new System.Drawing.Point(70, 312);
             this.chkMostrarContrasena.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.chkMostrarContrasena.Name = "chkMostrarContrasena";
-            this.chkMostrarContrasena.Size = new System.Drawing.Size(191, 29);
+            this.chkMostrarContrasena.Size = new System.Drawing.Size(191, 26);
             this.chkMostrarContrasena.TabIndex = 6;
             this.chkMostrarContrasena.Text = "Mostrar contraseña";
             this.chkMostrarContrasena.UncheckedState.BorderRadius = 0;
@@ -147,14 +147,14 @@
             this.txtContrasena.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
             this.txtContrasena.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.txtContrasena.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
-            this.txtContrasena.Location = new System.Drawing.Point(87, 369);
+            this.txtContrasena.Location = new System.Drawing.Point(70, 256);
             this.txtContrasena.Margin = new System.Windows.Forms.Padding(6, 9, 6, 9);
             this.txtContrasena.Name = "txtContrasena";
             this.txtContrasena.PasswordChar = '●';
             this.txtContrasena.PlaceholderForeColor = System.Drawing.Color.Gray;
             this.txtContrasena.PlaceholderText = "Escribe tu contraseña";
             this.txtContrasena.SelectedText = "";
-            this.txtContrasena.Size = new System.Drawing.Size(660, 65);
+            this.txtContrasena.Size = new System.Drawing.Size(440, 44);
             this.txtContrasena.TabIndex = 5;
             // 
             // lblContrasena
@@ -162,10 +162,10 @@
             this.lblContrasena.AutoSize = true;
             this.lblContrasena.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblContrasena.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.lblContrasena.Location = new System.Drawing.Point(87, 335);
+            this.lblContrasena.Location = new System.Drawing.Point(70, 232);
             this.lblContrasena.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblContrasena.Name = "lblContrasena";
-            this.lblContrasena.Size = new System.Drawing.Size(108, 25);
+            this.lblContrasena.Size = new System.Drawing.Size(108, 20);
             this.lblContrasena.TabIndex = 4;
             this.lblContrasena.Text = "Contraseña";
             // 
@@ -178,13 +178,13 @@
             this.txtUsuario.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
             this.txtUsuario.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.txtUsuario.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(110)))), ((int)(((byte)(79)))));
-            this.txtUsuario.Location = new System.Drawing.Point(87, 243);
+            this.txtUsuario.Location = new System.Drawing.Point(70, 170);
             this.txtUsuario.Margin = new System.Windows.Forms.Padding(6, 9, 6, 9);
             this.txtUsuario.Name = "txtUsuario";
             this.txtUsuario.PlaceholderForeColor = System.Drawing.Color.Gray;
             this.txtUsuario.PlaceholderText = "Escribe tu nombre de usuario";
             this.txtUsuario.SelectedText = "";
-            this.txtUsuario.Size = new System.Drawing.Size(660, 65);
+            this.txtUsuario.Size = new System.Drawing.Size(440, 44);
             this.txtUsuario.TabIndex = 3;
             // 
             // lblUsuario
@@ -192,10 +192,10 @@
             this.lblUsuario.AutoSize = true;
             this.lblUsuario.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblUsuario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.lblUsuario.Location = new System.Drawing.Point(87, 209);
+            this.lblUsuario.Location = new System.Drawing.Point(70, 146);
             this.lblUsuario.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblUsuario.Name = "lblUsuario";
-            this.lblUsuario.Size = new System.Drawing.Size(77, 25);
+            this.lblUsuario.Size = new System.Drawing.Size(77, 20);
             this.lblUsuario.TabIndex = 2;
             this.lblUsuario.Text = "Usuario";
             // 
@@ -204,10 +204,10 @@
             this.lblSubtituloLogin.AutoSize = true;
             this.lblSubtituloLogin.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.lblSubtituloLogin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.lblSubtituloLogin.Location = new System.Drawing.Point(87, 138);
+            this.lblSubtituloLogin.Location = new System.Drawing.Point(70, 98);
             this.lblSubtituloLogin.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSubtituloLogin.Name = "lblSubtituloLogin";
-            this.lblSubtituloLogin.Size = new System.Drawing.Size(499, 25);
+            this.lblSubtituloLogin.Size = new System.Drawing.Size(499, 22);
             this.lblSubtituloLogin.TabIndex = 1;
             this.lblSubtituloLogin.Text = "Ingresa tus credenciales para continuar al menú principal.";
             // 
@@ -216,10 +216,10 @@
             this.lblTituloLogin.AutoSize = true;
             this.lblTituloLogin.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
             this.lblTituloLogin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.lblTituloLogin.Location = new System.Drawing.Point(84, 80);
+            this.lblTituloLogin.Location = new System.Drawing.Point(70, 48);
             this.lblTituloLogin.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTituloLogin.Name = "lblTituloLogin";
-            this.lblTituloLogin.Size = new System.Drawing.Size(242, 48);
+            this.lblTituloLogin.Size = new System.Drawing.Size(242, 40);
             this.lblTituloLogin.TabIndex = 0;
             this.lblTituloLogin.Text = "Iniciar Sesión";
             // 
@@ -236,8 +236,8 @@
             this.pnlMarca.Location = new System.Drawing.Point(0, 0);
             this.pnlMarca.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.pnlMarca.Name = "pnlMarca";
-            this.pnlMarca.Padding = new System.Windows.Forms.Padding(54, 55, 54, 55);
-            this.pnlMarca.Size = new System.Drawing.Size(630, 862);
+            this.pnlMarca.Padding = new System.Windows.Forms.Padding(40, 50, 40, 50);
+            this.pnlMarca.Size = new System.Drawing.Size(360, 600);
             this.pnlMarca.TabIndex = 0;
             // 
             // lblPieMarca
@@ -245,10 +245,11 @@
             this.lblPieMarca.AutoSize = true;
             this.lblPieMarca.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblPieMarca.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(167)))), ((int)(((byte)(243)))), ((int)(((byte)(208)))));
-            this.lblPieMarca.Location = new System.Drawing.Point(54, 711);
+            this.lblPieMarca.AutoSize = false;
+            this.lblPieMarca.Location = new System.Drawing.Point(40, 516);
             this.lblPieMarca.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblPieMarca.Name = "lblPieMarca";
-            this.lblPieMarca.Size = new System.Drawing.Size(365, 25);
+            this.lblPieMarca.Size = new System.Drawing.Size(280, 44);
             this.lblPieMarca.TabIndex = 4;
             this.lblPieMarca.Text = "Acceso autorizado para personal del sistema";
             this.lblPieMarca.Click += new System.EventHandler(this.lblPieMarca_Click);
@@ -257,32 +258,32 @@
             // 
             this.sepMarca.BackColor = System.Drawing.Color.Transparent;
             this.sepMarca.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(211)))), ((int)(((byte)(153)))));
-            this.sepMarca.Location = new System.Drawing.Point(54, 685);
+            this.sepMarca.Location = new System.Drawing.Point(40, 490);
             this.sepMarca.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.sepMarca.Name = "sepMarca";
-            this.sepMarca.Size = new System.Drawing.Size(510, 3);
+            this.sepMarca.Size = new System.Drawing.Size(280, 2);
             this.sepMarca.TabIndex = 3;
             // 
             // lblDescripcionMarca
             // 
             this.lblDescripcionMarca.Font = new System.Drawing.Font("Segoe UI", 10.5F);
             this.lblDescripcionMarca.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(250)))), ((int)(((byte)(229)))));
-            this.lblDescripcionMarca.Location = new System.Drawing.Point(54, 331);
+            this.lblDescripcionMarca.Location = new System.Drawing.Point(40, 258);
             this.lblDescripcionMarca.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblDescripcionMarca.Name = "lblDescripcionMarca";
-            this.lblDescripcionMarca.Size = new System.Drawing.Size(510, 169);
+            this.lblDescripcionMarca.Size = new System.Drawing.Size(280, 150);
             this.lblDescripcionMarca.TabIndex = 2;
             this.lblDescripcionMarca.Text = "Administra clientes, planes de préstamo, cajas y operaciones diarias de forma seg" +
     "ura y ordenada.";
             // 
             // lblBienvenida
             // 
-            this.lblBienvenida.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
+            this.lblBienvenida.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
             this.lblBienvenida.ForeColor = System.Drawing.Color.White;
-            this.lblBienvenida.Location = new System.Drawing.Point(54, 162);
+            this.lblBienvenida.Location = new System.Drawing.Point(40, 112);
             this.lblBienvenida.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblBienvenida.Name = "lblBienvenida";
-            this.lblBienvenida.Size = new System.Drawing.Size(518, 142);
+            this.lblBienvenida.Size = new System.Drawing.Size(280, 120);
             this.lblBienvenida.TabIndex = 1;
             this.lblBienvenida.Text = "Control de Préstamos y Cobros";
             // 
@@ -291,7 +292,7 @@
             this.lblSistema.AutoSize = true;
             this.lblSistema.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblSistema.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(167)))), ((int)(((byte)(243)))), ((int)(((byte)(208)))));
-            this.lblSistema.Location = new System.Drawing.Point(54, 74);
+            this.lblSistema.Location = new System.Drawing.Point(40, 52);
             this.lblSistema.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSistema.Name = "lblSistema";
             this.lblSistema.Size = new System.Drawing.Size(214, 28);
@@ -302,7 +303,7 @@
             // 
             this.AcceptButton = this.btnIniciarSesion;
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.ClientSize = new System.Drawing.Size(1800, 1050);
             this.Controls.Add(this.pnlTarjetaLogin);

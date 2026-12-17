@@ -1,0 +1,8 @@
+PASO=10_FrmAperturaPrestamo form=1038x720
+        Guna2TextBox Guna2TextBox bounds={X=0,Y=0,Width=244,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2TextBox Guna2TextBox bounds={X=0,Y=0,Width=244,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2TextBox Guna2TextBox bounds={X=0,Y=0,Width=244,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2TextBox Guna2TextBox bounds={X=0,Y=0,Width=244,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2TextBox Guna2TextBox bounds={X=0,Y=0,Width=244,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2TextBox Guna2TextBox bounds={X=0,Y=0,Width=244,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
+        Guna2TextBox Guna2TextBox bounds={X=0,Y=0,Width=498,Height=35} fill=- back=Color [Transparent] dock=Fill min={Width=0, Height=0}
